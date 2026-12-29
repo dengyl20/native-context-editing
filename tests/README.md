@@ -22,6 +22,7 @@ python3 -m unittest discover -s tests
 | `test_annotation_workflow.py` | Input validation, causal teacher views, matching records to source traces and reproducing the training segments. |
 | `test_longcat.py` | LongCat template and masks, recorded inference and the two loopback HTTP contracts. |
 | `test_checkpoint.py` | Checkpoint checksums and safetensors structure checks. |
+| `test_public_resources.py` | Project links, model and dataset references, and demo turns matched to the recordings. |
 | `test_viewer.py` | Standalone HTML generation, text escaping and sessions without edits. |
 
 ## Fixtures

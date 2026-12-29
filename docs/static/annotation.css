@@ -23,11 +23,15 @@ header { border-bottom: 1px solid var(--hairline); }
 .bar a, .foot a { color: var(--ink); }
 .wordmark, .bar nav, .browse { display: inline-flex; align-items: center; }
 .wordmark { gap: 13px; font-weight: 600; }
-.mark { display: block; width: 94px; height: 26px; background: currentColor; mask: url(../assets/longcat-logo-white.svg) no-repeat center / contain; -webkit-mask: url(../assets/longcat-logo-white.svg) no-repeat center / contain; }
+.mark { display: block; width: 94px; height: 26px; background: url(../assets/longcat-logo.svg) no-repeat center / contain; }
 .wordmark span + span { border-left: 1px solid var(--hairline-strong); padding-left: 13px; line-height: 1.2; }
 .bar nav { column-gap: clamp(13px, 2vw, 28px); font-size: 14px; font-weight: 500; }
 #theme, .link, .close { background: none; border: 0; padding: 0; }
-#theme { font-size: 23px; }
+#theme { width: 34px; height: 34px; display: grid; place-items: center; background: var(--paper-raised); border-radius: 50%; border: 1px solid var(--hairline-strong); }
+:root[data-theme="dark"] .mark { background-image: url(../assets/longcat-logo-dark.svg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mark { background-image: url(../assets/longcat-logo-dark.svg); }
+}
 .link { color: var(--brand-strong); }
 .link:hover { text-decoration: underline; }
 .intro { justify-content: space-between; padding: 42px 0 34px; align-items: end; gap: 24px; }
@@ -50,6 +54,7 @@ h1 em { color: var(--brand-strong); font-weight: inherit; }
 .browse svg { margin-right: 4px; width: 15px; height: 15px; }
 #ordinal, .badge, .num, .chip, .count, .steppers, .list-count, .segments button, .code, .inline { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .pager { gap: 6px; }
+#share { width: 80px; height: 34px; font-size: 12px; }
 .pager button, .steppers button, .close { width: 34px; height: 34px; font-size: 20px; line-height: 1; }
 #case-title { font: 600 clamp(21px, 2.1vw, 27px)/1.28 var(--font-sans); margin: 14px 0 5px; letter-spacing: -.035em; }
 #meta { flex-wrap: wrap; gap: 0; }
@@ -185,8 +190,8 @@ dialog::backdrop { background: #10172566; backdrop-filter: blur(3px); }
   .case-pick { gap: 7px; }
   .meta-line { align-items: end; gap: 4px; }
   .meta-line .link { font-size: 12px; }
-  .steppers { flex-basis: 100%; gap: 6px; }
-  .steppers input[type=range] { max-width: none; }
+  .steppers { flex-basis: 100%; gap: 6px; min-width: 0; }
+  .steppers input[type=range] { width: 0; max-width: none; }
   .steppers button { width: 34px; height: 34px; }
   .tabs button { padding: 10px 2px; font-size: 13px; }
   .tabs button > span:first-child { display: block; margin: 0 0 2px; font-size: 10px; }
@@ -219,4 +224,25 @@ dialog::backdrop { background: #10172566; backdrop-filter: blur(3px); }
   .native .chip { font-size: 10px; padding-inline: 4px; }
   .run code { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; }
   .cardhead .link { min-height: 25px; }
+}
+
+@media (max-width: 500px) {
+  .bar nav .nav-code { display:none; }
+  .bar nav { column-gap: 14px; }
+}
+@media (max-width: 450px) {
+  #ordinal { display: none; }
+  .case-top > .case-row { gap: 6px; }
+}
+@media (max-width: 370px) {
+  .browse { font-size: 12px; padding-inline: 7px; }
+  .browse svg { display: none; }
+  .pager { gap: 4px; }
+  #share { width: 68px; padding-inline: 2px; }
+  .chart-label { font-size: 11px; gap: 5px; }
+  .steppers label { min-width: 0; }
+}
+@media (max-width: 355px) {
+  .bar .mark { display: none; }
+  .wordmark span + span { display: inline; border: 0; padding: 0; }
 }

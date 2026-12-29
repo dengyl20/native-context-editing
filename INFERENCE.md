@@ -1,6 +1,6 @@
 # Run Native Context Editing
 
-[Recorded runs](https://dengyl20.github.io/native-context-editing/demo.html) · [Weights](models/longcat/) · [Session code](nce/longcat.py) · [HTTP adapter](nce/inference.py)
+[Recorded runs](https://dengyl20.github.io/native-context-editing/demo.html) · [Hugging Face weights](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) · [Training recipe](models/longcat/) · [Session code](nce/longcat.py) · [HTTP adapter](nce/inference.py)
 
 ## Replay a model run
 
@@ -8,7 +8,7 @@
 python3 -m nce.inference
 ```
 
-The local demo uses the first 40 turns of the published [MuJoCo run](docs/data/cases/tune-mjcf.json). It reconstructs the model’s edit envelopes from the recorded addresses and text, executes them, and checks the list of surviving addresses after every turn. It uses the observation excerpts in the interactive replay and the same zero-based turn numbers. Turn 5 condenses the baseline experiment. Turns 28 and 36 include larger cleanups.
+The local demo uses the first 40 turns of the published [MuJoCo run](docs/data/cases/tune-mjcf.json). It reconstructs the model’s edit envelopes from the recorded addresses and text, executes them, and checks the list of surviving addresses after every turn. It uses the observation excerpts in the interactive replay and the same zero-based turn numbers. [Turn 5](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=5) condenses the baseline experiment. At [turn 28](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=28), 21 edits reduce the context from 34,684 to 21,309 tokens. [Turn 36](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=36) shows the next round of edits.
 
 To inspect the prompts, add `--out replay.jsonl`. Each row contains the prompt before generation, the reconstructed body, the execution results and the prompt after the recorded observation arrives.
 

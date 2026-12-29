@@ -3,9 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NCE — Interactive Replay</title>
+<title>Inference replay · Native Context Editing</title>
+<script>
+  try {
+    const theme = localStorage.getItem("nce-theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch {}
+</script>
 <meta name="description" content="Watch NCE edit its own context, turn by turn, on real long-horizon agent tasks.">
-<link rel="icon" href="assets/longcat-logo.svg">
+<meta property="og:title" content="Inference replay · Native Context Editing">
+<meta property="og:description" content="Step through four coding runs and see how each edit changes the next prompt.">
+<meta property="og:image" content="https://dengyl20.github.io/native-context-editing/static/img/readme/inference-replay.png">
+<meta property="og:image:alt" content="Context size with and without edits in a MuJoCo tuning session">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/fonts.css">
 <link rel="stylesheet" href="static/tokens.css">
 <style>
@@ -73,8 +84,11 @@ body { overflow-x: hidden; }
 /* ---- case picker -------------------------------------------------------- */
 .picker { padding: 0 var(--space-5) var(--space-4); }
 .picker .row {
-  display: grid; gap: var(--space-3); align-items: start;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  display: grid; gap: var(--space-3); align-items: stretch;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+}
+@media (max-width: 1120px) {
+  .picker .row { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 .casecard {
   appearance: none; text-align: left; cursor: pointer; font: inherit;
@@ -268,7 +282,11 @@ input[type=range]:focus-visible { outline: var(--focus-ring); outline-offset: 2p
   border: var(--rail); border-left-width: 3px; border-radius: var(--radius-sm);
   padding: var(--space-2) var(--space-3); background: var(--paper-sunken);
 }
-.banner b { font-weight: var(--fw-semibold); }
+.banner b, .banner summary { font-weight: var(--fw-semibold); }
+.banner b { margin-right: 6px; }
+.banner summary { cursor: pointer; }
+.banner details[open] span { display: block; margin-top: 6px; }
+.banner details { width: 100%; }
 .banner--soft { border-left-color: var(--chip-rewrite-fg); background: color-mix(in srgb, var(--chip-rewrite-bg) 45%, var(--paper-raised)); }
 .banner--hard { border-left-color: var(--chip-drop-fg); background: color-mix(in srgb, var(--chip-drop-bg) 45%, var(--paper-raised)); }
 .banner--handoff { border-left-color: var(--block-system); }
@@ -557,6 +575,47 @@ table.logtable tr.is-new { animation: login var(--dur-slow) var(--ease) both; }
   .blk, .cmp-fill, .tl-tick .bar, .typing::after { transition: none !important; animation: none !important; }
   .typing::after { content: ""; }
 }
+.kfact .kv { white-space: normal; }
+#kEdits { display: flex; align-items: baseline; gap: 2px 10px; flex-wrap: wrap; }
+#kEdits span:last-child { white-space: nowrap; }
+@media (max-width: 1080px) {
+  .kfact .kv small { display: block; margin: 0; }
+  .kfact .kv { font-size: .95rem; }
+  .kfact { padding-inline: 10px; }
+}
+@media (max-width: 600px) {
+  .replay { padding-inline: 0; }
+  .intro, .picker { padding-inline: 0; }
+  .intro .shell, .picker .shell { padding-inline: 14px; }
+  .picker .row { margin-inline: 0; padding-inline: 0; }
+  .casecard .cc-top { flex-wrap: wrap; }
+  .replay .shell { padding-inline: 14px; }
+  .kfacts { top: 58px; }
+  #kEdits .op { font-size: 11px; }
+}
+.project-nav { display: flex; align-items: center; gap: clamp(14px,2.1vw,28px); }
+.project-nav a { text-decoration: none; font-size: 14px; color: var(--ink); font-weight: 500; }
+.project-nav a:hover { color: var(--brand-strong); text-decoration: underline; }
+.topbar .brand span { font: 600 16px/1.2 var(--font-sans); }
+.topbar .iconbtn { border-radius: 50%; }
+.replay .anchor-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+#run-name { font-weight: 600; font-size: 15px; }
+#share-turn { flex-shrink: 0; padding: 6px 11px; cursor: pointer; font-size: 12px; }
+@media (max-width:850px) {
+  .topbar .sep, .topbar .path { display:none; }
+  .project-nav a { font-size:13px; }
+  .topbar .brand img { height:19px; }
+}
+@media (max-width:600px) {
+  .project-nav .nav-wide { display:none; }
+  .topbar .brand span { display:none; }
+  .topbar { gap: 12px; }
+  #run-name { font-size:14px; line-height:1.4; }
+}
+@media (max-width:350px) {
+  .topbar .brand img { display:none; }
+  .topbar .brand span { display:inline; }
+}
 </style>
 </head>
 <body>
@@ -568,9 +627,14 @@ table.logtable tr.is-new { animation: login var(--dur-slow) var(--ease) both; }
       <span>NCE</span>
     </a>
     <span class="sep" aria-hidden="true"></span>
-    <span class="path">Interactive replay</span>
+    <span class="path">Inference replay</span>
     <span class="spacer"></span>
-    <a class="btnlink" href="index.html">&larr; Project page</a>
+    <nav class="project-nav" aria-label="Project">
+      <a class="nav-wide" href="index.html">Overview</a>
+      <a href="annotation.html">Annotation</a>
+      <a href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">Model</a>
+      <a class="nav-wide" href="https://github.com/dengyl20/native-context-editing">GitHub ↗</a>
+    </nav>
     <button class="iconbtn" id="themebtn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
     </button>
@@ -579,21 +643,16 @@ table.logtable tr.is-new { animation: login var(--dur-slow) var(--ease) both; }
   <section class="intro">
     <div class="shell intro-grid">
       <div>
-        <p class="eyebrow">Native context editing &middot; replay</p>
-        <h1>A real run, turn by turn.</h1>
+        <p class="eyebrow">Native Context Editing &nbsp; / &nbsp; Inference</p>
+        <h1>Replay a model run</h1>
       </div>
       <div>
         <p class="lead">
-          NCE gives an agent a grammar for editing its own context: every turn the model may
-          <span class="mono">drop</span>, <span class="mono">rewrite</span> or <span class="mono">append</span> to the
-          addressable blocks behind it, in the same stream as its ordinary output. Below is one recorded run
-          replayed &mdash; the block rail changes exactly when its edits fired, and the metrics track what they did
-          to the context.
+          Pick a recorded run. Step through the model’s actions, inspect its edits and see what remains in the next prompt.
         </p>
         <div class="rules">
-          <span><b>Pick a run</b> below &mdash; four tasks across three benchmarks.</span>
-          <span><b>Play</b> it, step it, or drag the scrubber.</span>
-          <span>Recorded data throughout; nothing is simulated.</span>
+          <a href="https://github.com/dengyl20/native-context-editing/blob/main/INFERENCE.md">Run the model ↗</a>
+          <a href="annotation.html">Explore the training data →</a>
         </div>
       </div>
     </div>
@@ -608,6 +667,10 @@ table.logtable tr.is-new { animation: login var(--dur-slow) var(--ease) both; }
 
   <main class="replay">
     <div class="shell">
+      <div class="anchor-row">
+        <span id="run-name"></span>
+        <button type="button" class="btnlink" id="share-turn" aria-live="polite" hidden>Copy turn link</button>
+      </div>
       <div id="banners" class="banners" style="padding-left:0;padding-right:0"></div>
 
       <div class="kfacts" aria-label="Run summary">
@@ -708,7 +771,7 @@ table.logtable tr.is-new { animation: login var(--dur-slow) var(--ease) both; }
             </div>
 
             <div>
-              <p class="eyebrow" style="margin-bottom:var(--space-1)">Peak context, whole run</p>
+              <p class="eyebrow" style="margin-bottom:var(--space-1)">Peak context so far</p>
               <p class="chart-note" id="chartNote">The largest context this run has reached so far,
                 against the same run measured as if none of its edits had fired. Both bars share one scale.</p>
               <div class="compare">
@@ -1141,12 +1204,10 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
     while (D.banners.firstChild) D.banners.removeChild(D.banners.firstChild);
     (list || []).forEach(function (b) {
       var wrap = el('div', 'banner banner--' + b.kind);
-      var t = el('div', 'btext');
-      if (b.title) {
-        var strong = el('b', null, b.title + ' — ');
-        t.appendChild(strong);
-      }
-      t.appendChild(document.createTextNode(b.text));
+      var reminder = b.kind === 'soft' || b.kind === 'hard';
+      var t = el(reminder ? 'details' : 'div', 'btext');
+      if (b.title) t.appendChild(el(reminder ? 'summary' : 'b', null, b.title));
+      t.appendChild(el('span', null, b.text));
       wrap.appendChild(t);
       D.banners.appendChild(wrap);
     });
@@ -1162,7 +1223,7 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
     var ready = idx >= 0;                      // at idx -1 nothing has been replayed yet
     D.mPeak.textContent = ready ? fmt(S.peak) : '–';
     D.mCum.textContent = ready ? fmt(S.cum) : '–';
-    D.mBudget.textContent = cas.budget_tokens ? fmtK(cas.budget_tokens) : 'none';
+    D.mBudget.textContent = cas.budget_tokens ? fmt(cas.budget_tokens) : 'none';
 
     // scale the two bars to the larger of the tracked peaks so the gap between
     // them is legible; the budget is stated as a number next to them instead
@@ -1187,10 +1248,10 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
       if (!cas.budget_tokens) {
         D.budgetNote.textContent = 'No token budget is enforced on this harness.';
       } else if (!ready) {
-        D.budgetNote.textContent = 'Budget ' + fmtK(cas.budget_tokens) + ' for this run.';
+        D.budgetNote.textContent = 'Budget ' + fmt(cas.budget_tokens) + ' for this run.';
       } else {
         var bmax = Math.max(S.peakNo || 0, S.peak || 0);
-        D.budgetNote.innerHTML = 'Budget ' + fmtK(cas.budget_tokens)
+        D.budgetNote.innerHTML = 'Budget ' + fmt(cas.budget_tokens)
           + (bmax > cas.budget_tokens
               ? ' <span class="flag">exceeded</span> — the run without editing goes past it.'
               : ' — above both peaks so far.');
@@ -1213,14 +1274,30 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
   }
 
   /* the four facts strip: turn, context, this turn's edits, saved so far */
+  var syncUrl = false, urlTimer;
+  function replayUrl(index) {
+    var url = new URL('demo.html', location.href);
+    url.searchParams.set('case', cas.id);
+    if (T[index]) url.searchParams.set('turn', T[index].t);
+    return url;
+  }
+
   function updateFacts(idx) {
+    // Keep refresh and browser sharing at the last completed turn, including after a seek.
+    if (syncUrl && idx === S.turn) {
+      clearTimeout(urlTimer);
+      var selected = replayUrl(idx);
+      urlTimer = setTimeout(function () {
+        if (selected.href !== location.href) history.replaceState(null, '', selected);
+      }, 150);
+    }
     var t = idx >= 0 ? T[idx] : null;
     D.kTurn.textContent = t && t.t != null ? String(t.t) : '0';
     D.kTurnMax.textContent = T.length ? String(T[T.length - 1].t) : '0';
     if (D.kCtx) {
       var cur = t ? (t.ctx_after != null ? t.ctx_after : t.ctx) : null;
       D.kCtx.textContent = cur == null ? '–' : fmt(cur);
-      D.kPeak.textContent = idx >= 0 ? fmtK(Math.max(S.peak, S.peakNo)) : '–';
+      D.kPeak.textContent = idx >= 0 ? fmt(S.peak) : '–';
     }
     if (D.kEdits) {
       var edits = (t && t.edits) || [];
@@ -1229,12 +1306,14 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
       } else {
         var counts = {};
         edits.forEach(function (e) { counts[e.op || 'edit'] = (counts[e.op || 'edit'] || 0) + 1; });
-        var parts = Object.keys(counts).map(function (k) { return counts[k] + ' ' + k; });
+        var parts = Object.keys(counts).map(function (k) {
+          return counts[k] + ' ' + k + (counts[k] === 1 ? '' : 's');
+        });
         var delta = edits.reduce(function (s, e) { return s + num(e.delta_tokens); }, 0);
         D.kEdits.innerHTML = '';
         D.kEdits.appendChild(el('span', 'op', parts.join(' · ')));
-        var d = el('span', 'kv--good', 'Δ −' + fmt(Math.abs(delta)) + ' tok');
-        if (delta > 0) { d.className = ''; d.textContent = 'Δ +' + fmt(delta) + ' tok'; }
+        var sign = delta > 0 ? '+' : (delta < 0 ? '−' : '');
+        var d = el('span', delta < 0 ? 'kv--good' : '', sign + fmt(Math.abs(delta)) + ' tok');
         D.kEdits.appendChild(d);
       }
     }
@@ -1256,16 +1335,15 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
     var host = document.getElementById('recordNote');
     if (!host) return;
     var bits = [];
-    var scopeWord = cas.excerpt ? 'across the excerpt' : 'over the whole run';
+    var scopeWord = cas.excerpt ? 'Excerpt peak' : 'Run peak';
     if (s.peak_tokens && s.peak_tokens_without_edits) {
       var pct = Math.round((1 - s.peak_tokens / s.peak_tokens_without_edits) * 100);
-      bits.push(scopeWord + ' the peak is <b>' + fmtK(s.peak_tokens) + '</b> against <b>'
+      bits.push(scopeWord + ' <b>' + fmtK(s.peak_tokens) + '</b> against <b>'
         + fmtK(s.peak_tokens_without_edits) + '</b> without editing (' + pct + '% lower)');
     }
     if (s.removed_tokens) bits.push(fmt(s.removed_tokens) + ' tokens removed by edits in total');
     if (s.handoffs) bits.push(s.handoffs + ' harness handoff' + (s.handoffs === 1 ? '' : 's'));
-    var scope = cas.excerpt ? 'This excerpt: ' : 'This run in full: ';
-    host.innerHTML = bits.length ? (scope + bits.join(' · ') + '.') : '';
+    host.innerHTML = bits.length ? bits.join(' · ') + '.' : '';
   }
 
   function drawSpark() {
@@ -1693,7 +1771,7 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
       b.appendChild(top);
 
       b.appendChild(el('h3', null, c.title || c.id));
-      b.appendChild(el('p', 'cc-meta', (c.harness || 'harness') + ' · budget ' + (c.budget_tokens ? fmtK(c.budget_tokens) : 'n/a')
+      b.appendChild(el('p', 'cc-meta', (c.harness || 'harness') + ' · budget ' + (c.budget_tokens ? (c.budget_tokens / 1024) + 'K' : 'n/a')
         + ' · ' + (s.turns != null ? s.turns : (c.turns || []).length) + ' turns'));
 
       var stats = el('div', 'cc-stats');
@@ -1703,7 +1781,7 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
         w.appendChild(document.createTextNode(' ' + label));
         return w;
       }
-      if (s.edit_turns != null) stats.appendChild(stat('editing turns', String(s.edit_turns)));
+      if (s.edit_turns != null) stats.appendChild(stat(s.edit_turns === 1 ? 'editing turn' : 'editing turns', String(s.edit_turns)));
       var pc = percentSaving(c);
       if (pc != null) stats.appendChild(stat('lower peak', pc + '%'));
       if (s.peak_tokens) stats.appendChild(stat('peak', fmtK(s.peak_tokens)));
@@ -1715,6 +1793,7 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
       // no scroll, so arriving on the page does not jump.
       b.addEventListener('click', function () {
         selectCase(i);
+        renderInstant(T.length ? 0 : -1);
         scrollToReplay();
       });
       D.picker.appendChild(b);
@@ -1743,6 +1822,7 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
     pause();
     S.caseIndex = i;
     cas = CASES[i];
+    document.getElementById('run-name').textContent = cas.title;
     T = (cas.turns || []).slice();
     Array.prototype.forEach.call(D.picker.children, function (c, k) {
       c.setAttribute('aria-pressed', k === i ? 'true' : 'false');
@@ -1823,7 +1903,7 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
     // theme toggle, persisted
     var theme = null;
     try { theme = localStorage.getItem('nce-theme'); } catch (e) {}
-    if (theme) document.documentElement.dataset.theme = theme;
+    if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
     syncLogo();
     D.themebtn.addEventListener('click', function () {
       var cur = document.documentElement.dataset.theme;
@@ -1835,9 +1915,39 @@ window.NCE_CASES = {"cases":[{"id":"tune-mjcf","title":"Tuning a MuJoCo model in
     });
 
     buildPicker();
-    selectCase(0);
-    // land on the first turn already rendered, so the page never opens blank
-    renderInstant(T.length ? 0 : -1);
+    var params = new URLSearchParams(location.search);
+    var index = CASES.findIndex(function(item) { return item.id === params.get('case'); });
+    selectCase(index < 0 ? 0 : index);
+    var requested = params.get('turn');
+    var position = T.findIndex(function(item) { return String(item.t) === requested; });
+    renderInstant(position >= 0 ? position : (T.length ? 0 : -1));
+    if (position >= 0) {
+      // Position the selected turn after the fonts have settled.
+      var focusReplay = function () {
+        var top = document.querySelector('.replay').getBoundingClientRect().top;
+        var offset = document.querySelector('.topbar').getBoundingClientRect().height + 12;
+        window.scrollTo({ top: Math.max(0, window.scrollY + top - offset), behavior: 'instant' });
+      };
+      if (document.fonts) document.fonts.ready.then(focusReplay);
+      else requestAnimationFrame(focusReplay);
+    }
+    syncUrl = location.protocol === 'https:' || location.protocol === 'http:';
+    var share = document.getElementById('share-turn');
+    var resetLabel;
+    if (navigator.clipboard && location.protocol !== 'file:') {
+      share.hidden = false;
+      share.addEventListener('click', function() {
+        var url = replayUrl(S.turn);
+        navigator.clipboard.writeText(url.href).then(function () {
+          share.textContent = 'Copied';
+        }, function () {
+          history.replaceState(null, '', url);
+          share.textContent = 'Link in address bar';
+        });
+        clearTimeout(resetLabel);
+        resetLabel = setTimeout(function () { share.textContent = 'Copy turn link'; }, 2300);
+      });
+    }
   }
 
   function syncLogo() {

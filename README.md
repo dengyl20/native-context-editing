@@ -1,72 +1,110 @@
 <div align="center">
 
-<img src="assets/longcat-lockup.svg" alt="LongCat" height="44">
+<img src="assets/longcat-lockup.svg" alt="LongCat" height="38">
 
 # Native Context Editing
 
-**A grammar of dedicated special tokens that lets an LLM agent edit its own context while it generates — 53.9 against 48.3 for harness compaction across four benchmarks, with 36% fewer tokens.**
-
 *Editing as Language: Teaching LLM Agents a Grammar for Native Context Editing*
 
-[![arXiv](https://img.shields.io/badge/arXiv-2610.25550-B31B1B)](https://arxiv.org/abs/2610.25550)
-[![Project page](https://img.shields.io/badge/project%20page-visit-2563EB)](https://dengyl20.github.io/native-context-editing/)
-[![Demo](https://img.shields.io/badge/demo-replay%20a%20recorded%20run-2563EB)](https://dengyl20.github.io/native-context-editing/demo.html)
-[![Film](https://img.shields.io/badge/film-watch%20130%20s%20with%20sound-2563EB)](https://dengyl20.github.io/native-context-editing/#video)
-[![Annotations](https://img.shields.io/badge/annotation-100%20coding%20traces-2563EB)](https://dengyl20.github.io/native-context-editing/annotation.html)
-[![Weights](https://img.shields.io/badge/Hugging%20Face-LongCat%20NCE-3A4352)](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE)
-[![Python](https://img.shields.io/badge/python-3.9%2B-5B6474)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-5B6474)](LICENSE)
+[**Paper**](https://arxiv.org/abs/2610.25550) &nbsp; &nbsp; [**Project page**](https://dengyl20.github.io/native-context-editing/) &nbsp; &nbsp; [**Hugging Face weights**](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) &nbsp; &nbsp; [**100 traces (ZIP)**](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) &nbsp; &nbsp; [**Film · 2:10**](https://dengyl20.github.io/native-context-editing/#video)
 
 </div>
 
-## Start with one coding session
+NCE teaches an agent to **drop, rewrite and append** blocks of its own context as it works. On four coding benchmarks at 256K, LongCat NCE raises average task success from **48.3% to 53.9%** and uses **36% fewer tokens** per task than harness compaction. [See the results](#results).
 
-A video player drops frames. Five tests fail. The agent fixes the playback logic, replaces a 3,531-token log with a 273-token summary and runs the tests again. [Follow the edits](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits) or reproduce the training data locally.
+<p align="center">
+  <a href="https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&amp;turn=14&amp;view=edits&amp;block=12"><img src="docs/static/img/readme/annotation-demo.png" width="364" alt="Open the annotation demo. A test log shrinks from 3,531 to 273 tokens at turn 14."></a>
+  <a href="https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&amp;turn=28"><img src="docs/static/img/readme/inference-replay.png" width="364" alt="Open the inference replay. An agent tuning a MuJoCo simulation frees 13,375 tokens at turn 28."></a>
+</p>
+
+- **[Annotation demo](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12)** · Compare the original test output and its rewrite, then inspect the [training targets](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=segments).
+- **[Inference replay](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=28)** · Step through the agent’s edits and see the next prompt. [Explore all four runs](#see-it-work).
+
+## Install and quick start
+
+Run both examples with Python 3.9+ and the standard library.
 
 ```bash
 git clone https://github.com/dengyl20/native-context-editing.git
 cd native-context-editing
 python3 -m nce.annotate
+python3 -m nce.inference
 ```
 
-The command reconstructs the 20-turn session from its raw actions and teacher labels. It writes four training segments and an offline [reader](ANNOTATION.md) to `build/dual-buffer/`. Python 3.9+ includes everything needed for this example.
+`python3 -m nce.annotate` rebuilds a 20-turn coding session and its four training segments. Open `build/dual-buffer/reader.html` to explore the result offline. `python3 -m nce.inference` replays 40 turns of the MuJoCo run and checks which blocks survive each turn.
 
-| Resource | Open or run |
-| --- | --- |
-| 100 paired coding trajectories | [Interactive reader](https://dengyl20.github.io/native-context-editing/annotation.html) · [Files](docs/data/annotations/) · [ZIP](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) |
-| Annotate your own sessions | [Input formats and teacher prompts](ANNOTATION.md) · `python3 -m nce.annotate session.jsonl -o run` |
-| LongCat-Flash-Lite-Sparse NCE | [Checkpoint and training recipe](models/longcat/) · [Hugging Face](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) |
-| Run inference | [Replay and live model server](INFERENCE.md) · `python3 -m nce.inference` |
+[Annotation guide](ANNOTATION.md) · [Inference guide](INFERENCE.md) · [Python examples](examples/) · [Release v0.2.0](https://github.com/dengyl20/native-context-editing/releases/tag/v0.2.0)
 
----
+## Model weights
 
-<a href="docs/static/img/paper-figure-1.png">
-  <img src="docs/static/img/paper-figure-1.png" width="100%"
-       alt="Figure 1. Left: an agent's context before and after one editing turn, with a finished read dropped and a failing test result rewritten. Right: task success against token usage per task for NCE, tool-call editing and harness compaction across four budgets.">
-</a>
+[**SayaGugu/LongCat-Flash-Lite-Sparse-NCE**](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) is the LongCat checkpoint from the paper. It has 69B parameters, with 3B active per token. The 26 safetensors shards occupy about 138.3 GB.
 
-<p align="center"><sub><b>Figure 1.</b> An agent drops a spent read and rewrites a failing test result into the conclusion it drew (left), and so finishes tasks at lower token cost (right). The numbers behind the right panel are in <a href="#results">Results</a>.</sub></p>
+```bash
+python3 -m pip install huggingface_hub
+hf download SayaGugu/LongCat-Flash-Lite-Sparse-NCE --local-dir weights/longcat-nce
+python3 models/longcat/verify.py weights/longcat-nce
+```
 
-<p align="center"><sub><b>The film.</b> 130 seconds, with sound. Click to watch on the project page.</sub></p>
+The verifier checks file hashes, tensor shapes and token IDs. For annotation alone, [download the tokenizer](models/longcat/README.md#download). To run the model, follow the [serving instructions](INFERENCE.md#generate-an-edit-with-the-checkpoint) and [connect a coding agent](INFERENCE.md#connect-a-coding-harness).
 
-<p align="center"><a href="https://dengyl20.github.io/native-context-editing/#video" title="Watch the film on the project page"><img src="docs/static/videos/nce-poster-play.jpg" alt="Play the project film: a 130-second pass through a context being edited" width="100%"></a></p>
+[Training recipe](models/longcat/README.md#training-recipe) · [Hyperparameters](models/longcat/training.json) · [Weights and tokenizer](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE/tree/main) · [Base model](https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse)
 
-*[The project film](https://dengyl20.github.io/native-context-editing/#video) — one agent, one long task, and the edits it makes as it goes.*
+## The annotation pipeline
 
----
+[Browse the 100 traces](https://dengyl20.github.io/native-context-editing/annotation.html) · [Download the ZIP · 7.8 MB](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) · [Inspect the files](docs/data/annotations/) · [Teacher prompts](nce/annotate/prompts/)
+
+The collection covers 11 programming languages and 2,232 turns. Each session pairs a raw trajectory with teacher decisions, annotated actions, training segments and token counts. Together the 1,515 edits yield 258 segments.
+
+### Start with one coding session
+
+An agent replaces the frame buffer in a video player. Five tests fail. The full log helps the agent locate the bug, then a short summary preserves the failures for the next round.
+
+[![A 3,531-token test log becomes a 273-token summary that opens the next training segment](assets/annotation.svg)](ANNOTATION.md#a-worked-example)
+
+1. **Read the [raw action and its result](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=11&view=raw).** The log from turn 11 enters the context as block 12.
+2. **Find the [last use of the log](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=release&block=12).** The offline teacher checks later actions and marks the log eligible for editing after turn 12.
+3. **Inspect [the rewrite at turn 14](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12).** The online teacher rewrites the log and drops four other results. The runtime executes the edits.
+4. **Compare [segments 2 and 3](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=15&view=segments).** The edit closes segment 2. Segment 3 begins with the summary at the original address.
+
+For a case where the teacher revises its decision, follow [block 7 through review](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=17&view=release&block=7) and [its eventual rewrite](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=17&view=edits&block=7).
+
+### Reproduce or extend the collection
+
+```bash
+# Rebuild the 100 examples and compare all 258 training segments.
+python3 -m nce.annotate --all-examples --check
+
+# Annotate a new session with the built-in teachers and open run/reader.html.
+python3 -m nce.annotate examples/data/toy_trajectory.json --html -o run
+```
+
+Substitute your own [JSON or JSONL trace](ANNOTATION.md#annotate-a-new-session) for the sample file. The guide covers [model teachers](ANNOTATION.md#use-a-self-hosted-teacher), audits, token IDs and loss masks.
+
+## See it work
+
+The [inference replay](https://dengyl20.github.io/native-context-editing/demo.html) shows the blocks, model output and edit log for each turn. Pick an example below to start at an editing turn. Use **Copy turn link** to share the current step.
+
+| Recorded run | Benchmark | Peak tokens with NCE | Without edits |
+| --- | --- | ---: | ---: |
+| [Tune a MuJoCo model · turn 28](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=28) | Terminal-Bench 2.0 | 35,086 | 54,015 |
+| [Fix a Django admin URL · turn 37](https://dengyl20.github.io/native-context-editing/demo.html?case=django-14855&turn=37) | SWE-bench Verified | 75,734 | 123,551 |
+| [Fix Valkey cluster output · turn 22](https://dengyl20.github.io/native-context-editing/demo.html?case=valkey-790&turn=22) | SWE-bench Multilingual | 49,997 | 58,381 |
+| [Edit a million-row CSV · turn 11](https://dengyl20.github.io/native-context-editing/demo.html?case=large-scale-text-editing&turn=11) | Terminal-Bench 2.0 | 40,214 | 49,973 |
+
+The [recordings](docs/data/cases/) include token counts for the same actions with editing disabled. The Valkey row covers turns 0–30 of a 197-turn run.
 
 ## Results
 
-<a href="docs/static/img/readme/results.png">
-  <img src="docs/static/img/readme/results.png" width="100%"
-       alt="Two paired dot plots. Left, task success rises from harness compaction to NCE on every benchmark. Right, tokens per task fall, except on one Qwen terminal-bench row.">
-</a>
+At a 256K budget, NCE improves average success by **5.6 percentage points on LongCat** and **4.5 points on Qwen** over harness compaction. Mean tokens per task fall by 36% and 15%, respectively.
 
-<p align="center"><sub><b>Figure 2.</b> Task success and token usage per task (×10⁶), 256K budget, four benchmarks plus their average. The arrow runs from harness compaction to NCE. Values are printed on the average rows; every cell is in the tables below.</sub></p>
+[![Success rate and tokens per task for LongCat and Qwen on four benchmarks at a 256K budget](docs/static/img/readme/results.png)](https://dengyl20.github.io/native-context-editing/#results)
 
-Every benchmark moves the same way: success up, tokens down. On LongCat-Flash-Lite-Sparse the average rises from 48.3 to 53.9 (+5.6 points) while tokens per task fall from 7.76M to 4.96M (36% fewer). The same edits issued as tool calls stay below harness compaction, so the gain comes from expressing them natively. Qwen3.6-35B-A3B shows the same ordering without that baseline: +4.5 points, 15% fewer tokens.
+<details>
+<summary><b>Benchmark scores, token counts and smaller context budgets</b></summary>
 
-**LongCat-Flash-Lite-Sparse**, 256K budget. Success % / tokens per task (×10⁶). **Comp.** is harness compaction, a model-written summary once the history reaches the budget; **Tools** is tool-call editing, trained on the same edits as NCE.
+Each pair gives success (%) and tokens per task (millions). **Comp.** denotes harness compaction. **Tools** uses tool calls trained on the same edits as NCE.
+
+**LongCat-Flash-Lite-Sparse · 256K**
 
 | Benchmark | Comp. | Tools | NCE |
 |---|---|---|---|
@@ -76,7 +114,7 @@ Every benchmark moves the same way: success up, tokens down. On LongCat-Flash-Li
 | SWE-bench Pro | 39.4 / 9.50 | 39.7 / 8.46 | **44.9 / 6.42** |
 | **Average** | 48.3 / 7.76 | 47.3 / 7.29 | **53.9 / 4.96** |
 
-**Qwen3.6-35B-A3B**, 256K budget, no Tools baseline. Success % / tokens per task (×10⁶).
+**Qwen3.6-35B-A3B · 256K**
 
 | Benchmark | Comp. | NCE |
 |---|---|---|
@@ -86,7 +124,7 @@ Every benchmark moves the same way: success up, tokens down. On LongCat-Flash-Li
 | SWE-bench Pro | 43.6 / 5.82 | **45.3 / 4.92** |
 | **Average** | 52.4 / 4.21 | **56.9 / 3.57** |
 
-Terminal-Bench 2.0 at tighter budgets keeps the ordering: NCE has the highest success rate at every budget.
+**Terminal-Bench 2.0 · LongCat success (%) by context budget**
 
 | Budget | Comp. | Tools | NCE |
 |---|---|---|---|
@@ -95,38 +133,33 @@ Terminal-Bench 2.0 at tighter budgets keeps the ordering: NCE has the highest su
 | 64K | 27.0 | 29.2 | **32.6** |
 | 48K | 20.2 | 27.0 | **30.3** |
 
-NCE at 64K solves as many Terminal-Bench tasks as either baseline at 256K. At every budget it holds the same ordering and a lower cost: 38.2 against 32.6 at 256K, 34.8 against 25.8 at 128K, 32.6 against 27.0 at 64K, and 30.3 against 20.2 at 48K.
+NCE at 64K matches the 32.6% success rate of both baselines at 256K on Terminal-Bench 2.0.
 
----
+</details>
 
 ## What NCE is
 
-A long-horizon agent accumulates code, tool output, execution feedback and intermediate decisions into a history that outgrows any fixed window. NCE makes managing that history part of the language the model speaks.
+An agent working on a long task accumulates files, tool results and intermediate decisions. NCE gives each observation a stable two-token address. Alongside its next action, the model can emit edits that refer to these addresses. The runtime applies them and renders the next prompt from the updated blocks.
 
-The context becomes an ordered list of **addressable blocks**: the system prompt, the task, every observation, and any note the agent writes. Each block carries a persistent two-token address. The model reads a rendering of that list and emits, alongside its ordinary output, zero or more **edits**. A task-agnostic runtime executes the edits at the end of the turn, and the next prompt is rendered from the state they produce:
+[![Figure 1 from the paper. A worked edit on the left and the relationship between task success and token cost on the right.](docs/static/img/paper-figure-1.png)](docs/static/img/paper-figure-1.png)
 
-```
+```text
 S_{t+1} = Execute(S_t, e_t) ⊕ (a_t, b_t)
 ```
 
-The action `a_t` and the new observation `b_t` are appended exactly as they would be without editing; with `e_t` empty this is ordinary context growth.
-
-**Why this is native.** The meaning ships with the model. `<op_drop>` is one token of the vocabulary, and the model decides to write it in the same forward pass that writes the action, with no prompt text explaining a schema and no round trip through a tool. A checkpoint that has learned the grammar carries it into any harness unchanged, the way it carries `<eos>`. The difference is where the meaning lives: in the model's vocabulary, next to the words it already knows.
+After applying edits `e_t` to context `S_t`, the runtime adds the action `a_t` and its observation `b_t`. The model writes the edit and the action in the same generation.
 
 ## The grammar
 
-<a href="docs/static/img/readme/grammar.png">
-  <img src="docs/static/img/readme/grammar.png" width="100%"
-       alt="One edit as token chips: an envelope, the drop operator, and a two-token block address, which removes block 4 at the end of the turn.">
-</a>
+[![A drop operator and a two-token address inside an edit envelope remove block 4](docs/static/img/readme/grammar.png)](spec/grammar.md)
 
-An edit is one envelope around exactly one operator. One line of the model's own output:
+To drop block 4, the model copies its address inside one edit envelope.
 
-```
+```text
 <ctx><op_drop><sid_hi_00><sid_lo_04></ctx>
 ```
 
-Block 4 is addressed as `hi = 4 // 32 = 0`, `lo = 4 % 32 = 4`. Two adjacent address tokens name one block, and the model targets a block by copying the two tokens that open it. The grammar reserves **70 special tokens**:
+The high digit is `4 // 32 = 0` and the low digit is `4 % 32 = 4`. The grammar uses **70 special tokens**.
 
 | Tokens | Count | Meaning |
 |---|---|---|
@@ -135,44 +168,21 @@ Block 4 is addressed as `hi = 4 // 32 = 0`, `lo = 4 % 32 = 4`. Two adjacent addr
 | `<ctx>`, `</ctx>` | 2 | Envelope delimiters. Every edit is wrapped in exactly one pair. |
 | `<m_ro>` | 1 | Lock marker. The runtime locks the system prompt at the start of a session. |
 
-**Execution rules.**
+<details>
+<summary><b>Execution rules and context reminders</b></summary>
 
-- A turn may carry several edits, each introduced by a one-sentence rationale in plain text. The envelopes are stripped from the output before it enters the context; the rationale and the action remain.
-- An edit executes only if it is well formed: exactly one operator, at least one address for `drop`, one address followed by text for `rewrite`, non-empty text for `append`. A malformed envelope executes as a no-op.
-- Every address must name a block this session issued, and no edit may touch a locked block. A rejected edit changes nothing.
-- A rewrite of a block that is no longer live is applied as an append, so its text survives; the runtime reports `applied_as_append`.
-- An edit repeated verbatim within a turn executes once.
-- If at least one edit executed, the next prompt is rendered afresh. If none did, the next prompt extends the previous one and its prefix cache stays valid.
+- An edit contains one operator. A `drop` takes one or more addresses, a `rewrite` takes one address and replacement text, and an `append` takes a new note.
+- The runtime checks the syntax, issued addresses and locks. It skips malformed edits and duplicates within the turn.
+- A rewrite of a retired block becomes an append with status `applied_as_append`.
+- The runtime removes the envelopes from the action history and keeps the rationale and action. It rerenders the prompt after an edit. A turn without edits can reuse the prefix cache.
+- Both NCE and tool-call editing receive a soft reminder at 70% of the budget and a hard reminder at 95%.
 
-Under a budget `W` the runtime appends a transient reminder at 70% (soft) and 95% (hard) of `W`. Both NCE and tool-call editing use the same reminder text. The runtime keeps token counts outside the prompt.
+</details>
 
----
+<details>
+<summary><b>Use the Python runtime in an agent loop</b></summary>
 
-## See it work
-
-The [interactive replay](https://dengyl20.github.io/native-context-editing/demo.html) steps through four recorded runs turn by turn: the context as blocks, the edits the model wrote, and the state they produced. Scroll to any editing turn and watch the block list change.
-
-The four runs ship as plain JSON in [`docs/data/cases/`](docs/data/cases/), each with its peak context against the same run with editing disabled. `valkey-790` is an excerpt, turns 0–30 of a 197-turn run:
-
-| Run | Benchmark | Peak tokens | Without editing |
-|---|---|---|---|
-| `tune-mjcf` | Terminal-Bench 2.0 | 35,086 | 54,015 |
-| `django-14855` | SWE-bench Verified | 75,734 | 123,551 |
-| `valkey-790` | SWE-bench Multilingual | 49,997 | 58,381 |
-| `large-scale-text-editing` | Terminal-Bench 2.0 | 40,214 | 49,973 |
-
----
-
-## Install and quick start
-
-Run the tests and grammar example from the repository root. The optional token-level exporter uses [Hugging Face Tokenizers](ANNOTATION.md#how-the-pipeline-decides).
-
-```bash
-python3 -m unittest discover -s tests
-python3 examples/01_token_grammar.py
-```
-
-**Run one turn.** Two tool reads arrive. The agent drops the first and rewrites the second into what it learned.
+Run the [grammar example](examples/01_token_grammar.py) with `python3 examples/01_token_grammar.py`. In the example below, two reads arrive. The model drops the first and rewrites the second into a short diagnosis.
 
 ```python
 from nce import Runtime, encode_address
@@ -186,10 +196,10 @@ second = rt.add_block("tool", "src/timeparse/core.py:9:def parse_duration(text):
                       tool_name="read")
 
 output = (
-    "The composite branch is now visible; the first read is superseded.\n"
+    "The composite branch is now visible. The first read is superseded.\n"
     f"<ctx><op_drop>{encode_address(first.address)}</ctx>\n"
     f"<ctx><op_rewrite>{encode_address(second.address)} "
-    "src/timeparse/core.py:9 parse_duration() sums per-unit terms; "
+    "src/timeparse/core.py:9 parse_duration() sums per-unit terms. "
     "'1h30m' still returns 1800, since the minute term is divided by 60 twice.</ctx>\n"
     "Let me add the regression test."
 )
@@ -201,9 +211,7 @@ print(step.action_text)                     # rationale and action, envelopes re
 print(rt.prompt())                          # the next prompt, from the new state
 ```
 
-`rt.step` parses the output, executes the edits, records the remaining text as an action, and returns a `StepResult` whose `results` list reports one status per edit: `applied`, `applied_as_append`, or `rejected` with a reason (`unknown_address`, `not_live`, `locked`, `duplicate`, `address_exhausted`, and the grammar's own reasons such as `missing_address`, `bad_address`, `unexpected_content`).
-
-**Serve a batch of turns.**
+`rt.step` returns the action text and one result per edit. In a harness, pass that action to the environment and add the new observation.
 
 ```python
 rt = Runtime(budget=128_000)
@@ -216,34 +224,9 @@ while not done:
     rt.add_block("tool", observation, tool_name="bash")
 ```
 
-`rt.prompt()` renders the next prompt and issues a reminder when one is due; `rt.context_tokens()` returns its size. Pass a real tokenizer's counter as `Runtime(..., counter=nce.render.hf_counter(tok))`; the default `approx_tokens` is a dependency-free estimate.
+Pass a tokenizer with `Runtime(..., counter=nce.render.hf_counter(tok))` for exact token counts. The default `approx_tokens` estimates them. [More examples](examples/) cover streaming, edit traces and segment boundaries.
 
-**Five runnable scripts.** Each prints a transcript and asserts every claim it makes.
-
-- `examples/01_token_grammar.py` — the 70 tokens, the address code, the rendering, and the streaming parser across chunk boundaries.
-- `examples/02_runtime_edits.py` — `drop`, `rewrite`, `append`, and the cases the runtime refuses: locked, unissued, retired, duplicate, malformed, stray.
-- `examples/03_annotation_walkthrough.py` — how a recorded trajectory becomes blocks, release points, decision points and an edit script.
-- `examples/04_trace_render.py` — an edit trace as coloured terminal output; `--no-color` pipes cleanly.
-- `examples/05_distill_segments.py` — cutting an annotated trajectory into segments, each piece marked with a loss flag.
----
-
-## The annotation pipeline
-
-[![From a test run to an edited training prefix](assets/annotation.svg)](ANNOTATION.md)
-
-The offline teacher identifies the last use of each observation. The online teacher writes edits against the current state. The runtime executes those edits before the next decision. An audit checks the result, and each editing turn becomes a training boundary.
-
-The [100 released sessions](docs/data/annotations/) cover 2,232 turns across ten areas of software development. Their 1,515 operations produce 258 training segments. Each folder pairs the unannotated trace with its teacher record, annotated actions, rendered segments and token counts.
-
-```bash
-# Rebuild every annotated trajectory and compare the 258 training sequences.
-python3 -m nce.annotate --all-examples --check
-
-# Run the deterministic teachers on a fresh session.
-python3 -m nce.annotate examples/data/toy_trajectory.json -o build/fresh
-```
-
-Use the [full guide](ANNOTATION.md) to connect a self-hosted teacher, supply your own tool traces or export token IDs and loss masks.
+</details>
 
 ## Repository guide
 
@@ -260,7 +243,7 @@ Use the [full guide](ANNOTATION.md) to connect a self-hosted teacher, supply you
 
 ## Spec and conformance
 
-[`spec/`](spec/) is a normative, implementation-neutral statement of the language, written so two independent implementations agree on what a well-formed edit is and what it does: [`tokens.md`](spec/tokens.md), [`grammar.md`](spec/grammar.md), [`semantics.md`](spec/semantics.md), [`conformance.md`](spec/conformance.md). The tests drive the same JSON fixtures a second implementation can read, including every two-way split of every envelope through the streaming parser.
+The [vocabulary](spec/tokens.md), [grammar](spec/grammar.md) and [execution semantics](spec/semantics.md) define the language. Use the [conformance guide](spec/conformance.md) and [JSON fixtures](tests/fixtures/) to check a second implementation.
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -282,7 +265,7 @@ python3 -m unittest discover -s tests -v
 }
 ```
 
-Preprint: [arXiv:2610.25550](https://arxiv.org/abs/2610.25550). Maintained citation metadata lives in [`CITATION.cff`](CITATION.cff).
+[arXiv:2610.25550](https://arxiv.org/abs/2610.25550). Maintained citation metadata lives in [`CITATION.cff`](CITATION.cff).
 
 ## License
 

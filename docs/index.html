@@ -3,143 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Native Context Editing — Editing as Language</title>
-<meta name="description" content="NCE gives an LLM agent a grammar of dedicated special tokens for editing its own context as it generates, so context management becomes part of the model's own language.">
-<!-- Set before first paint so the reveal animations only ever arm when
-     scripting is on; with it off the page renders fully visible. -->
-<script>document.documentElement.classList.add("js");</script>
-
-<!-- ==========================================================================
-     CONFIG — everything a maintainer needs to edit lives in this block.
-     The arXiv id below is live; replace the link constants as needed.
-     ========================================================================== -->
+<title>Editing as Language · Native Context Editing</title>
+<meta name="description" content="Native Context Editing teaches agents to edit their own context. Explore 100 annotated coding sessions, replay model runs and download the LongCat NCE weights.">
+<link rel="canonical" href="https://dengyl20.github.io/native-context-editing/">
+<meta property="og:title" content="Editing as Language · Native Context Editing">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dengyl20.github.io/native-context-editing/">
+<meta property="og:description" content="See what an agent keeps, rewrites and drops. Explore 100 annotated traces and get the LongCat NCE model.">
+<meta property="og:image" content="https://dengyl20.github.io/native-context-editing/static/img/project-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Native Context Editing — training and inference examples from the NCE project">
+<meta name="twitter:card" content="summary_large_image">
 <script>
-  window.NCE = {
-    title: "Editing as Language: Teaching LLM Agents a Grammar for Native Context Editing",
-    // How the title breaks on the page. `title` stays the canonical string for
-    // <title> and the citation; these are the display lines, set by hand so the
-    // colon lands on its own line and the widest line stays under the shell.
-    titleLines: [
-      "Editing as Language:",
-      "Teaching LLM Agents a Grammar",
-      "for Native Context Editing"
-    ],
-    shortTitle: "Native Context Editing",
-    method: "NCE",
-
-    links: {
-      paper:   "",                                        // e.g. "paper.pdf" once you host a copy
-      arxiv:   "https://arxiv.org/abs/2610.25550",
-      code:    "https://github.com/dengyl20/native-context-editing",
-      demo:    "demo.html",
-      video:   "static/videos/nce.mp4?v=3",
-      poster:  "static/videos/nce-poster.jpg?v=3"
-    },
-
-    authors: [
-      { name: "Yunlong Deng", url: "https://openreview.net/profile?id=~Yunlong_Deng1", affil: [1,3], markers: ["*"] },
-      { name: "Yan Li",       url: "https://openreview.net/profile?id=~Yan_Li44",      affil: [2],   markers: ["*"] },
-      { name: "Xing Hu",      url: "https://openreview.net/profile?id=~Xing_Hu7",      affil: [3],   markers: [] },
-      { name: "Yida Zhu",     url: "https://openreview.net/profile?id=~Yida_Zhu1",     affil: [3],   markers: [] },
-      { name: "Sean Du",      url: "https://openreview.net/profile?id=~Sean_Du1",      affil: [2],   markers: [] },
-      { name: "Weiyang Liu",  url: "https://openreview.net/profile?id=~Weiyang_Liu1",  affil: [1],   markers: ["†"] },
-      { name: "Guangyi Chen", url: "https://openreview.net/profile?id=~Guangyi_Chen1", affil: [4,5], markers: ["†"] }
-    ],
-    affiliations: [
-      { n: 1, text: "The Chinese University of Hong Kong" },
-      { n: 2, text: "Nanyang Technological University" },
-      { n: 3, text: "Meituan LongCat Team" },
-      { n: 4, text: "Mohamed bin Zayed University of Artificial Intelligence" },
-      { n: 5, text: "Carnegie Mellon University" }
-    ],
-    notes: [
-      { marker: "*", text: "Equal contribution." },
-      { marker: "†", text: "Corresponding authors." }
-    ]
-  };
+  document.documentElement.classList.add("js");
+  try {
+    const theme = localStorage.getItem("nce-theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch {}
 </script>
-
 <link rel="stylesheet" href="static/fonts.css">
 <link rel="stylesheet" href="static/tokens.css">
-<link rel="stylesheet" href="static/site.css">
 <link rel="stylesheet" href="static/hero/hero-blocks.css">
+<link rel="stylesheet" href="static/site.css">
 <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ---------------------------------------------------------------- header -->
+
 <header class="site-header">
   <div class="shell site-header__inner">
-    <a class="site-header__mark" href="#top">
+    <a class="site-header__mark" href="#top" aria-label="LongCat · Native Context Editing">
       <span class="logo logo--header" role="img" aria-label="LongCat"></span>
-      <span data-bind="method">NCE</span>
+      <span>NCE</span>
     </a>
     <nav class="site-nav" aria-label="Sections">
-      <a href="#idea">Idea</a>
-      <a href="#method">Method</a>
+      <a href="#demo">Demos</a>
+      <a href="#resources">Resources</a>
+      <a class="is-optional" href="#idea">Grammar</a>
+      <a href="#method">Training</a>
       <a href="#results">Results</a>
-      <a class="is-optional" href="#citation">Citation</a>
-      <a href="demo.html">Demo</a>
+      <a class="is-optional" href="#citation">Cite</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<span id="top"></span>
-
-<!-- ------------------------------------------------------------------ hero -->
-<section class="hero hero--bg">
-  <div class="hero-bg" aria-hidden="true">
-    <canvas data-hero-blocks></canvas>
-  </div>
+<section class="hero hero--bg" id="top" aria-labelledby="paper-title">
+  <div class="hero-bg" aria-hidden="true"><canvas data-hero-blocks></canvas></div>
   <div class="shell">
-    <span class="logo logo--hero" role="img" aria-label="LongCat"></span>
-    <h1 class="hero__title" data-bind="title">Editing as Language: Teaching LLM Agents a Grammar for Native Context Editing</h1>
-
-    <p class="hero__authors" id="authors"></p>
-    <p class="hero__affil" data-bind="affiliation"></p>
-    <p class="hero__notes" id="notes"></p>
-
+    <h1 class="hero__title" id="paper-title">
+      <span>Editing as <em>Language</em><span class="sr-only">:</span></span>
+      <span class="hero__subtitle">Teaching LLM Agents a Grammar for Native Context Editing</span>
+    </h1>
+    <div class="hero__authors" id="authors">
+      <a class="hero__author" href="https://openreview.net/profile?id=~Yunlong_Deng1">Yunlong Deng<sup>1,3*</sup></a>
+      <a class="hero__author" href="https://openreview.net/profile?id=~Yan_Li44">Yan Li<sup>2*</sup></a>
+      <a class="hero__author" href="https://openreview.net/profile?id=~Xing_Hu7">Xing Hu<sup>3</sup></a>
+      <a class="hero__author" href="https://openreview.net/profile?id=~Yida_Zhu1">Yida Zhu<sup>3</sup></a>
+      <a class="hero__author" href="https://openreview.net/profile?id=~Sean_Du1">Sean Du<sup>2</sup></a>
+      <a class="hero__author" href="https://openreview.net/profile?id=~Weiyang_Liu1">Weiyang Liu<sup>1†</sup></a>
+      <a class="hero__author" href="https://openreview.net/profile?id=~Guangyi_Chen1">Guangyi Chen<sup>4,5†</sup></a>
+    </div>
+    <div class="hero__affil" id="affiliations">
+      <span><sup>1</sup>&nbsp;The Chinese University of Hong Kong</span>
+      <span><sup>2</sup>&nbsp;Nanyang Technological University</span>
+      <span><sup>3</sup>&nbsp;Meituan LongCat Team</span>
+      <span><sup>4</sup>&nbsp;Mohamed bin Zayed University of Artificial Intelligence</span>
+      <span><sup>5</sup>&nbsp;Carnegie Mellon University</span>
+    </div>
+    <p class="hero__notes" id="notes"><span>*</span> Equal contribution <span>†</span> Corresponding authors</p>
     <div class="hero__links">
-      <a class="btn btn--primary" data-link="arxiv" data-fallback="paper" href="#">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
-        <span data-bind="paper-label">Paper</span>
+      <a class="btn" href="https://arxiv.org/abs/2610.25550">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v5h5M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM9 12h6m-6 4h6"/></svg>
+        Paper
       </a>
-      <a class="btn" data-link="code" href="#">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-        Code
+      <a class="btn" href="https://github.com/dengyl20/native-context-editing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>
+        GitHub
       </a>
-      <a class="btn" data-link="demo" href="#">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-        Inference replay
+      <a class="btn btn--primary" href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
+        <span><span class="model-label">Model </span>weights</span>
       </a>
-      <a class="btn" href="annotation.html">100 annotated traces</a>
-      <a class="btn" href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">Model weights</a>
+      <a class="btn" href="https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip" aria-label="Download the dataset of 100 annotated traces as a ZIP file">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Dataset <span class="filetype">ZIP</span>
+      </a>
+      <a class="btn btn--film" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z"/></svg>
+        Film <span class="filetype">2:10</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ------------------------------------------------------------------ film
-     The film sits directly under the hero: it is the shortest honest answer
-     to "what is this", and the page should not make a reader scroll three
-     sections to find it. It carries its own heading for the outline, but the
-     visible label stays a compact rail so nothing competes with the hero. -->
+<section class="shell demos" id="demo" aria-label="Interactive demos">
+  <article class="demo-card" id="training-demo">
+    <div class="demo-card__top">
+      <span class="eyebrow">Training data</span><span class="demo-count">100 coding traces</span>
+    </div>
+    <h2><a id="annotation-link" href="annotation.html?trace=dual-buffer&amp;turn=14&amp;view=edits&amp;block=12">Annotation demo <span aria-hidden="true">↗</span></a></h2>
+    <p class="demo-description">Follow a video player fix from raw tool output to the exact tokens the agent learns to write.</p>
+    <div class="preview preview--annotation">
+      <div class="preview__header">
+        <span><span class="chip chip--rewrite">rewrite</span> <span class="address" id="example-address">00:12</span></span>
+        <span class="mono" id="example-kind">Test output · tokens</span>
+      </div>
+      <div class="compare" aria-live="polite" aria-atomic="true">
+        <div class="compare__row"><span>Raw</span><span class="meter"><i></i></span><b id="raw-count">3,531</b></div>
+        <div class="compare__row"><span>Edited</span><span class="meter"><i id="kept-meter" style="width:7.73%"></i></span><b id="kept-count">273</b></div>
+      </div>
+      <p class="preview__note" id="example-note">The summary keeps the five failing tests and the error locations.</p>
+    </div>
+    <div class="preview__controls">
+      <div class="turn-picks" role="group" aria-label="Preview a training turn" id="training-turns" hidden></div>
+      <a class="go" id="annotation-open" href="annotation.html?trace=dual-buffer&amp;turn=14&amp;view=edits&amp;block=12">Open trace <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <article class="demo-card" id="inference-demo">
+    <div class="demo-card__top">
+      <span class="eyebrow">Model behavior</span><span class="demo-count">4 recorded runs</span>
+    </div>
+    <h2><a id="inference-link" href="demo.html?case=tune-mjcf&amp;turn=28">Inference replay <span aria-hidden="true">↗</span></a></h2>
+    <p class="demo-description">Watch LongCat tune a MuJoCo simulation and edit its working context inside a 48K budget.</p>
+    <div class="preview preview--inference">
+      <div class="preview__header">
+        <span class="legend-key"><i></i>NCE</span><span class="legend-key unedited"><i></i>Without edits</span>
+        <span class="mono axis-text">Context tokens</span>
+      </div>
+      <div id="session-chart" class="session-chart" aria-label="The first 40 turns peak at 35,086 context tokens with NCE and 54,015 without editing." role="img">
+        <span>35,086 tokens with edits · 54,015 without</span>
+      </div>
+      <p class="preview__note" id="inference-note" aria-live="polite">Turn 28 frees 13,375 tokens across 21 edits.</p>
+    </div>
+    <div class="preview__controls">
+      <div class="turn-picks" role="group" aria-label="Preview an inference turn" id="run-turns" hidden></div>
+      <a class="go" id="inference-open" href="demo.html?case=tune-mjcf&amp;turn=28">Open replay <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="resources section" id="resources" aria-labelledby="resources-title">
+  <div class="shell">
+    <div class="resources__head">
+      <div>
+        <p class="eyebrow">Resources</p>
+        <h2 id="resources-title">Run NCE</h2>
+      </div>
+      <a class="version-link" href="https://github.com/dengyl20/native-context-editing/releases/tag/v0.2.0">Release v0.2.0 ↗</a>
+    </div>
+    <div class="resource-list">
+      <article id="weights" class="resource">
+        <div>
+          <h3><a href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">LongCat-Flash-Lite-Sparse NCE ↗</a></h3>
+          <p>69B parameters · 3B active · 26 safetensors shards · 138.3 GB</p>
+          <div class="resource-links">
+            <a href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE/tree/main">Weights and tokenizer</a>
+            <a href="https://github.com/dengyl20/native-context-editing/tree/main/models/longcat">Training recipe</a>
+          </div>
+        </div>
+        <div class="command">
+          <div><span>Download with the Hugging Face CLI</span><button type="button" data-copy="get-weights" hidden>Copy</button></div>
+          <pre><code id="get-weights">hf download SayaGugu/LongCat-Flash-Lite-Sparse-NCE \
+  --local-dir weights/longcat-nce</code></pre>
+        </div>
+      </article>
+      <article id="annotations" class="resource">
+        <div>
+          <h3><a href="https://github.com/dengyl20/native-context-editing/blob/main/ANNOTATION.md">Annotation pipeline ↗</a></h3>
+          <p>100 paired sessions · 1,515 edits · 258 training segments</p>
+          <div class="resource-links">
+            <a href="https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip">Data ZIP · 7.8 MB</a>
+            <a href="https://github.com/dengyl20/native-context-editing/tree/main/nce/annotate/prompts">Teacher prompts</a>
+            <a href="https://github.com/dengyl20/native-context-editing/blob/main/ANNOTATION.md#annotate-a-new-session">Use your own trace</a>
+          </div>
+        </div>
+        <div class="command">
+          <div><span>Build the offline reader · Python 3.9+</span><button type="button" data-copy="run-annotation" hidden>Copy</button></div>
+          <pre><code id="run-annotation">git clone https://github.com/dengyl20/native-context-editing.git
+cd native-context-editing
+python3 -m nce.annotate</code></pre>
+        </div>
+      </article>
+      <article id="runtime" class="resource">
+        <div>
+          <h3><a href="https://github.com/dengyl20/native-context-editing/blob/main/INFERENCE.md">Inference runtime ↗</a></h3>
+          <p>Replay a recorded run locally or connect the NCE checkpoint to your coding agent.</p>
+          <div class="resource-links">
+            <a href="https://github.com/dengyl20/native-context-editing/blob/main/INFERENCE.md#generate-an-edit-with-the-checkpoint">Serve the model</a>
+            <a href="https://github.com/dengyl20/native-context-editing/blob/main/INFERENCE.md#connect-a-coding-harness">Harness integration</a>
+          </div>
+        </div>
+        <div class="command">
+          <div><span>Replay from the repository root</span><button type="button" data-copy="run-inference" hidden>Copy</button></div>
+          <pre><code id="run-inference">python3 -m nce.inference</code></pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="film" id="video">
   <div class="shell">
-    <div class="film__rail">
-      <span class="eyebrow">The project film</span>
-      <span class="film__meta">16:9 &middot; 130&nbsp;s &middot; with sound</span>
+    <div class="film__about">
+      <p class="eyebrow">Project film · 2 min 10 s</p>
+      <h2>What should an agent keep?</h2>
+      <p class="lead">A file listing leads to a function. A test run reveals a bug. As the work progresses, the agent decides which details to preserve and which results have served their purpose.</p>
+      <a class="go" href="#method">How the model learns to edit <span aria-hidden="true">↓</span></a>
     </div>
-
     <figure class="film__figure">
       <div class="film__stage" id="pv-stage">
-        <video id="pv" controls preload="metadata" playsinline
+        <video id="pv" controls preload="none" playsinline
                poster="static/videos/nce-poster.jpg?v=3"
                aria-label="Project film: Editing as Language, 130 seconds, with sound"
                width="1920" height="1080">
@@ -157,67 +239,49 @@
           Sound on
         </button>
         <div class="film__fallback" id="pv-fallback" hidden>
-          The overview video is not bundled in this build.
+          Open <a href="static/videos/nce.mp4?v=3">the film as an MP4</a>.
         </div>
       </div>
-      <figcaption class="film__caption">
-        <h2 class="sr-only">The project film</h2>
-        <p class="film__lede">
-          <span class="film__title">Editing as Language</span> &mdash; one agent, one long task,
-          and the edits it makes along the way: the grammar, a recorded edit turn, and the
-          measurements behind the results.
-        </p>
-      </figcaption>
+      <figcaption class="sr-only">Editing as Language, a 130-second introduction to NCE with sound.</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- -------------------------------------------------------------- teaser -->
+
 <section class="section section--teaser" id="teaser">
   <div class="shell">
     <figure class="teaser reveal">
-      <div class="teaser__frame">
-        <!-- The figure is a light-ground raster, so it ships in both cuts: a
-             white-ground PNG is the brightest object on a dark page and reads
-             as a hole in the layout. The two are pixel-identical in geometry;
-             only the palette differs, and CSS picks one from the theme. The
-             SVG stands in automatically if a raster is ever missing. -->
-        <img src="static/img/teaser.png"
+      <div class="teaser__frame" tabindex="0" role="region" aria-label="Context before and after an edit">
+        <img loading="lazy" src="static/img/teaser.png"
              alt="Before an edit turn, four addressable context blocks: system, task, and two tool outputs. After the turn, one block is rewritten to a note, one is dropped, the first two are kept, and a new note is appended."
              width="2560" height="800" id="teaser-img" class="teaser__fig teaser__fig--light">
-        <img src="static/img/teaser-dark.png" alt="" aria-hidden="true"
+        <img loading="lazy" src="static/img/teaser-dark.png" alt="" aria-hidden="true"
              width="2560" height="800" class="teaser__fig teaser__fig--dark">
-        <img src="static/img/teaser.svg" alt="" width="1280" height="434" id="teaser-svg" hidden>
+        <img loading="lazy" src="static/img/teaser.svg" alt="" width="1280" height="434" id="teaser-svg" hidden>
       </div>
       <figcaption>
         Context is an ordered list of blocks, each named by a two-token address. The model emits
-        edits in its own output; a runtime executes them at the end of the turn, so the next
-        prompt is built from the context those edits produce.
+        edits in its own output. A runtime executes them at the end of the turn, so the next
+        prompt is built from the updated state.
       </figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ------------------------------------------------------------------ idea -->
+
 <section class="section" id="idea">
   <div class="shell">
     <div class="section__head reveal">
-      <p class="eyebrow">The idea</p>
-      <h2>Context editing, made native</h2>
-      <p class="lead">
-        A rule fires on size alone and cannot tell which information the task still needs. A tool
-        call takes its meaning from a schema the harness declares in the prompt. NCE makes the
-        edit part of the language the model already speaks, so its meaning ships with the model
-        and holds in every harness.
-      </p>
+      <p class="eyebrow">The grammar</p>
+      <h2>Three operations on the active context</h2>
+      <p class="lead">The agent writes an edit alongside its next action. The runtime reads the edit, updates the addressed blocks and passes the action to the harness.</p>
     </div>
 
     <div class="pillars reveal">
       <article class="pillar">
         <span class="pillar__label">Vocabulary</span>
         <h3>Dedicated tokens</h3>
-        <p>Seventy reserved tokens name the pieces of an edit. Address tokens name a block;
-           operator tokens say what happens to it.</p>
+        <p>The vocabulary reserves 70 tokens for editing. Two address tokens identify one of 1,024 blocks.</p>
         <div class="chips chips--stack">
           <span class="chip chip--addr"><span class="chip-token">&lt;sid_hi_12&gt;</span><span class="chip-token">&lt;sid_lo_07&gt;</span></span>
           <span class="chip chip--op chip--drop"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg><span class="chip-label">drop</span></span>
@@ -229,8 +293,7 @@
       <article class="pillar">
         <span class="pillar__label">Composition rules</span>
         <h3>Well-formed edits</h3>
-        <p>An edit is one envelope around one operator. The rules are small enough to state in a
-           line each, and a malformed envelope executes as a no-op.</p>
+        <p>Each envelope contains one operator and its arguments. The runtime checks the syntax and each target address.</p>
         <div class="chips chips--stack">
           <span class="chip chip--env"><span class="chip-token">&lt;ctx&gt;</span></span>
           <span class="chip chip--env"><span class="chip-token">&lt;/ctx&gt;</span></span>
@@ -240,10 +303,9 @@
       <article class="pillar">
         <span class="pillar__label">Semantics</span>
         <h3>One edit, one transition</h3>
-        <p>Each well-formed edit binds to exactly one transition of the context state, executed by
-           a task-agnostic runtime, in every harness.</p>
+        <p>The runtime applies valid edits in order, then adds the action and its new observations.</p>
         <div class="chips chips--stack">
-          <span class="mono">S<sub>t+1</sub> = Execute(S<sub>t</sub>, e<sub>t</sub>)</span>
+          <span class="mono">S′ = Execute(S, e)</span>
         </div>
       </article>
     </div>
@@ -282,15 +344,16 @@
         </span>
       </div>
     </div>
+    <a class="go section-link" href="https://github.com/dengyl20/native-context-editing/tree/main/spec">Read the grammar specification <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
-<!-- ---------------------------------------------------------------- method -->
+
 <section class="section section--tint" id="method">
   <div class="shell">
     <div class="section__head reveal">
-      <p class="eyebrow">Method</p>
-      <h2>From recorded trajectories to a learned editing policy</h2>
+      <p class="eyebrow">Training</p>
+      <h2>How the agent learns to edit</h2>
       <p class="lead">
         Two teachers turn a recorded session into training segments. The first finds the last
         use of each observation. The second edits the live context. Follow the process in
@@ -300,49 +363,58 @@
 
     <div class="pipeline reveal">
       <article class="step">
-        <h3>Recorded trajectories</h3>
-        <p>A task, a sequence of agent actions and the observations each action produced.</p>
+        <h3>Record a session</h3>
+        <p>The agent replaces a video player’s frame buffer. Its test run returns a log with five failures.</p>
+        <a href="annotation.html?trace=dual-buffer&amp;turn=11&amp;view=raw">Read the raw turn <span aria-hidden="true">→</span></a>
       </article>
       <article class="step">
-        <h3>Offline release teacher</h3>
-        <p>Reads the full trajectory and assigns each block a release point: the turn after which
-           it may be edited. A block is released only when the teacher can cite the event that
-           ended its use.</p>
+        <h3>Find the last use</h3>
+        <p>An offline teacher checks later actions. After turn 12, the agent can work from a summary of the log.</p>
+        <a href="annotation.html?trace=dual-buffer&amp;turn=14&amp;view=release&amp;block=12">Check the evidence <span aria-hidden="true">→</span></a>
       </article>
       <article class="step">
-        <h3>Online edit teacher</h3>
-        <p>Sees the current blocks, their eligibility and the trigger. Writes native edits and a short rationale.</p>
+        <h3>Edit the context</h3>
+        <p>At turn 14, the online teacher rewrites the log at its original address and drops four other results.</p>
+        <a href="annotation.html?trace=dual-buffer&amp;turn=14&amp;view=edits&amp;block=12">See the rewrite <span aria-hidden="true">→</span></a>
       </article>
       <article class="step">
-        <h3>Evolving-context distillation</h3>
-        <p>After the audit, every editing turn closes a segment. The next segment starts with the edited state.</p>
+        <h3>Build the targets</h3>
+        <p>The rewrite closes a training segment. The next segment starts with the summary in place.</p>
+        <a href="annotation.html?trace=dual-buffer&amp;turn=15&amp;view=segments">View the loss mask <span aria-hidden="true">→</span></a>
       </article>
       <article class="step">
-        <h3>Deploy</h3>
-        <p>The model generates a turn, the runtime executes the edits it contains, and generation
-           resumes from the edited context.</p>
+        <h3>Run the model</h3>
+        <p>At inference time LongCat writes its own edits. The runtime applies them before the next turn.</p>
+        <a href="demo.html?case=tune-mjcf&amp;turn=28">Watch LongCat edit <span aria-hidden="true">→</span></a>
       </article>
+    </div>
+    <div class="related">
+      <a class="go" href="https://github.com/dengyl20/native-context-editing/blob/main/ANNOTATION.md">Read the annotation guide ↗</a>
+      <a class="go" href="annotation.html?trace=dual-buffer&amp;turn=17&amp;view=release&amp;block=7">See why block 7 stays longer →</a>
     </div>
   </div>
 </section>
 
-<!-- --------------------------------------------------------------- results -->
+
 <section class="section" id="results">
   <div class="shell">
     <div class="section__head reveal">
       <p class="eyebrow">Results</p>
       <h2>Higher success with fewer tokens</h2>
-      <p class="lead">
-        Evaluated on four long-horizon agentic benchmarks at a 256K budget: Terminal-Bench 2.0,
-        SWE-bench Verified, SWE-bench Multilingual, and SWE-bench Pro.
-      </p>
+      <p class="lead">Across four benchmarks at 256K, LongCat NCE solves more tasks and processes fewer tokens per task than harness compaction.</p>
+    </div>
+
+    <div class="results-lead reveal">
+      <p><strong>53.9<span>%</span></strong><span>Mean task success<br>up from 48.3%</span></p>
+      <p><strong>4.96<span>M</span></strong><span>Tokens per task<br>down from 7.76M</span></p>
+      <p><strong>36<span>%</span></strong><span>Fewer tokens<br>across four benchmarks</span></p>
     </div>
 
     <div class="tables reveal">
       <div class="table-block">
         <h3>LongCat-Flash-Lite-Sparse</h3>
-        <p class="caption">Success rate (%) and tokens per task (&times;10<sup>6</sup>, 10% trimmed mean over tasks).</p>
-        <div class="table-scroll">
+        <p class="caption">256K budget. Tokens per task in millions, measured with a 10% trimmed mean. Deltas compare NCE with harness compaction.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="LongCat results">
           <table class="data-table">
             <caption class="sr-only">LongCat-Flash-Lite-Sparse results at 256K</caption>
             <thead>
@@ -371,8 +443,8 @@
 
       <div class="table-block">
         <h3>Qwen3.6-35B-A3B</h3>
-        <p class="caption">The same training recipe transfers to a second base model.</p>
-        <div class="table-scroll">
+        <p class="caption">256K budget. Mean success rises from 52.4% to 56.9% on the second base model.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Qwen results">
           <table class="data-table">
             <caption class="sr-only">Qwen3.6-35B-A3B results at 256K</caption>
             <thead>
@@ -401,9 +473,8 @@
 
       <div class="table-block">
         <h3>Terminal-Bench 2.0 across context budgets</h3>
-        <p class="caption">Success rate (%) for LongCat as the budget shrinks. The advantage over
-          harness compaction widens as the window tightens.</p>
-        <div class="table-scroll">
+        <p class="caption">At 64K, NCE matches the 32.6% success rate of the two baselines at 256K.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Results across context budgets">
           <table class="data-table">
             <caption class="sr-only">Terminal-Bench 2.0 success rate by budget</caption>
             <thead>
@@ -424,27 +495,7 @@
   </div>
 </section>
 
-<!-- ------------------------------------------------------------------ demo -->
-<section class="section section--tint" id="demo">
-  <div class="shell">
-    <div class="cta-card reveal">
-      <div>
-        <p class="eyebrow">Interactive</p>
-        <h2 style="margin-bottom:var(--space-2)">Watch an edit turn happen</h2>
-        <p class="lead" style="margin-bottom:0">
-          Step through a real run turn by turn: the block list changes as edits execute, the
-          token count falls, and the agent keeps working.
-        </p>
-      </div>
-      <a class="btn btn--primary" href="demo.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-        Open the replay
-      </a>
-    </div>
-  </div>
-</section>
 
-<!-- -------------------------------------------------------------- citation -->
 <section class="section" id="citation">
   <div class="shell">
     <div class="section__head reveal">
@@ -452,7 +503,7 @@
       <h2>Cite this work</h2>
     </div>
     <div class="citation reveal">
-      <button class="copy-btn" id="copy-cite" type="button">Copy</button>
+      <button class="copy-btn" data-copy="bibtex" hidden id="copy-cite" type="button">Copy</button>
       <pre id="bibtex">@misc{deng2026nce,
   title         = {Editing as Language: Teaching {LLM} Agents a Grammar for Native Context Editing},
   author        = {Yunlong Deng and Yan Li and Xing Hu and Yida Zhu and Sean Du and Weiyang Liu and Guangyi Chen},
@@ -476,132 +527,24 @@
     </div>
     <p class="site-footer__legal">
       Released under the <a href="https://github.com/dengyl20/native-context-editing/blob/main/LICENSE">MIT licence</a>.
-      Code on <a href="https://github.com/dengyl20/native-context-editing">GitHub</a>.
+      <a href="https://github.com/dengyl20/native-context-editing">GitHub</a> ·
+      <a href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">Hugging Face</a> ·
+      <a href="annotation.html">Annotations</a> · <a href="demo.html">Inference</a>
     </p>
   </div>
 </footer>
 
+
 <script>
-/* Minimal, dependency-free behaviour. Progressive: the page reads fine with JS off. */
 (function () {
   "use strict";
-
-  // ---- bind config into the DOM -------------------------------------------
-  var C = window.NCE || {};
-
-  function setText(sel, text) {
-    document.querySelectorAll('[data-bind="' + sel + '"]').forEach(function (el) {
-      el.textContent = text;
-    });
-  }
-  if (C.title) {
-    // The display lines are set by hand in CONFIG.titleLines; the canonical
-    // title still goes to <title>. Fall back to the colon break if a maintainer
-    // only edits `title`.
-    var el = document.querySelector('[data-bind="title"]');
-    if (el) {
-      var lines = C.titleLines && C.titleLines.length
-        ? C.titleLines
-        : (function (t) {
-            var at = t.indexOf(": ");
-            return at > -1 ? [t.slice(0, at + 1), t.slice(at + 2)] : [t];
-          })(C.title);
-      el.textContent = "";
-      lines.forEach(function (line, i) {
-        el.appendChild(document.createTextNode(line));
-        if (i < lines.length - 1) {
-          // The space matters only where the <br> is hidden (phone widths,
-          // see .hero__title br); at the end of a rendered line it collapses.
-          el.appendChild(document.createTextNode(" "));
-          el.appendChild(document.createElement("br"));
-        }
-      });
-    }
-    document.title = C.title;
-  }
-  setText("method", C.method || "NCE");
-  // affiliations — the numbered institution line under the author list
-  var affil = document.querySelector('[data-bind="affiliation"]');
-  if (affil) {
-    if (C.affiliations && C.affiliations.length) {
-      C.affiliations.forEach(function (a, i) {
-        if (i) affil.appendChild(document.createTextNode(" \u00b7 "));
-        // One institution wraps as a unit; only the separators break lines.
-        var part = document.createElement("span");
-        part.className = "affil-item";
-        var n = document.createElement("sup");
-        n.className = "affil-mark";
-        n.textContent = a.n;
-        part.appendChild(n);
-        // A non-breaking space keeps the number with the first word of the
-        // institution, so a wrapped line never starts with "Mohamed..." and
-        // leaves its "4" stranded at the end of the previous one.
-        part.appendChild(document.createTextNode("\u00a0" + a.text.replace(/ /, "\u00a0")));
-        affil.appendChild(part);
-      });
-      affil.classList.add("hero__affil--list");
-    } else {
-      setText("affiliation", C.affiliation || "");
-    }
-  }
-
-  // authors
-  var authors = document.getElementById("authors");
-  if (authors && C.authors) {
-    C.authors.forEach(function (a, i) {
-      if (i) authors.appendChild(document.createTextNode("  "));
-      var link = document.createElement("a");
-      link.className = "hero__author";
-      link.href = a.url;
-      link.textContent = a.name;
-      // Numbers name the affiliations, as on the paper's title page; the
-      // symbols carry the equal-contribution and corresponding-author notes.
-      (a.affil || []).forEach(function (n, k) {
-        var s = document.createElement("sup");
-        s.className = "affil-mark";
-        s.textContent = (k ? "," : "") + n;
-        link.appendChild(s);
-      });
-      (a.markers || []).forEach(function (m) {
-        var s = document.createElement("sup");
-        s.textContent = m;
-        link.appendChild(s);
-      });
-      authors.appendChild(link);
-    });
-  }
-
-  // notes under the author list
-  var notes = document.getElementById("notes");
-  if (notes && C.notes) {
-    C.notes.forEach(function (n, i) {
-      if (i) notes.appendChild(document.createTextNode("  "));
-      var m = document.createElement("span");
-      m.className = "marker";
-      m.textContent = n.marker;
-      notes.appendChild(m);
-      notes.appendChild(document.createTextNode(" " + n.text));
-    });
-  }
-
-  // links — data-link names a key in NCE.links; data-fallback names a second
-  // key to try before the button is dropped from the page.
-  var L = C.links || {};
-  document.querySelectorAll("[data-link]").forEach(function (el) {
-    var url = L[el.getAttribute("data-link")] || L[el.getAttribute("data-fallback")];
-    if (url) { el.setAttribute("href", url); }
-    else { el.setAttribute("hidden", ""); }
-  });
-  // label the primary button for where it actually points
-  if (L.arxiv) { setText("paper-label", "arXiv"); }
-
   // ---- teaser: swap the raster figure for the vector one if it is missing --
   var img = document.getElementById("teaser-img");
   var alt = document.getElementById("teaser-svg");
   if (img && alt) {
-    var test = new Image();
+    var test = img;
     test.onerror = function () { img.hidden = true; alt.hidden = false; };
-    test.src = img.getAttribute("src");
+    if (img.complete && !img.naturalWidth) test.onerror();
   }
 
   // ---- video: fall back cleanly if the file is not bundled -----------------
@@ -649,7 +592,7 @@
       });
     }
 
-    if (location.hash === "#video") {
+    function launchFilm() {
       var go = function () {
         var p = v.play();
         if (p && p.catch) {
@@ -665,9 +608,12 @@
           });
         }
       };
-      if (v.readyState >= 3 || v.preload !== "none") { go(); }
-      else { v.addEventListener("loadeddata", go, { once: true }); }
+      go();
     }
+    if (location.hash === "#video") launchFilm();
+    document.querySelectorAll('a[href="#video"]').forEach(function (link) {
+      link.addEventListener("click", function () { if (v.paused) launchFilm(); });
+    });
   }
 
   // ---- theme toggle, remembered ------------------------------------------
@@ -688,24 +634,6 @@
     });
   }
 
-  // ---- copy the BibTeX ----------------------------------------------------
-  var copy = document.getElementById("copy-cite");
-  if (copy && navigator.clipboard) {
-    copy.addEventListener("click", function () {
-      var text = document.getElementById("bibtex").textContent;
-      navigator.clipboard.writeText(text).then(function () {
-        copy.textContent = "Copied";
-        copy.classList.add("is-copied");
-        setTimeout(function () {
-          copy.textContent = "Copy";
-          copy.classList.remove("is-copied");
-        }, 1600);
-      });
-    });
-  } else if (copy) {
-    copy.hidden = true;
-  }
-
   // ---- scroll reveal ------------------------------------------------------
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && items.length) {
@@ -723,6 +651,7 @@
   }
 })();
 </script>
+<script src="static/project.js" defer></script>
 <script src="static/hero/hero-blocks.js" defer></script>
 </body>
 </html>

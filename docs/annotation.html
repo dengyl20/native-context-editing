@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Explore 100 coding trajectories, the evidence behind each native context edit and the resulting LongCat training segments.">
   <title>Annotation · Native Context Editing</title>
+  <meta property="og:title" content="Annotation demo · Native Context Editing">
+  <meta property="og:description" content="Follow an agent’s raw actions, teacher decisions, native edits and training targets across 100 coding traces.">
+  <meta property="og:image" content="https://dengyl20.github.io/native-context-editing/static/img/readme/annotation-demo.png">
+  <meta property="og:image:alt" content="A 3,531-token test log becomes a 273-token summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      const theme = localStorage.getItem("nce-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/fonts.css">
   <link rel="stylesheet" href="static/tokens.css">
@@ -18,9 +29,11 @@
     <a class="wordmark" href="./"><span class="mark" role="img" aria-label="LongCat"></span><span>NCE</span></a>
     <nav aria-label="Project">
       <a href="./">Overview</a><a href="demo.html">Inference</a>
-      <a class="wide" href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">Model</a>
-      <a href="https://github.com/dengyl20/native-context-editing">GitHub ↗</a>
-      <button id="theme" aria-label="Switch color theme" title="Switch color theme">◐</button>
+      <a href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">Model</a>
+      <a class="nav-code" href="https://github.com/dengyl20/native-context-editing">GitHub ↗</a>
+      <button id="theme" aria-label="Switch color theme" title="Switch color theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -52,6 +65,7 @@
           <span id="ordinal"></span>
         </div>
         <div class="pager">
+          <button id="share" type="button" hidden aria-live="polite">Copy link</button>
           <button id="previous" aria-label="Previous example" title="Previous example">←</button>
           <button id="next" aria-label="Next example" title="Next example">→</button>
         </div>

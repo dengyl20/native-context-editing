@@ -1,6 +1,6 @@
 # From a coding trace to NCE training data
 
-[Explore 100 traces](https://dengyl20.github.io/native-context-editing/annotation.html) · [Download the collection](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) · [Teacher prompts](nce/annotate/prompts/) · [LongCat checkpoint](models/longcat/)
+[Explore 100 traces](https://dengyl20.github.io/native-context-editing/annotation.html) · [Download the collection](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) · [Teacher prompts](nce/annotate/prompts/) · [Model weights](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) · [Training recipe](models/longcat/)
 
 A coding agent often needs a test log twice. First it needs the full stack trace to find the bug. After it changes the code, the test names and failure locations may be enough. NCE teaches the agent to make that change to its own context and carry on working.
 
@@ -23,14 +23,14 @@ It replays the video player example offline. The compiler reads the [raw trace](
 
 ## A worked example
 
-[![The test output at block 12 before and after its rewrite](assets/annotation.svg)](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits)
+[![The test output at block 12 before and after its rewrite](assets/annotation.svg)](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12)
 
 The task is to replace the frame buffer in a Vue video player. The agent reads the component, writes a new playback engine and runs `npm test`. Five of 32 tests fail.
 
-1. **Give observations addresses.** The result of turn 11 enters before turn 12 as block 12. At this point its address is `<sid_hi_00><sid_lo_12>`. The system is locked. Each tool result has its own address. Earlier assistant actions stay in the history.
-2. **Identify the last use.** At turn 12 the agent adds `getCurrentWindowMs` and changes frame repetition. The offline teacher marks the test log available after this turn. The agent starts another test run at turn 13.
-3. **Edit the live state.** At turn 14 a soft reminder arrives. The online teacher drops four redundant results and rewrites the log into 273 tokens. The summary keeps the five failures, the missing method and the exact assertion at `tests/dual-buffer.spec.ts:196:35`. Across all five edits the observation text falls from 12,711 to 8,782 tokens. [Inspect this decision](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits).
-4. **Continue under the new prefix.** The edit closes segment 2. Segment 3 opens at turn 15 with the summary at the same address. The agent checks the remaining failures, adjusts jitter measurement and playback limits, then reruns the tests. All 32 pass.
+1. **Give observations addresses.** The [result of turn 11](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=11&view=raw) enters before turn 12 as block 12. At this point its address is `<sid_hi_00><sid_lo_12>`. The system is locked. Each tool result has its own address. Earlier assistant actions stay in the history.
+2. **Identify the last use.** At turn 12 the agent adds `getCurrentWindowMs` and changes frame repetition. The offline teacher [marks the test log available](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=release&block=12) after this turn. The agent starts another test run at turn 13.
+3. **Edit the live state.** At turn 14 a soft reminder arrives. The online teacher drops four redundant results and rewrites the log into 273 tokens. The summary keeps the five failures, the missing method and the exact assertion at `tests/dual-buffer.spec.ts:196:35`. Across all five edits the observation text falls from 12,711 to 8,782 tokens. [Inspect this decision](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12).
+4. **Continue under the new prefix.** The edit closes segment 2. [Segment 3](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=15&view=segments) opens at turn 15 with the summary at the same address. The agent checks the remaining failures, adjusts jitter measurement and playback limits, then reruns the tests. All 32 pass.
 
 A second block shows why the offline check matters. The teacher first proposed dropping the write receipt for `DualBufferEngine.ts` after turn 7. The path and `MAX_PLAY_FRAMES` appear in later actions. The check moves the release to the end of turn 16, and the online teacher rewrites the block at turn 17. [Follow block 7](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&view=release&turn=17&block=7).
 

@@ -31,7 +31,7 @@ const folder = id => "data/annotations/" + encodeURIComponent(id) + "/";
 const embedded = $("embedded-index");
 const blobURLs = [];
 let catalog = [], data, index = 0, turn = 1, page = "edits", revision = 0;
-let segmentIndex = 0, selectedRelease, clipTimer;
+let segmentIndex = 0, selectedBlock, selectedAddress, clipTimer;
 const detail = $("detail");
 const entry = () => catalog[index];
 const showText = (title, content) => {
@@ -126,7 +126,8 @@ async function openTrace(i, opts = {}) {
     turn = Number(opts.turn);
     if (!Number.isInteger(turn) || turn < 1 || turn > item.turns)
       turn = !item.local && item.id === "dual-buffer" ? 14 : item.edit_turns[0] || 1;
-    selectedRelease = Number(opts.block) || undefined;
+    selectedBlock = Number(opts.block) || undefined;
+    selectedAddress = Number(opts.address) || undefined;
     $("total").textContent = catalog.length;
     if (catalog.length === 1) {
       $("browse").textContent = item.local ? "Local trace" : "Coding trace";
@@ -231,8 +232,19 @@ function go(t, view = page, block) {
   if (t < 1 || t > entry().turns) return;
   turn = t;
   page = view;
-  selectedRelease = block;
+  selectedBlock = block;
+  selectedAddress = undefined;
   render();
+}
+
+// Source block numbers and live addresses can diverge after an append.
+function linkToSelection() {
+  const params = new URLSearchParams({trace:entry().id, turn:String(turn), view:page});
+  if ((page === "release" || page === "edits") && selectedBlock) params.set("block", selectedBlock);
+  else if (page === "edits" && selectedAddress) params.set("address", selectedAddress);
+  const url = (embedded ? "#" : "?") + params;
+  if ((embedded ? location.hash : location.search) !== url)
+    history.replaceState(null, "", url);
 }
 
 function render() {
@@ -252,9 +264,7 @@ function render() {
   segmentIndex = data.stats.segments.findIndex(s => turn <= s.turns[1]);
   detail.replaceChildren();
   ({raw: rawView, release: releaseView, edits: editsView, segments: segmentView})[page]();
-  const params = new URLSearchParams({trace:entry().id, turn:String(turn), view:page});
-  if (page === "release" && selectedRelease) params.set("block", selectedRelease);
-  history.replaceState(null, "", (embedded ? "#" : "?") + params);
+  linkToSelection();
 }
 
 function rawView() {
@@ -303,7 +313,7 @@ function releaseView() {
   const rows = data.releases;
   detail.append(line("status", node("b", "", "Offline teacher"), badge(rows.length + " source blocks")),
     node("p", "description", "The teacher reads the finished session and cites the last use of each edited observation. A later reuse of a path, number or identifier can move the release forward."));
-  let i = rows.findIndex(r => r.block === selectedRelease);
+  let i = rows.findIndex(r => r.block === selectedBlock);
   if (i < 0) i = rows.findIndex(r => r.proposal && r.edited.some(e => e.turn === turn));
   if (i < 0) i = rows.findIndex(r => r.edited.some(e => e.turn === turn && e.op === "rewrite"));
   if (i < 0) i = rows.findIndex(r => r.edited.some(e => e.turn === turn));
@@ -315,9 +325,8 @@ function releaseView() {
   selection(rows.map(r => [text(addr(r.source.address), "num"), text("after T" + r.after_turn,"sub")]),
     i, "Released blocks", (body, n) => {
       const r = rows[n], src = r.source, edit = r.edited[0];
-      selectedRelease = r.block;
-      const params = new URLSearchParams({trace:entry().id,turn:String(turn),view:"release",block:String(r.block)});
-      history.replaceState(null,"",(embedded ? "#" : "?") + params);
+      selectedBlock = r.block;
+      linkToSelection();
       body.append(line("status", node("b","","Block " + r.block), badge(sid(src.address)),
         text(r.stage === "review" ? "Second pass" : "Forward pass")));
       const f = line("release-flow", text("Entered T" + (src.action+1),"badge"));
@@ -335,11 +344,8 @@ function releaseView() {
       if (r.cause) body.append(codeBlock(r.proposal ? "Initial judgment" : "Cited event",r.cause,!r.proposal ? "snippet evidence" : "snippet",!r.proposal));
       body.append(codeBlock("Original observation · after turn " + src.action, src.text),
         line("more",button("Read the source turn", () => go(src.action, "raw"), "link"),
-          button("Inspect the edit at turn " + edit.turn + " →", () => {
-            go(edit.turn, "edits");
-            const idx = data.events.get(turn).ops.findIndex(e => e.block === r.block);
-            detail.querySelectorAll(".opnav button")[idx]?.click();
-          }, "primary")));
+          button("Inspect the edit at turn " + edit.turn + " →",
+            () => go(edit.turn, "edits", r.block), "primary")));
     });
 }
 
@@ -361,10 +367,15 @@ function editsView() {
     return;
   }
   detail.append(node("p","rationale",d.note));
-  const preferred = d.ops.findIndex(e => e.op === "rewrite");
+  let preferred = selectedBlock ? d.ops.findIndex(e => e.block === selectedBlock) : -1;
+  if (preferred < 0 && selectedAddress) preferred = d.ops.findIndex(e => e.address === selectedAddress);
+  if (preferred < 0) preferred = d.ops.findIndex(e => e.op === "rewrite");
   selection(d.ops.map(e => [badge(e.op,e.op), text(addr(e.address),"num")]),
     preferred,"Edits at this turn", (body,i) => {
       const e = d.ops[i];
+      selectedBlock = e.block;
+      selectedAddress = e.address;
+      linkToSelection();
       const chips = line("native", badge("<ctx>","env"), badge("<op_" + e.op + ">",e.op));
       if (e.op !== "append") chips.append(badge(sid(e.address)));
       if (e.op !== "drop") chips.append(text("…", "muted"));
@@ -479,6 +490,9 @@ $("theme").onclick = () => {
   const root = document.documentElement;
   const mode = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   root.dataset.theme = mode === "dark" ? "light" : "dark";
+  if (!embedded) {
+    try { localStorage.setItem("nce-theme",root.dataset.theme); } catch {}
+  }
 };
 $("browse").onclick = () => { filter(); $("collection").showModal(); $("search").focus(); };
 $("task").onclick = () => showText(entry().title,data.raw.task);
@@ -508,6 +522,21 @@ $("copy").onclick = async () => {
   clearTimeout(clipTimer);
   clipTimer = setTimeout(() => { $("copied").textContent = ""; },2200);
 };
+if (!embedded && navigator.clipboard && location.protocol !== "file:") {
+  const share = $("share");
+  let reset;
+  share.hidden = false;
+  share.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      share.textContent = "Copied";
+    } catch {
+      showText("Link to this turn", location.href);
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => { share.textContent = "Copy link"; }, 2000);
+  };
+}
 new ResizeObserver(chart).observe($("chart"));
 async function init() {
   try {
@@ -520,7 +549,12 @@ async function init() {
     }
     const p = new URLSearchParams(embedded ? location.hash.slice(1) : location.search);
     const i = Math.max(0,catalog.findIndex(x => x.id === p.get("trace")));
-    await openTrace(i,{turn:p.get("turn"),page:p.get("view"),block:p.get("block")});
+    await openTrace(i,{turn:p.get("turn"),page:p.get("view"),block:p.get("block"),address:p.get("address")});
+    if (!embedded && p.has("turn") && !$("reader").hidden) {
+      await document.fonts.ready;
+      const target = $("reader");
+      window.scrollTo({top: Math.max(0, scrollY + target.getBoundingClientRect().top - 18), behavior:"instant"});
+    }
   } catch (err) {
     $("message").textContent = "Open this page over HTTP to load the trajectory collection.";
     console.error(err);

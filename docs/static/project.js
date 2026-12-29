@@ -122,6 +122,185 @@
     }
   }
 
+  // Use the poster as the first control. Leave native controls in place
+  // for playback, keyboard access and browsers with scripting disabled.
+  function setupFilm() {
+    const video = byId("pv");
+    const play = byId("pv-play");
+    const sound = byId("pv-sound");
+    const strip = document.querySelector(".chapters");
+    const chapters = [...strip.querySelectorAll("button")];
+    const times = chapters.map(button => Number(button.dataset.time));
+    let pending;
+    video.controls = false;
+    play.hidden = false;
+    strip.hidden = false;
+
+    function showTime() {
+      const now = pending ?? video.currentTime;
+      const current = times.filter(t => t <= now).length - 1;
+      chapters.forEach((button, i) => {
+        const end = times[i + 1] || video.duration || 130;
+        const fraction = Math.max(0, Math.min(1, (now - times[i]) / (end - times[i])));
+        button.style.setProperty("--progress", (fraction * 100).toFixed(2) + "%");
+        if (i === current) button.setAttribute("aria-current", "time");
+        else button.removeAttribute("aria-current");
+      });
+    }
+    function seek() {
+      if (pending !== undefined && video.readyState >= 1) {
+        video.currentTime = pending;
+        pending = undefined;
+      }
+      showTime();
+    }
+    async function start(at) {
+      if (at !== undefined) pending = at;
+      seek();
+      try {
+        await video.play();
+      } catch (error) {
+        if (error.name !== "NotAllowedError") return;
+        // A link from the paper may arrive before the browser allows sound.
+        video.muted = true;
+        try {
+          await video.play();
+          sound.hidden = false;
+        } catch {
+          video.muted = false;
+          play.hidden = false;
+        }
+      }
+    }
+    video.addEventListener("loadedmetadata", seek);
+    video.addEventListener("timeupdate", showTime);
+    video.addEventListener("playing", () => {
+      const focused = document.activeElement === play;
+      video.controls = true;
+      play.hidden = true;
+      if (focused) video.focus({preventScroll: true});
+    });
+    video.addEventListener("volumechange", () => { if (!video.muted) sound.hidden = true; });
+    video.addEventListener("ended", () => {
+      video.controls = false;
+      play.hidden = false;
+      sound.hidden = true;
+    });
+    function failed() {
+      play.hidden = sound.hidden = strip.hidden = true;
+      byId("pv-fallback").hidden = false;
+    }
+    video.addEventListener("error", failed);
+    video.querySelector("source").addEventListener("error", failed);
+    play.addEventListener("click", () => {
+      if (video.ended) video.muted = false;
+      start(video.ended ? 0 : undefined);
+    });
+    sound.addEventListener("click", () => {
+      video.muted = false;
+      sound.hidden = true;
+      if (video.paused) start();
+    });
+    chapters.forEach((button, i) => {
+      button.addEventListener("click", () => {
+        start(times[i]);
+        const rect = video.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > innerHeight)
+          video.scrollIntoView({block:"center"});
+      });
+    });
+    document.querySelector(".btn--film").addEventListener("click", () => {
+      if (video.paused) start(video.ended ? 0 : undefined);
+    });
+    if (location.hash === "#video") {
+      const t = Number(new URLSearchParams(location.search).get("t"));
+      // Direct film links should arrive at the player before the first frame.
+      // Recheck the offset after the display font has sized the title.
+      const align = () => {
+        if (location.hash === "#video")
+          byId("video").scrollIntoView({block:"start", behavior:"instant"});
+      };
+      align();
+      document.fonts.ready.then(align);
+      start(times.includes(t) ? t : 0);
+    }
+  }
+
+  // Keep all three benchmark tables in the document for print and no-JS readers.
+  function setupResults() {
+    // On narrow screens, stack success and cost with their own row labels.
+    // Read both from the full table so that a correction only has one source.
+    for (const scroll of document.querySelectorAll(".table-scroll")) {
+      const table = scroll.querySelector("table");
+      const groups = table.querySelectorAll("thead [scope=colgroup]");
+      if (groups.length !== 2) continue;
+      const pair = document.createElement("div");
+      pair.className = "metric-pair";
+      let offset = 0;
+      for (const group of groups) {
+        const part = table.cloneNode(true);
+        part.caption.classList.remove("sr-only");
+        part.caption.replaceChildren(...group.cloneNode(true).childNodes);
+        const heading = part.tHead.rows[0].cells[0];
+        heading.removeAttribute("rowspan");
+        part.tHead.deleteRow(0);
+        part.tHead.rows[0].prepend(heading);
+        for (const row of part.rows) {
+          [...row.cells].slice(1).forEach((cell, i) => {
+            if (i < offset || i >= offset + group.colSpan) cell.remove();
+          });
+        }
+        pair.append(part);
+        offset += group.colSpan;
+      }
+      scroll.after(pair);
+      scroll.classList.add("has-pair");
+    }
+    const group = document.querySelector(".result-tabs");
+    const tabs = [...group.querySelectorAll("button")];
+    function select(index) {
+      tabs.forEach((tab, i) => {
+        const panel = byId(tab.getAttribute("aria-controls"));
+        const current = i === index;
+        tab.setAttribute("aria-selected", String(current));
+        tab.tabIndex = current ? 0 : -1;
+        panel.hidden = !current;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+      });
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", e => {
+        const moves = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1};
+        if (!Object.prototype.hasOwnProperty.call(moves, e.key)) return;
+        e.preventDefault();
+        const next = (moves[e.key] + tabs.length) % tabs.length;
+        tabs[next].focus();
+        select(next);
+      });
+    });
+    group.hidden = false;
+    const index = tabs.findIndex(t => "#" + t.getAttribute("aria-controls") === location.hash);
+    select(Math.max(0,index));
+  }
+
+  const menu = document.querySelector(".more-nav");
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+  });
+  menu.addEventListener("focusout", event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+  menu.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+
+  setupFilm();
+  setupResults();
+
   for (const b of document.querySelectorAll("[data-copy]")) {
     const el = byId(b.dataset.copy);
     if (!el) continue;
@@ -160,9 +339,23 @@
   window.addEventListener("scroll", markSection, {passive: true});
   window.addEventListener("resize", markSection);
 
-  // Links, the first example and the copyable commands also work in a static export.
-  if (location.protocol !== "file:") {
+  // Keep the recordings off the initial load. Both links work even when
+  // the user opens the static page directly from disk.
+  function loadPreviews() {
     trainingPreview().catch(() => { byId("training-turns").hidden = true; });
     inferencePreview().catch(() => { byId("run-turns").hidden = true; });
+  }
+  if (location.protocol !== "file:") {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          observer.disconnect();
+          loadPreviews();
+        }
+      }, {rootMargin: "700px 0px"});
+      observer.observe(byId("demo"));
+    } else {
+      loadPreviews();
+    }
   }
 })();

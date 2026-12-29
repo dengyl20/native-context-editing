@@ -1,97 +1,33 @@
 <div align="center">
 
-<img src="assets/longcat-lockup.svg" alt="LongCat" height="38">
+<img src="assets/longcat-lockup.svg" alt="LongCat" height="44">
 
 # Native Context Editing
 
 *Editing as Language: Teaching LLM Agents a Grammar for Native Context Editing*
 
-[**Paper**](https://arxiv.org/abs/2610.25550) &nbsp; &nbsp; [**Project page**](https://dengyl20.github.io/native-context-editing/) &nbsp; &nbsp; [**Hugging Face weights**](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) &nbsp; &nbsp; [**100 traces (ZIP)**](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) &nbsp; &nbsp; [**Film · 2:10**](https://dengyl20.github.io/native-context-editing/#video)
+[**arXiv**](https://arxiv.org/abs/2610.25550) &nbsp; · &nbsp; [**Project&nbsp;page**](https://dengyl20.github.io/native-context-editing/) &nbsp; · &nbsp; [**Film&nbsp;·&nbsp;2:10**](https://dengyl20.github.io/native-context-editing/#video)
 
 </div>
 
-NCE teaches an agent to **drop, rewrite and append** blocks of its own context as it works. On four coding benchmarks at 256K, LongCat NCE raises average task success from **48.3% to 53.9%** and uses **36% fewer tokens** per task than harness compaction. [See the results](#results).
+NCE teaches an agent to **drop, rewrite and append** blocks of its own context as it works. Across four coding benchmarks at 256K, LongCat NCE raises mean task success from **48.3% to 53.9%** and uses **36% fewer tokens** per task than harness compaction.
+
+<a href="docs/static/img/paper-figure-1.png">
+  <img src="docs/static/img/paper-figure-1.png" width="100%" alt="Figure 1. An agent edits a read and a failing test log. The plot compares success and tokens per task across four context budgets.">
+</a>
+
+<p align="center"><sub><b>Figure 1.</b> One editing turn in a coding task (left) and task success versus token cost (right). <a href="#results">See the results</a>.</sub></p>
 
 <p align="center">
-  <a href="https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&amp;turn=14&amp;view=edits&amp;block=12"><img src="docs/static/img/readme/annotation-demo.png" width="364" alt="Open the annotation demo. A test log shrinks from 3,531 to 273 tokens at turn 14."></a>
-  <a href="https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&amp;turn=28"><img src="docs/static/img/readme/inference-replay.png" width="364" alt="Open the inference replay. An agent tuning a MuJoCo simulation frees 13,375 tokens at turn 28."></a>
+  <a href="https://dengyl20.github.io/native-context-editing/#video">
+    <img src="docs/static/videos/nce-poster-play.jpg" width="100%" alt="Play Editing as Language, the 2 minute 10 second project film">
+  </a>
 </p>
 
-- **[Annotation demo](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12)** · Compare the original test output and its rewrite, then inspect the [training targets](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=segments).
-- **[Inference replay](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=28)** · Step through the agent’s edits and see the next prompt. [Explore all four runs](#see-it-work).
-
-## Install and quick start
-
-Run both examples with Python 3.9+ and the standard library.
-
-```bash
-git clone https://github.com/dengyl20/native-context-editing.git
-cd native-context-editing
-python3 -m nce.annotate
-python3 -m nce.inference
-```
-
-`python3 -m nce.annotate` rebuilds a 20-turn coding session and its four training segments. Open `build/dual-buffer/reader.html` to explore the result offline. `python3 -m nce.inference` replays 40 turns of the MuJoCo run and checks which blocks survive each turn.
-
-[Annotation guide](ANNOTATION.md) · [Inference guide](INFERENCE.md) · [Python examples](examples/) · [Release v0.2.0](https://github.com/dengyl20/native-context-editing/releases/tag/v0.2.0)
-
-## Model weights
-
-[**SayaGugu/LongCat-Flash-Lite-Sparse-NCE**](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) is the LongCat checkpoint from the paper. It has 69B parameters, with 3B active per token. The 26 safetensors shards occupy about 138.3 GB.
-
-```bash
-python3 -m pip install huggingface_hub
-hf download SayaGugu/LongCat-Flash-Lite-Sparse-NCE --local-dir weights/longcat-nce
-python3 models/longcat/verify.py weights/longcat-nce
-```
-
-The verifier checks file hashes, tensor shapes and token IDs. For annotation alone, [download the tokenizer](models/longcat/README.md#download). To run the model, follow the [serving instructions](INFERENCE.md#generate-an-edit-with-the-checkpoint) and [connect a coding agent](INFERENCE.md#connect-a-coding-harness).
-
-[Training recipe](models/longcat/README.md#training-recipe) · [Hyperparameters](models/longcat/training.json) · [Weights and tokenizer](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE/tree/main) · [Base model](https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse)
-
-## The annotation pipeline
-
-[Browse the 100 traces](https://dengyl20.github.io/native-context-editing/annotation.html) · [Download the ZIP · 7.8 MB](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) · [Inspect the files](docs/data/annotations/) · [Teacher prompts](nce/annotate/prompts/)
-
-The collection covers 11 programming languages and 2,232 turns. Each session pairs a raw trajectory with teacher decisions, annotated actions, training segments and token counts. Together the 1,515 edits yield 258 segments.
-
-### Start with one coding session
-
-An agent replaces the frame buffer in a video player. Five tests fail. The full log helps the agent locate the bug, then a short summary preserves the failures for the next round.
-
-[![A 3,531-token test log becomes a 273-token summary that opens the next training segment](assets/annotation.svg)](ANNOTATION.md#a-worked-example)
-
-1. **Read the [raw action and its result](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=11&view=raw).** The log from turn 11 enters the context as block 12.
-2. **Find the [last use of the log](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=release&block=12).** The offline teacher checks later actions and marks the log eligible for editing after turn 12.
-3. **Inspect [the rewrite at turn 14](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12).** The online teacher rewrites the log and drops four other results. The runtime executes the edits.
-4. **Compare [segments 2 and 3](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=15&view=segments).** The edit closes segment 2. Segment 3 begins with the summary at the original address.
-
-For a case where the teacher revises its decision, follow [block 7 through review](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=17&view=release&block=7) and [its eventual rewrite](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=17&view=edits&block=7).
-
-### Reproduce or extend the collection
-
-```bash
-# Rebuild the 100 examples and compare all 258 training segments.
-python3 -m nce.annotate --all-examples --check
-
-# Annotate a new session with the built-in teachers and open run/reader.html.
-python3 -m nce.annotate examples/data/toy_trajectory.json --html -o run
-```
-
-Substitute your own [JSON or JSONL trace](ANNOTATION.md#annotate-a-new-session) for the sample file. The guide covers [model teachers](ANNOTATION.md#use-a-self-hosted-teacher), audits, token IDs and loss masks.
-
-## See it work
-
-The [inference replay](https://dengyl20.github.io/native-context-editing/demo.html) shows the blocks, model output and edit log for each turn. Pick an example below to start at an editing turn. Use **Copy turn link** to share the current step.
-
-| Recorded run | Benchmark | Peak tokens with NCE | Without edits |
-| --- | --- | ---: | ---: |
-| [Tune a MuJoCo model · turn 28](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=28) | Terminal-Bench 2.0 | 35,086 | 54,015 |
-| [Fix a Django admin URL · turn 37](https://dengyl20.github.io/native-context-editing/demo.html?case=django-14855&turn=37) | SWE-bench Verified | 75,734 | 123,551 |
-| [Fix Valkey cluster output · turn 22](https://dengyl20.github.io/native-context-editing/demo.html?case=valkey-790&turn=22) | SWE-bench Multilingual | 49,997 | 58,381 |
-| [Edit a million-row CSV · turn 11](https://dengyl20.github.io/native-context-editing/demo.html?case=large-scale-text-editing&turn=11) | Terminal-Bench 2.0 | 40,214 | 49,973 |
-
-The [recordings](docs/data/cases/) include token counts for the same actions with editing disabled. The Valkey row covers turns 0–30 of a 197-turn run.
+<p align="center">
+  <b><a href="https://dengyl20.github.io/native-context-editing/#video">Editing as Language</a></b> &nbsp;·&nbsp; 2:10 &nbsp;·&nbsp; With sound<br>
+  <sub><a href="https://dengyl20.github.io/native-context-editing/?t=13#video">00:13&nbsp;Idea</a> &nbsp; &nbsp; <a href="https://dengyl20.github.io/native-context-editing/?t=33#video">00:33&nbsp;Grammar</a> &nbsp; &nbsp; <a href="https://dengyl20.github.io/native-context-editing/?t=64#video">01:04&nbsp;Training</a> &nbsp; &nbsp; <a href="https://dengyl20.github.io/native-context-editing/?t=86#video">01:26&nbsp;Results</a></sub>
+</p>
 
 ## Results
 
@@ -141,7 +77,6 @@ NCE at 64K matches the 32.6% success rate of both baselines at 256K on Terminal-
 
 An agent working on a long task accumulates files, tool results and intermediate decisions. NCE gives each observation a stable two-token address. Alongside its next action, the model can emit edits that refer to these addresses. The runtime applies them and renders the next prompt from the updated blocks.
 
-[![Figure 1 from the paper. A worked edit on the left and the relationship between task success and token cost on the right.](docs/static/img/paper-figure-1.png)](docs/static/img/paper-figure-1.png)
 
 ```text
 S_{t+1} = Execute(S_t, e_t) ⊕ (a_t, b_t)
@@ -227,6 +162,93 @@ while not done:
 Pass a tokenizer with `Runtime(..., counter=nce.render.hf_counter(tok))` for exact token counts. The default `approx_tokens` estimates them. [More examples](examples/) cover streaming, edit traces and segment boundaries.
 
 </details>
+
+## See it work
+
+<p align="center">
+  <a href="https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&amp;turn=14&amp;view=edits&amp;block=12"><img src="docs/static/img/readme/annotation-demo.png" width="364" alt="Open the annotation demo. A test log shrinks from 3,531 to 273 tokens at turn 14."></a>
+  <a href="https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&amp;turn=28"><img src="docs/static/img/readme/inference-replay.png" width="364" alt="Open the inference replay. An agent tuning a MuJoCo simulation frees 13,375 tokens at turn 28."></a>
+</p>
+
+- **[Annotation demo](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12)** · Compare the original test output and its rewrite, then inspect the [training targets](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=segments).
+- **[Inference replay](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=28)** · Step through the agent’s edits and see the next prompt. [Browse the runs](https://dengyl20.github.io/native-context-editing/demo.html).
+
+<details>
+<summary><b>Four inference runs and their peak context sizes</b></summary>
+
+Each link starts at an editing turn. Use **Copy turn link** to share the current step.
+
+| Recorded run | Benchmark | Peak tokens with NCE | Without edits |
+| --- | --- | ---: | ---: |
+| [Tune a MuJoCo model · turn 28](https://dengyl20.github.io/native-context-editing/demo.html?case=tune-mjcf&turn=28) | Terminal-Bench 2.0 | 35,086 | 54,015 |
+| [Fix a Django admin URL · turn 37](https://dengyl20.github.io/native-context-editing/demo.html?case=django-14855&turn=37) | SWE-bench Verified | 75,734 | 123,551 |
+| [Fix Valkey cluster output · turn 22](https://dengyl20.github.io/native-context-editing/demo.html?case=valkey-790&turn=22) | SWE-bench Multilingual | 49,997 | 58,381 |
+| [Edit a million-row CSV · turn 11](https://dengyl20.github.io/native-context-editing/demo.html?case=large-scale-text-editing&turn=11) | Terminal-Bench 2.0 | 40,214 | 49,973 |
+
+The [recordings](docs/data/cases/) include token counts for the same actions with editing disabled. The Valkey row covers turns 0–30 of a 197-turn run.
+
+</details>
+
+## Install and quick start
+
+Use Python 3.9+ and the standard library to rebuild a training example and replay a model run.
+
+```bash
+git clone https://github.com/dengyl20/native-context-editing.git
+cd native-context-editing
+python3 -m nce.annotate
+python3 -m nce.inference
+```
+
+- **Annotation.** Open `build/dual-buffer/reader.html` to inspect the 20-turn video player session and its four training segments.
+- **Inference.** The replay checks which context blocks survive each of the first 40 turns of the MuJoCo run.
+
+[Annotation guide](ANNOTATION.md) · [Inference guide](INFERENCE.md) · [Python examples](examples/) · [Release v0.2.0](https://github.com/dengyl20/native-context-editing/releases/tag/v0.2.0)
+
+## Model weights
+
+[**SayaGugu/LongCat-Flash-Lite-Sparse-NCE**](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) is the LongCat checkpoint from the paper. It has 69B parameters, with 3B active per token. The 26 safetensors shards occupy about 138.3 GB.
+
+```bash
+python3 -m pip install huggingface_hub
+hf download SayaGugu/LongCat-Flash-Lite-Sparse-NCE --local-dir weights/longcat-nce
+python3 models/longcat/verify.py weights/longcat-nce
+```
+
+The verifier checks file hashes, tensor shapes and token IDs. For annotation alone, [download the tokenizer](models/longcat/README.md#download). To run the model, follow the [serving instructions](INFERENCE.md#generate-an-edit-with-the-checkpoint) and [connect a coding agent](INFERENCE.md#connect-a-coding-harness).
+
+[Training recipe](models/longcat/README.md#training-recipe) · [Hyperparameters](models/longcat/training.json) · [Weights and tokenizer](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE/tree/main) · [Base model](https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse)
+
+## The annotation pipeline
+
+[Browse the 100 traces](https://dengyl20.github.io/native-context-editing/annotation.html) · [Download the ZIP · 7.8 MB](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) · [Inspect the files](docs/data/annotations/) · [Teacher prompts](nce/annotate/prompts/)
+
+The collection covers 11 programming languages and 2,232 turns. Each session pairs a raw trajectory with teacher decisions, annotated actions, training segments and token counts. Together the 1,515 edits yield 258 segments.
+
+### Start with one coding session
+
+An agent replaces the frame buffer in a video player. Five tests fail. The full log helps the agent locate the bug, then a short summary preserves the failures for the next round.
+
+[![A 3,531-token test log becomes a 273-token summary that opens the next training segment](assets/annotation.svg)](ANNOTATION.md#a-worked-example)
+
+1. **Read the [raw action and its result](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=11&view=raw).** The log from turn 11 enters the context as block 12.
+2. **Find the [last use of the log](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=release&block=12).** The offline teacher checks later actions and marks the log eligible for editing after turn 12.
+3. **Inspect [the rewrite at turn 14](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits&block=12).** The online teacher rewrites the log and drops four other results. The runtime executes the edits.
+4. **Compare [segments 2 and 3](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=15&view=segments).** The edit closes segment 2. Segment 3 begins with the summary at the original address.
+
+For a case where the teacher revises its decision, follow [block 7 through review](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=17&view=release&block=7) and [its eventual rewrite](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=17&view=edits&block=7).
+
+### Reproduce or extend the collection
+
+```bash
+# Rebuild the 100 examples and compare all 258 training segments.
+python3 -m nce.annotate --all-examples --check
+
+# Annotate a new session with the built-in teachers and open run/reader.html.
+python3 -m nce.annotate examples/data/toy_trajectory.json --html -o run
+```
+
+Substitute your own [JSON or JSONL trace](ANNOTATION.md#annotate-a-new-session) for the sample file. The guide covers [model teachers](ANNOTATION.md#use-a-self-hosted-teacher), audits, token IDs and loss masks.
 
 ## Repository guide
 

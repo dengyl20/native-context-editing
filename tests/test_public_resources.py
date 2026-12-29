@@ -22,9 +22,15 @@ class Page(HTMLParser):
     def __init__(self, name):
         super().__init__()
         self.links, self.ids = set(), set()
+        self.sections, self.times = [], []
         self.feed(read(DOCS / name))
 
     def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "section" and "id" in values:
+            self.sections.append(values["id"])
+        if tag == "button" and "data-time" in values:
+            self.times.append(int(values["data-time"]))
         for attr, value in attrs:
             if value and attr in ("src", "href", "poster"):
                 self.links.add(value)
@@ -33,6 +39,25 @@ class Page(HTMLParser):
 
 
 class PublicResources(unittest.TestCase):
+    def test_paper_and_film_precede_demos(self):
+        page = Page("index.html")
+        self.assertEqual(page.sections[:2], ["top", "video"])
+        for section in ("demo", "resources"):
+            self.assertLess(page.sections.index("results"), page.sections.index(section))
+        readme = read(Path(ROOT) / "README.md")
+        order = ["paper-figure-1.png", "nce-poster-play.jpg", "## Results",
+                 "annotation-demo.png", "inference-replay.png"]
+        positions = [readme.index(item) for item in order]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_film_chapters(self):
+        page = Page("index.html")
+        self.assertEqual(page.times, [0, 13, 33, 64, 86, 112])
+        starts = re.findall(r"\?t=(\d+)#video", read(Path(ROOT) / "README.md"))
+        self.assertTrue(starts)
+        for start in starts:
+            self.assertIn(int(start), page.times)
+
     def test_local_files_and_anchors(self):
         for name in ("index.html", "annotation.html", "demo.html"):
             page = Page(name)

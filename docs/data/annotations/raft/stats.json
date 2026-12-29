@@ -1,0 +1,193 @@
+{
+  "decisions": [
+    {
+      "turn": 15,
+      "context": 12000,
+      "before_blocks": 16,
+      "after_blocks": 13,
+      "text_saved": 1825,
+      "changes": [
+        {
+          "address": 3,
+          "before": 377,
+          "after": 131
+        },
+        {
+          "address": 16,
+          "before": 0,
+          "after": 240
+        },
+        {
+          "address": 7,
+          "before": 365,
+          "after": 0
+        },
+        {
+          "address": 9,
+          "before": 527,
+          "after": 0
+        },
+        {
+          "address": 12,
+          "before": 528,
+          "after": 0
+        },
+        {
+          "address": 8,
+          "before": 399,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "turn": 19,
+      "context": 14210,
+      "before_blocks": 17,
+      "after_blocks": 17,
+      "text_saved": 7384,
+      "changes": [
+        {
+          "address": 4,
+          "before": 2143,
+          "after": 115
+        },
+        {
+          "address": 5,
+          "before": 2313,
+          "after": 107
+        },
+        {
+          "address": 6,
+          "before": 282,
+          "after": 98
+        },
+        {
+          "address": 10,
+          "before": 566,
+          "after": 88
+        },
+        {
+          "address": 11,
+          "before": 424,
+          "after": 95
+        },
+        {
+          "address": 13,
+          "before": 847,
+          "after": 79
+        },
+        {
+          "address": 14,
+          "before": 561,
+          "after": 68
+        },
+        {
+          "address": 15,
+          "before": 431,
+          "after": 68
+        },
+        {
+          "address": 17,
+          "before": 596,
+          "after": 61
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        15
+      ],
+      "tokens": 13535,
+      "supervised": 2905
+    },
+    {
+      "turns": [
+        16,
+        19
+      ],
+      "tokens": 15136,
+      "supervised": 1216
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      389,
+      389
+    ],
+    [
+      766,
+      766
+    ],
+    [
+      2909,
+      2909
+    ],
+    [
+      5222,
+      5222
+    ],
+    [
+      5504,
+      5504
+    ],
+    [
+      5869,
+      5869
+    ],
+    [
+      6268,
+      6268
+    ],
+    [
+      6795,
+      6795
+    ],
+    [
+      7361,
+      7361
+    ],
+    [
+      7785,
+      7785
+    ],
+    [
+      8313,
+      8313
+    ],
+    [
+      9160,
+      9160
+    ],
+    [
+      9721,
+      9721
+    ],
+    [
+      10152,
+      8327
+    ],
+    [
+      8923,
+      8923
+    ],
+    [
+      9680,
+      9680
+    ],
+    [
+      10113,
+      10113
+    ],
+    [
+      10934,
+      3550
+    ]
+  ]
+}

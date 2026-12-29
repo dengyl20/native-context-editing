@@ -1,0 +1,214 @@
+{
+  "id": "menu",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "98d92cbe9507de0ab4def5fa16e353bdcef83b63f8255d160da75db9a0178a8b",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 3,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 3's cat of /app/init.sql and both CSVs (block 3) fetched the full content of the files listed here, and MySQL responsiveness was re-confirmed by every later query; the ls/mysqld_safe/SELECT 1 output is superseded."
+    },
+    {
+      "block": 3,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The schema, CSV translation data, and new-category definitions were fully consumed by the cleanup (turn 3), translation inserts (turn 5), and subtree inserts (turn 6), and turn 7's verification (block 7) locked in the resulting database state; the original init.sql/CSV verbatim text is no longer needed."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 7's post-insertion listing of all categories and descriptions at turn 7, which shows the complete current state rather than this intermediate post-cleanup snapshot."
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 5's LOAD DATA LOCAL INFILE attempt failed with local-infile disabled, and turn 6's direct INSERT (block 6) successfully accomplished the same import, making this dead-end error trace irrelevant."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 confirmed the translations for categories 15-18 are correctly imported; the live database and the final 3-rows-per-category checks (block 23) supersede this verbatim listing."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's analysis digested this insertion result (29 categories total, IDs 29-35 for the Sports subtree); all later work reads current state from live DB queries and the exported JSON, so the verbatim listing is no longer needed."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's GEN concluded both FK constraints are in place from this listing; block 25 at turn 25 re-verifies them including DELETE_RULE for the final confirmation, so this intermediate verification's details are no longer needed."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The probe's conclusion (mysql.connector missing, pymysql available) was digested into turn 10's export script, which imports pymysql directly and runs successfully."
+    },
+    {
+      "block": 11,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12 still uses a literal from this observation. Its details stay visible through that action."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 13's successful connection via /var/run/mysqld/mysqld.sock at turn 13 superseded this socket lookup; the path is embedded in the working script on disk."
+    },
+    {
+      "block": 13,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21 re-ran /app/export_tree.py after the encoding fix and block 21 shows the corrected output, superseding the first (mojibake) export result; the script itself persists on disk."
+    },
+    {
+      "block": 14,
+      "after_turn": 15,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The blank jq output was a display timing glitch; block 15 at turn 15 showed the full jq output, making this empty result carry nothing worth keeping."
+    },
+    {
+      "block": 15,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21's re-export after the encoding fix (block 21) shows correct UTF-8 names end-to-end, fully superseding this mojibake preview whose diagnostic purpose (double-encoding) was already transcribed into turn 15's analysis."
+    },
+    {
+      "block": 16,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17's successful latin1-roundtrip test (block 17) locked in the double-encoding diagnosis derived from this charset/HEX check; the column collation and hex details are no longer needed."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17's bulk UPDATE was derived directly from this verified single-row conversion test, and the final corrected values are confirmed in block 20 at turn 20."
+    },
+    {
+      "block": 20,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21's re-export and jq validation (block 21) confirmed correct UTF-8 names in the final JSON, superseding this row-level verification of the encoding fix."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 8,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "MySQL server started via mysqld_safe and verified with `SELECT 1;` (server must be left running when task completes). /app contains: init.sql, missing_translations.csv, new_categories.csv."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "init.sql creates database menudb with tables: languages (language_id, language_name, language_code; 1=English/en, 2=French/fr, 3=German/de), categories (categories_id, parent_id), category_descriptions (categories_id, language_id, categories_name). The seeded data contained the integrity issues later fixed: circular parent references for categories 26 and 27, category 28 pointing to non-existent parent 50, orphaned descriptions for non-existent category 99, and categories 15-18 missing their fr/de translations."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Cleanup executed: deleted categories 26 and 27 (circular references) and category 28 (parent 50 does not exist), along with their descriptions; deleted orphaned descriptions for category 99. Verification passed: remaining categories are 1-25, all with valid parents (top-level rows have parent_id 0; e.g. 20, 21, 22 are children of 19), and descriptions exist as expected (all three languages for 1-14 and 19-22; English only for 15-18 at that stage)."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Missing translations imported via direct INSERT (LOAD DATA LOCAL INFILE had failed with ERROR 3948, local data disabled): 15 -> fr 'Laptops de jeu', de 'Gaming-Laptops'; 16 -> fr 'Laptops professionnels', de 'Business-Laptops'; 17 -> fr/de 'Android'; 18 -> fr/de 'iOS'. Verified categories 15-18 now have all three languages."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "New Sports subtree inserted, assigned IDs 29-35, all with three language descriptions (verified): 29 Sports (fr 'Sports', de 'Sport'), parent 0; 30 Team Sports (fr 'Sports d'équipe', de 'Mannschaftssport'), parent 29; 31 Individual Sports (fr 'Sports individuels', de 'Einzelsport'), parent 29; 32 Football (fr 'Football', de 'Fußball'), parent 30; 33 Basketball (fr/de 'Basketball'), parent 30; 34 Tennis (fr/de 'Tennis'), parent 31; 35 Swimming (fr 'Natation', de 'Schwimmen'), parent 31."
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    },
+    {
+      "turn": 22,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Foreign key constraints on category_descriptions verified via INFORMATION_SCHEMA.KEY_COLUMN_USAGE (TABLE_SCHEMA='menudb'): fk_cd_category references categories(categories_id), fk_cd_language references languages(language_id)."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Python driver check: module mysql.connector is NOT installed; pymysql IS available ('ok')."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "First version of /app/export_tree.py connected with pymysql over TCP (host='localhost', user='root', database='menudb', charset='utf8mb4') and failed with pymysql.err.OperationalError: (1698, \"Access denied for user 'root'@'localhost'\"). Superseded by a later version connecting via the Unix socket."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "MySQL socket path is /var/run/mysqld/mysqld.sock (from SHOW VARIABLES LIKE 'socket;') — required for pymysql root connections since TCP root auth fails."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Final /app/export_tree.py works: pymysql.connect(user='root', database='menudb', charset='utf8mb4', unix_socket='/var/run/mysqld/mysqld.sock'); queries categories (categories_id, parent_id) and category_descriptions joined to languages for language_code; builds names per category, a children_map keyed by parent_id (top level = parent_id 0, children sorted by id), recursively emits {id, names:{en,fr,de}, children:[]} and json.dump's to /app/menu_tree.json with ensure_ascii=False, indent=2. Output: 'Exported 4 top-level categories'."
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Initial jq inspection of the first menu_tree.json revealed double-encoded mojibake in French/German names (e.g. 'Ã‰lectronique', 'TÃ©lÃ©phones', 'MÃ¶bel'); structure and ASCII names were correct. Superseded — the file has since been re-exported with corrected names."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Diagnostics: category_descriptions.categories_name is varchar(255) utf8mb4_0900_ai_ci; HEX(categories_name) for categories_id=1, language_id=2 was C383E280B06C656374726F6E69717565, confirming the double-encoding was stored in the database, not introduced by the export."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Repair expression validated on categories_id=1, language_id=2: CONVERT(CAST(CONVERT(categories_name USING latin1) AS BINARY) USING utf8mb4) returned 'Électronique'."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "Repair UPDATE succeeded using WHERE CONVERT(...) IS NOT NULL AND categories_name != CONVERT(...); post-fix SELECT for categories 1,2,4,10,11,20,21,30,32 confirmed corrected values, e.g. 'Électronique', 'Möbel', 'Küche', 'Sports d\\'équipe', 'Mannschaftssport', 'Fußball'."
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    }
+  ]
+}

@@ -37,6 +37,7 @@ class Observation:
     tool: Optional[str]
     text: str
     role: str = "tool"  # tool | user
+    call_index: Optional[int] = None  # for parallel calls returning out of order
 
 
 @dataclass
@@ -71,7 +72,8 @@ class Trajectory:
 
     @classmethod
     def from_json(cls, d: dict) -> "Trajectory":
-        turns = [Turn(tr["output"], [Observation(o.get("tool"), o["text"], o.get("role", "tool"))
+        turns = [Turn(tr["output"], [Observation(o.get("tool"), o["text"], o.get("role", "tool"),
+                                                      o.get("call_index"))
                                      for o in tr.get("observations", [])], tr.get("reminder"))
                  for tr in d["turns"]]
         # :meth:`to_json` writes the extra keys flat, so that a trajectory file
@@ -95,6 +97,8 @@ def _obs_json(o: Observation) -> dict:
     d = {"tool": o.tool, "text": o.text}
     if o.role != "tool":
         d["role"] = o.role
+    if o.call_index is not None:
+        d["call_index"] = o.call_index
     return d
 
 
@@ -120,7 +124,8 @@ def parse_tool_calls(output: str) -> List[ToolCall]:
             d = json.loads(m.group(1))
         except json.JSONDecodeError:
             continue
-        calls.append(ToolCall(d.get("name", ""), d.get("arguments") or {}))
+        if isinstance(d, dict) and isinstance(d.get("arguments", {}), dict):
+            calls.append(ToolCall(d.get("name", ""), d.get("arguments", {})))
     return calls
 
 
@@ -162,7 +167,8 @@ def blockize(traj: Trajectory, tool_calls: ToolCallParser = parse_tool_calls) ->
         for obs in turn.observations:
             call = None
             if obs.role == "tool":
-                call = calls[tool_obs] if tool_obs < len(calls) else None
+                index = obs.call_index if obs.call_index is not None else tool_obs
+                call = calls[index] if 0 <= index < len(calls) else None
                 tool_obs += 1
             blocks.append(BlockRecord(len(blocks), obs.role, obs.text, t + 1,
                                       tool=obs.tool, call=call))

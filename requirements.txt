@@ -1,4 +1,2 @@
-# No third-party packages are required.
-#
-# The reference implementation, the examples and the test suite use only the
-# Python standard library. Python 3.9 or newer.
+# Python 3.9+ includes the dependencies for the core runtime, CLI and tests.
+# Optional token-level export: python3 -m pip install tokenizers==0.22.1

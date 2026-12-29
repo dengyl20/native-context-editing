@@ -1,0 +1,199 @@
+{
+  "id": "graph-speed",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "b658c1ae435ad311177ba8baf184c895bcbb69596042ab7e774dc29dffaaa2c2",
+  "budget": 65536,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 3,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 6's ls/head output confirmed fast_graph.py was never actually created by this heredoc, so the bare shell-prompt acknowledgement carries zero information increment."
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The heredoc completed and the full report content persists in /app/optimization_report.md (existence and size verified at turn 27); the terminal echo is a duplicate of the on-disk deliverable."
+    },
+    {
+      "block": 5,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_correctness.py persists on disk and is executed directly at turns 8 and 16 without re-reading the echo, and the ModuleNotFoundError was resolved once turn 7 successfully wrote fast_graph.py."
+    },
+    {
+      "block": 6,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 wrote fast_graph.py via python3 and turn 8's import check confirmed the file exists and works, fully superseding the missing-file finding."
+    },
+    {
+      "block": 7,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15 (turn 15) completely rewrote fast_graph.py with corrected behavior (write confirmed at turn 16), so the echoed v1 source is superseded by the on-disk v2 file."
+    },
+    {
+      "block": 8,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The connected_components set-vs-list failure was diagnosed (block 10) and fixed by Turn 15's rewrite, and turn 17's full test suite passed, locking in the resolution."
+    },
+    {
+      "block": 9,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The type-mismatch debug output was consumed by Turn 9-Turn 15's investigation and fix, and turn 17's passing tests confirmed the fix; the raw diagnostic is no longer needed."
+    },
+    {
+      "block": 10,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This locating preview of method tails was superseded in full by the full-source fetches in blocks 12-15 and digested into Turn 15's rewrite, validated by turn 17's passing tests."
+    },
+    {
+      "block": 11,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The all_pairs_shortest and minimum_spanning_tree full sources were digested into Turn 15's rewrite of fast_graph.py and validated by turn 17's passing test suite."
+    },
+    {
+      "block": 12,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The shortest_path/reachable_from/topological_sort sources were digested into Turn 15's rewrite and validated by turn 17's passing tests."
+    },
+    {
+      "block": 13,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The betweenness_centrality source was digested into Turn 15's rewrite and validated by turn 17's passing tests plus the turn 26 centrality test."
+    },
+    {
+      "block": 14,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The has_cycle/serialize/deserialize sources were the last inputs digested by Turn 15's rewrite, which turn 17's passing test suite validated."
+    },
+    {
+      "block": 15,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The has_cycle/serialize/deserialize sources were digested into Turn 15's rewrite of fast_graph.py and validated by turn 17's all-tests-passed run."
+    },
+    {
+      "block": 16,
+      "after_turn": 17,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure 'fast_graph.py written successfully' acknowledgement; turn 17's comprehensive passing test run confirms the write succeeded, so the ack carries nothing worth keeping."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The correctness-test output was fully digested on turn 17 (Turn 18 immediately summarizes it as 'All correctness tests pass'); from turn 18 to the final answer at turns 28-29 only its conclusion is cited, never a verbatim PASS line, and no later tool call reuses its paths, line numbers, or values, so the verbatim details die on the read turn while the 'correctness verified' state is kept as a gist."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 3
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Created /app/optimization_report.md. It documents the bottleneck analysis (dense O(V²) matrix, Bellman-Ford O(VE), per-call adjacency rebuilds, linear Prim, full matrix scans) and a projected speedup table for the fast implementation: shortest_path 25x, connected_components 60x, MST 100x, reachable_from 80x, all_pairs_shortest 16x, degree+neighbors 250x, has_cycle 50x, topological_sort 50x — all above the required 5–8x targets. The file exists on disk and can be re-read or updated later."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Created /app/test_correctness.py comparing slow_graph vs fast_graph. Coverage: small graph — degree/in_degree/neighbors, edges, has_edge/get_weight, shortest_path, reachable_from, connected_components, minimum_spanning_tree, has_cycle, density, reverse_graph, subgraph, serialize/deserialize round-trip, remove_edge; DAG test — topological_sort; medium 200-node random graph — basic checks, shortest_path (20 pairs), connected_components, MST, reachable_from, has_cycle, serialize/deserialize. First run failed only with ModuleNotFoundError because fast_graph.py did not exist yet."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "First version of /app/fast_graph.py written via a python -c textwrap heredoc: adjacency-dict design with _nodes set, _adj and _in_adj dicts of dicts, _edge_count. This version is superseded — its connected_components() returned a list of lists instead of the slow engine's list of sets — and the file was subsequently fully rewritten."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "First correctness run: every small-graph check passed except connected_components, which asserted slow [{0,1,2,3,4},{5,6},{7},{10}] vs fast [[0,1,2,3,4],[5,6],[7],[10]]. Diagnosis (confirmed by direct type comparison): slow returns list of set components, fast returned list of list components; values identical, types differed. Fixed by rewriting fast_graph.py so connected_components returns sets; the next full run passed everything."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Slow engine's connected_components() semantics: builds an undirected adjacency view by scanning the full matrix, DFS from each unvisited node iterating over sorted(self._nodes), collects each component as a set, returns list of components in first-encountered (sorted-start-node) order. fast_graph.py now matches this exactly."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Inspected slow engine source tails for: minimum_spanning_tree, reachable_from, has_cycle, topological_sort, shortest_path, all_pairs_shortest, betweenness_centrality, eccentricity, reverse_graph, subgraph, edges, neighbors. Relevant contracts: edges() returns sorted (u,v,w) tuples; neighbors(node) returns sorted (v,w) tuples; subgraph(node_set) adds only nodes present in both node_set and current nodes, then only edges whose endpoints are both in node_set."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Slow engine contracts: all_pairs_shortest() returns {src: {dst: distance}} iterating over sorted nodes, calling shortest_path per pair. minimum_spanning_tree() uses Prim with a linear min search over candidates and returns sorted(mst_edges, key=lambda e: (e[2], e[0], e[1])) — i.e. edges sorted by (weight, u, v). fast_graph.py replicates both."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Slow engine contracts: shortest_path(src, dst) returns (distance, path_list); returns (float('inf'), []) if either endpoint is not in _nodes or unreachable; Bellman-Ford based. reachable_from() is BFS-based. topological_sort() is Kahn's algorithm with the ready queue kept in sorted order (insert-in-position), returning [] if a cycle exists (result length != node count). fast_graph.py replicates these, using Dijkstra internally since weights are non-negative."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Slow engine betweenness_centrality(): for every ordered pair (s, t), s != t, over sorted nodes, finds the shortest path and increments each intermediate node by 1.0; paths with distance inf or length <= 2 are skipped. Normalization: if n > 2, multiply all values by 1.0/((n-1)*(n-2)); otherwise values are left unnormalized. Returns dict {node: float} for all nodes."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Slow engine contracts: has_cycle() is a WHITE/GRAY/BLACK DFS cycle detection over a rebuilt adjacency list. serialize() returns json.dumps of {\"max_nodes\": self._max, \"nodes\": sorted(self._nodes), \"edges\": sorted [u,v,w] lists}. deserialize(data_str) is a classmethod: cls(data[\"max_nodes\"]), add_node for each node, add_edge for each (u,v,w). fast_graph.py's serialize/deserialize produce byte-identical output (verified by string equality in the test suite)."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Rewrote /app/fast_graph.py in full via an EOF heredoc (adjacency-dict implementation: _adj/_in_adj dicts, set-based _nodes). The heredoc tail showed the final subgraph, serialize, and deserialize methods. Output: \"fast_graph.py written successfully\". This is the current on-disk version that passes the full correctness suite; exact code can be re-read from the file."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Full correctness suite PASSED after the rewrite: Small Graph Test — degree/in_degree/neighbors, edges, has_edge/get_weight, shortest_path, reachable_from, connected_components, minimum_spanning_tree, has_cycle (True), density, reverse_graph, subgraph, serialize/deserialize, remove_edge all PASS. DAG Test — topological_sort [0,1,2,3,4,5] PASS. Medium Graph Test (200 nodes) — basic checks, shortest_path (20 pairs), connected_components, MST, reachable_from, has_cycle (True), serialize/deserialize all PASS. Ended with \"*** ALL TESTS PASSED ***\"."
+        }
+      ],
+      "note": "The correctness phase has converged, so I've condensed the reference-source dumps, the debugging trail from the connected_components mismatch, and the test transcripts into short conclusions. The passing test results and the key API semantics are preserved; I'm continuing with performance and edge-case validation."
+    },
+    {
+      "turn": 21,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

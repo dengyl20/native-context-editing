@@ -1,0 +1,236 @@
+{
+  "id": "flaky-tests",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "0ce104e1c74522545dc152c217974548f303f3bf8caf0fa901fccf3f1a79d558",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20 wrote /app/flaky_analysis.py, which parses /app/logs/test_runs.json itself and embeds all evidence conclusions; the partial raw tail of the log file shown here is no longer needed once the script exists."
+    },
+    {
+      "block": 3,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "By turn 19 every src/ and tests/ file in this listing had been read in full (blocks 9-20) and the KeyError was resolved by block 4 at turn 4, so the directory listing's navigational role is finished."
+    },
+    {
+      "block": 4,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py hardcodes the data['runs'] structure this probe discovered, and block 5 already computed the full per-test statistics; the structural preview is fully consumed."
+    },
+    {
+      "block": 6,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 8 (turn 8) displayed the identical tail of src/task_queue.py, fully superseding this duplicate screenful."
+    },
+    {
+      "block": 7,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 18 (turn 18) displayed the identical tail of tests/test_task_queue.py, fully superseding this partial view."
+    },
+    {
+      "block": 8,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 10 (turn 10) displayed the identical tail of src/task_queue.py, fully superseding this duplicate screenful."
+    },
+    {
+      "block": 9,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the shared_state/timing root-cause analysis derived from cache.py; the verbatim source text is no longer needed after the script is written."
+    },
+    {
+      "block": 10,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the concurrency analysis of task_queue.py derived from this view; the verbatim source text is no longer needed after the script is written."
+    },
+    {
+      "block": 11,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the environment_dependency analysis of config_manager.py; the verbatim source text is no longer needed after the script is written."
+    },
+    {
+      "block": 12,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the timing/concurrency analysis of rate_limiter.py (complemented by block 13's head view); the verbatim source text is no longer needed after the script is written."
+    },
+    {
+      "block": 13,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the rate-limiter and resource-pool root-cause analysis derived from these two reads; the verbatim source text is no longer needed after the script is written."
+    },
+    {
+      "block": 14,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the cache-test root-cause and evidence analysis from test_cache.py; the verbatim test source is no longer needed after the script is written."
+    },
+    {
+      "block": 15,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the environment-dependency analysis of test_config.py; the verbatim test source is no longer needed after the script is written."
+    },
+    {
+      "block": 16,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the rate-limiter test timing/concurrency analysis from test_rate_limiter.py; the verbatim test source is no longer needed after the script is written."
+    },
+    {
+      "block": 17,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the resource-pool test concurrency/resource_leak analysis from test_resource_pool.py; the verbatim test source is no longer needed after the script is written."
+    },
+    {
+      "block": 18,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the task-queue concurrent-test analysis from this tail of test_task_queue.py; the verbatim test source is no longer needed after the script is written."
+    },
+    {
+      "block": 19,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's flaky_analysis.py embeds the task-queue basic-test analysis from this head of test_task_queue.py; the verbatim test source is no longer needed after the script is written."
+    },
+    {
+      "block": 20,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This head of task_queue.py was read at turn 20 solely to complete the TaskQueue picture immediately before Turn 20 wrote the script embedding that analysis; no turn after 19 uses it."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 20,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Exploration inventory (superseded details removed): /app/logs/test_runs.json is 10,429 lines. /app/src contains: __init__.py, cache.py, config_manager.py, rate_limiter.py, resource_pool.py, task_queue.py. /app/tests contains: __init__.py, test_cache.py, test_config.py, test_rate_limiter.py, test_resource_pool.py, test_task_queue.py. Initial attempt to access data['test_runs'] failed with KeyError; the correct top-level structure is a dict with keys project, total_runs (=50), runs (each run has run_id, timestamp, seed, results; each result has test_id, status, duration, optionally error)."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    },
+    {
+      "turn": 23,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Screen fragment showing the tail of one run in /app/logs/test_runs.json: a results list with several passed entries (e.g. test_singleton_same_instance, test_exceed_limit, test_cache_size passed in this run) and two failures with error text: tests/test_task_queue.py::TestTaskQueueBasic::test_multiple_tasks — \"AssertionError: Not all tasks completed - worker thread pool insufficient\"; tests/test_rate_limiter.py::TestTokenBucket::test_wait_and_acquire_timeout — \"AssertionError: elapsed time exceeded expected bound for wait_and_acquire\". Superseded by the aggregated per-test failure statistics already retained."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Source /app/src/cache.py: Cache is a singleton via get_instance() with _instance_lock; state lives in class-level _store and _ttls dicts shared across all tests. set(key, value, ttl=None) stores value and expiry time.time()+ttl; get() deletes expired entries and returns None; clear() empties both dicts; size() purges expired TTL entries before returning len(_store); reset_instance() resets _instance, _store, _ttls. The shared class-level mutable state (tests don't all call clear/reset) is the basis for classifying test_cache_size flakiness as shared_state."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Rest of /app/src/task_queue.py: _worker() loop calls self._queue.get(timeout=0.1), runs func(*args), stores {\"status\": \"completed\", \"result\": result} or {\"status\": \"failed\", \"error\": str(e)} into self._results under _results_lock, and calls task_done() in finally; queue.Empty continues the loop. submit(task_id, func, *args) puts (task_id, func, args). get_result(task_id, timeout=5.0) polls _results every 0.01s until deadline, else returns None. stop() sets _running=False, joins workers with timeout=2.0, clears _workers. pending_count() returns queue qsize."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Source /app/src/config_manager.py: ConfigManager uses class-level _registry and _defaults guarded by a class lock. register_default/set write under lock; get(key, default=None) checks env var f\"APP_{key.upper()}\" first (env vars take precedence), then _registry, then _defaults; reset() clears both dicts; get_all() returns defaults merged with registry overrides. Env-var precedence and shared class state are the basis for classifying test_env_var_precedence flakiness as environment_dependency."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Rest of /app/src/rate_limiter.py: TokenBucketRateLimiter.acquire(tokens) calls _refill() then succeeds only if self.tokens >= tokens; wait_and_acquire(tokens, timeout=5.0) polls acquire() every 0.01s until deadline — timing sensitive. SlidingWindowCounter holds window_size, max_requests, a request-timestamp list and lock; allow_request() prunes timestamps older than now-window_size and appends if count < max_requests; current_count() prunes and returns the count."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Two file fragments: (1) head of /app/src/rate_limiter.py — TokenBucketRateLimiter.__init__(rate, capacity) sets tokens=capacity, last_refill=now, with a lock; _refill() adds elapsed*rate tokens capped at capacity and updates last_refill. (2) tail of /app/src/resource_pool.py — release(resource) removes from _in_use and appends to _pool; _create_resource() increments a counter and returns {\"id\": n, \"created_at\": time.time()}; properties available (len(_pool)) and in_use_count (len(_in_use)); drain() clears _pool/_in_use and resets the created counter."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Tests /app/tests/test_cache.py: TestCacheBasic — test_set_and_get, test_get_missing_key, test_overwrite_key, and test_cache_size (truncated middle; involves TTL expiry: expects expired \"short\" key to return None and \"long\" key to still hold its value). TestCacheSingleton — test_singleton_same_instance, test_singleton_shared_data, test_cache_persists_across_calls (comment: depends on state from previous test if cache isn't cleared). All tests share the singleton's class-level state, supporting the shared_state flakiness classification."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Visible portion of /app/tests/test_config.py: TestConfigBasic — set/get (ConfigManager.set(\"port\",\"9090\"), get returns \"9090\") and test_get_all_config (reset, register_default(\"a\",\"1\"), set(\"b\",\"2\"), asserts both in get_all()). TestConfigEnvironment — test_env_var_override (sets APP_DEBUG=\"true\", asserts get(\"debug\")==\"true\", deletes env var in finally); test_env_var_cleanup (reset, set(\"debug\",\"false\"), asserts \"false\" — checks prior env vars don't leak); test_env_var_precedence (register_default mode=production, set mode=staging, sets APP_MODE=\"testing\", asserts \"testing\", pops env var). Environment-variable dependency drives the flakiness classification."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Tests /app/tests/test_rate_limiter.py: TestTokenBucket — test_basic_acquire (rate=10, capacity=10, acquire True), test_exhaust_tokens (rate=1, capacity=5, five acquires then False), test_tokens_refill (truncated; timing/refill based), plus wait_and_acquire timeout test. TestSlidingWindow — test_exceed_limit (window 1.0, max 3, fourth request False), test_window_slides (window 0.1, max 2; blocked, then True after time.sleep(0.15)), test_current_count (asserts count 2). Timing dependencies (sleep/refill) drive the timing_dependency classifications."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Tests /app/tests/test_resource_pool.py: TestResourcePoolBasic — test_acquire_resource (max_size=5, resource has \"id\"), test_release_and_reuse (max_size=2, released resource is re-acquired), test_pool_exhaustion (truncated). TestResourcePoolConcurrent — a concurrency test with 10 threads each doing pool.acquire(timeout=2.0), sleep(0.05), release, asserting zero errors; test_resource_leak_detection (max_size=3, acquires r1/r2 without releasing, asserts in_use_count==2, then drain()). Concurrency and leak behavior drive the resource_leak classifications."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "Tail of /app/tests/test_task_queue.py, class TestTaskQueueConcurrent: test_concurrent_submissions — TaskQueue(num_workers=4), 3 threads each submit 5 tasks (\"batch_{start}_{i}\") running lambda x: x, wait 1.0s, then get_result with timeout=0.5 per task and assert completed >= 10. test_queue_ordering — TaskQueue(num_workers=1), submits 5 record(val) tasks, sleeps 1.0s, asserts len(order)==5. Both depend on worker-thread timing, matching the timing/threading flakiness causes."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "Head of /app/tests/test_task_queue.py, class TestTaskQueueBasic: test_submit_and_get_result — TaskQueue(num_workers=2), submit(\"task1\", lambda x: x*2, 5), expects get_result(timeout=2.0) to return {\"status\": \"completed\", \"result\": 10}. test_failed_task — expects status \"failed\" for a raising task (middle truncated). test_multiple_tasks — num_workers=2, submits 5 tasks multi_{i}, collects get_result(timeout=3.0), asserts all non-None and all completed. Class TestTaskQueueConcurrent follows (summarized separately)."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "Head of /app/src/task_queue.py: TaskQueue.__init__(num_workers=2) creates queue.Queue(), _results dict, _results_lock, _workers list, _running=False. start() sets _running=True and spawns num_workers daemon threads running _worker(). The _worker loop gets (task_id, func, args) tuples and records completed/failed results (full behavior summarized in the task_queue implementation note)."
+        }
+      ],
+      "note": "The analysis phase is finished — the script ran successfully and all three output files were generated — so I have condensed the raw source-code and test-file dumps, along with the leftover log fragments, into brief notes preserving the key implementation details and failure evidence. The task is now purely about validating the generated JSON files."
+    }
+  ]
+}

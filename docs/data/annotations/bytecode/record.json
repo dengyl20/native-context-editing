@@ -1,0 +1,199 @@
+{
+  "id": "bytecode",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "db4308b813b1ea2532faa731897622ca730a986991703f2104dafb2021a5f81c",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The pre-fix vm.c portion of this bulk read was superseded by the turn-2 full re-read that all subsequent edits were made against, and the last cross-checking use of the block is turn 15, where Turn 15 quotes the vm.h spec comment 'Pop a, b; push (b < a) ? 1 : 0' from this block to confirm the CMP_LT fix; from turn 16 on only conclusions (bug list, output checks) appear, with no verbatim dependence on the original text, and the final turns 19/19 cite fix summaries, not original code."
+    },
+    {
+      "block": 4,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 9,
+        "kind": "rewrite"
+      },
+      "guard": "literal",
+      "reused": [
+        "10000"
+      ],
+      "visible_reuse": [
+        "10000"
+      ],
+      "cause": "The vm.c lines 120-170 preview was superseded when turn 6's fix script rewrote that code (re-read fresh in block 12), and the gen_bytecode.py content was superseded for triangular by block 9's targeted full read at turn 9, with the collatz conclusions already digested into turn 5's analysis."
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's analysis fully digested this block's diagnostic conclusions (build warning on DUP sequence point, three programs failing with PC out of range, collatz accidentally correct due to the PUSH16 high byte acting as NOP); all later testing was re-run fresh, so the verbatim build/test output is no longer needed."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's fix script rewrote the PUSH16 case shown in this sed preview and rebuilt successfully; block 12 (turn 12) then re-read the fixed PUSH16 code from the current file, fully superseding this preview of the buggy lines."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's analysis already recorded the key result (three programs run silently with exit 0 while collatz is correct); the verbatim fix-script echo and full collatz output dump were never referenced again, and subsequent builds/tests superseded the build output."
+    },
+    {
+      "block": 9,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's manual bytecode trace consumed the triangular algorithm/source (mem[0]=1, mem[1]=0, mem[2]=13, store semantics); from turn 11 onward debugging relied on execution traces (blocks 11, 14) and fresh source reads (block 15), not this listing."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's analysis fully digested this diagnostic (triangular produces 0 stdout lines with exit code 0, ruling out an error exit); the raw command outputs were not needed afterward."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11's analysis digested this Python tracer's conclusion (the bytecode/algorithm is correct, so the bug is in the C implementation); the C-level debug trace in block 14 then superseded it as the active diagnostic."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This turn-11 sed inspection was digested immediately in Turn 12 ('the fixes look correct') and the dead-end 'why no output' branch it served was closed at turn 15 when the CMP_LT bug was found; turns 13–20 never revisit these line ranges or quote these code sections verbatim (turn 15's CMP_LT check quotes the spec, and the final reports at turns 19/19 list only bug conclusions), so the details die on the turn they were read."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This was a failed debug build (compile errors from a Python string-escaping mistake) that produced no usable artifact and no adopted conclusion; turn 13 deleted the broken file and switched to the sed-based trace approach (block 14), which superseded it entirely."
+    },
+    {
+      "block": 14,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This C execution trace's conclusion (execution reaches HALT at pc=0034 immediately because the CMP_LT result is 0, so JZ wrongly jumps) was digested into turn 14/14's analysis, and turn 15 located the CMP_LT bug in the actual source (block 15) then fixed it at turn 16; the trace and the debug binary were then obsolete."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's sed applied the CMP_LT fix ((a < b) → (b < a)) to the exact code shown here, and turn 16's rebuild plus successful tests of all four programs locked in the fix, so the buggy verbatim listing is superseded by the fixed on-disk file."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This scrolled terminal screen only showed the tail of the collatz run after the batch of tests; turn 16 re-ran each program individually (blocks 17 and 19) capturing full explicit outputs, superseding the partial screen."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 10,
+      "trigger": "soft",
+      "edits": []
+    },
+    {
+      "turn": 15,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Snapshot taken before the PUSH16 fix (now superseded): vm.c's OP_PUSH16 case then read only one byte (`imm8 = read_u8(vm); STACK_PUSH(vm, (int32_t)(int8_t)imm8);`) instead of a 16-bit operand. The same output included the tail of gen_bytecode.py's gen_collatz: loop until n==1, printing n each iteration; even → n/2 (PUSH8 2, DIV), odd → 3*n+1 (PUSH8 3, MUL, PUSH8 1, ADD), store back to mem[0], JMP 'loop', halt at 'done'. gen_bytecode.py generates all four programs: /app/triangular.mvm, /app/fibonacci.mvm, /app/primes.mvm, /app/collatz.mvm."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Initial build (`make -C /app clean && make -C /app`) succeeded with one warning: vm.c:22 STACK_PUSH macro expanded at line 157 (OP_DUP): 'operation on 'vm->sp' may be undefined [-Wsequence-point]' — DUP does STACK_PUSH(vm, vm->stack[vm->sp-1]), a latent issue worth checking. Pre-fix runs: primes.mvm failed with 'VM error: PC out of range: 0064 (code_size=100) (error code 6)'; collatz.mvm printed the complete, correct 112-value sequence from 27 down to 1; the triangular/fibonacci results were truncated from this capture."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Applied /tmp/fix.py to /app/vm.c with two changes: (1) OP_PUSH16 now reads `addr = read_u16(vm); STACK_PUSH(vm, (int32_t)(int16_t)addr);` (previously it read a single byte and sign-extended as int8_t); (2) OP_JZ target changed from `vm->pc = addr + 1;` to `vm->pc = addr;`. Rebuilt and re-ran: primes.mvm loaded 100 bytes and exited without error but printed nothing; collatz.mvm still printed the full correct 112-value sequence; fibonacci.mvm was also run but its output was truncated from the capture."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "gen_triangular (gen_bytecode.py:143–223): computes T(n)=n*(n+1)/2 for n=1..12, expected output one per line: 1 3 6 10 15 21 28 36 45 55 66 78; uses PUSH16, CMP_LT, JZ, STORE/LOAD. Memory: mem[0]=n (starts at 1), mem[1]=accumulator (starts 0), mem[2]=13 (limit; stop when n reaches 13). Loop: compare mem[0] with mem[2] via CMP_LT then JZ to 'done' (loop should continue while n<13); mem[1] = mem[1] + mem[0]; print mem[1]; mem[0] = mem[0] + 1; JMP 'loop'; 'done': HALT."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Confirmed with the current build: `/app/minivm /app/triangular.mvm 2>/dev/null | wc -l` printed 0 and the exit status was 0 — triangular.mvm runs to completion but produces no output."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Verbose trace from an earlier instrumented debug build running triangular.mvm: when CMP_LT yields 1 (stack was [n, 13], trace line 'CMP_LT 8<13=1'), the loop behaves correctly — mem[1] accumulates (28→36), PRINT emits the value, mem[0] increments (7→8→9), JMP at pc 49 returns to loop head pc 16, and JZ at pc 23 with addr=52 and val=1 correctly does not jump ('JZ addr=52 val=1 -> no jump, continue at 26'). Conclusion: the bytecode program logic is sound when the comparison returns the expected value; since the real run prints nothing, the comparison-result path is the prime suspect."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Confirmed current /app/vm.c: OP_PUSH8 reads imm8 and zero-extends; OP_PUSH16 reads u16 into `addr` and pushes (int32_t)(int16_t)addr; OP_JMP reads u16 addr and sets vm->pc = addr; OP_JZ reads u16 addr, pops a, and sets vm->pc = addr only if a == 0; OP_LOAD pops the address, range-checks it, and pushes memory[a]; OP_STORE pops a (value) then b (address), range-checks b against VM_MEM_SIZE, and stores memory[b] = a; OP_LOADR reads an int8_t offset. The PUSH16 and JZ fixes are in place in the source."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 13
+        }
+      ],
+      "reminder": "soft",
+      "note": "I've condensed the earlier command output — pre-fix code snapshots, build/test logs, bytecode dumps, and debug traces — into short summaries that preserve the key findings (bugs identified, fixes applied, current test results, and the triangular program's layout), and removed two snippets that were fully superseded. The task description, header, current source listing, and latest debug output remain untouched."
+    },
+    {
+      "turn": 17,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Listing of /app/vm.h and /app/Makefile (verbatim source remains on disk). vm.h defines the opcode set (e.g. OP_NOP 0x00, OP_HALT 0x01, OP_PUSH8 0x02, OP_PUSH16 0x03, OP_POP 0x04, LOAD 0x40, STORE 0x41, PRINT 0x60), the VM state struct, and error codes; main.c loads bytecode via vm_load/vm_run, prints 'Loaded %d bytes of bytecode' to stderr, returns 2 on load error and 3 on VM error. Makefile: target `minivm` built from main.c vm.c vm.h with `gcc -Wall -Wextra -std=c11 -g -O0`; `make clean` removes minivm."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Debug-instrumentation step: copied vm.c to /app/vm_debug.c, sed-injected a per-step trace `fprintf(stderr, \"step pc=%04x op=%02x sp=%d\", ...)` at the opcode fetch, and built /app/minivm_debug with `gcc -Wall -Wextra -std=c11 -g -O0 -o /app/minivm_debug /app/main.c /app/vm_debug.c`. Trace of triangular.mvm: prologue stores to memory, then LOAD at pc 0x12/0x15, CMP_LT (0x21) at pc 0x16, JZ (0x31) at pc 0x17, and execution jumped straight to pc 0x0034 (HALT) — proving CMP_LT pushed 0 for n=1 < limit 13, so the loop body never ran. These two temp artifacts (/app/vm_debug.c and /app/minivm_debug) still exist on disk and should be deleted during cleanup."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Root cause found in this pre-fix listing of vm.c: case OP_CMP_LT (line 231) popped `a` (stack top) then `b` and pushed `(a < b)`. The generator pushes n first, then the limit 13, so a = 13 and b = n, making the comparison evaluate 13 < n — operands swapped, always 0 on the first iteration. For reference the neighbours were OP_CMP_EQ (b == a) at line 225 and OP_CMP_GT (b > a) at line 237. This case has since been corrected and rebuilt, and triangular.mvm now prints the correct 12 values."
+        },
+        {
+          "op": "drop",
+          "block": 16
+        }
+      ],
+      "note": "The debugging phase is done — the swapped CMP_LT operands were the root cause, the fix is in place, and the programs run correctly — so I've condensed the raw source listings and the debug trace into short conclusions, keeping the key line numbers and the location of the temporary debug files so they can be removed during cleanup."
+    }
+  ]
+}

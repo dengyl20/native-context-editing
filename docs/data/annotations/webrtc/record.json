@@ -1,0 +1,165 @@
+{
+  "id": "webrtc",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "958ab8dcc5354f6468cd93affe3b2168d62ba47b7110cc6f47a9ea8528149b3f",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The initial failing-test output was fully digested into Turn 2's diagnosis and the fix designed in turn 14, and turn 15's rerun (blocks 16-17) confirmed 7/7 passing, superseding the failure listing; the find file listing was superseded by the full file reads in blocks 3-5."
+    },
+    {
+      "block": 3,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 14 (Turn 14) rewrote /app/src/rtc-client.js entirely based on the understanding derived from these source reads; the App.js/permissions.js/audio-worker.js contents were digested into the diagnosis and never referenced verbatim afterward."
+    },
+    {
+      "block": 4,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The run_tests.js expectations and browser-polyfill mock behavior were fully digested into the fix design realized in turn 14; no turn after 13 referenced the verbatim test or polyfill source."
+    },
+    {
+      "block": 5,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The test-tail expectations (video deferral, explicit resume) were consumed by the turn-13 fix, and the network-manager.js content was never used for the solution at all."
+    },
+    {
+      "block": 6,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 11 (turn 11's sed 150-200 output of RTCEngine.js), which displays the same leaveRoom/startAudioCapture region completely."
+    },
+    {
+      "block": 7,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The RTCEngine constructor fields and line counts shown here were digested into the fix design completed in turn 14 and never referenced afterward."
+    },
+    {
+      "block": 8,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 11 (turn 11's sed 150-200 and 200-280 outputs of RTCEngine.js), which display the same capture/track methods completely."
+    },
+    {
+      "block": 9,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The key WebView test expectations (gesture listener registration, resume via touchstart, video permission deferral) were digested into Turn 9's analysis and implemented by the turn-13 rewrite; no later turn needed the verbatim test source."
+    },
+    {
+      "block": 11,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The RTCEngine 150-280 region (leaveRoom, capture methods, isAudioPlaying) was digested into the turn-13 fix design and not referenced after the rewrite."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 13 (turn 13's sed 270-310 output), which re-displays the same checkDevicePermission body completely."
+    },
+    {
+      "block": 13,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The full checkDevicePermission semantics were consumed by the turn-13 fix (which calls it with video:false in WeChat); no later turn referenced this code verbatim."
+    },
+    {
+      "block": 14,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The joinRoom/_setupRemoteAudio semantics (AudioContext created during connect, _remoteAudioNode.playing tied to ctx.state) were directly digested into Turn 14's fix, which resumes the context and sets _remoteAudioNode.playing=true on gesture; never referenced afterward."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 15,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app files are src/{audio-worker.js, rtc-client.js, permissions.js, network-manager.js, App.js, message-parser.js}, engine/{browser-polyfill.js, RTCEngine.js}, run_tests.js, package.json, config/rtc-config.json, logs/debug.log, TROUBLESHOOTING.md. First test run: 3 passed / 4 failed. Normal-browser connect+play PASSED; WebView first-connection audio PASSED. Failures: (1) video permission requested on initial connection (got video=true), (2) no touchstart/click gesture listener registered on document for audio resume."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Remaining WebView test failures from first run: audio resume via gesture (audio MUST play after user touchstart gesture) and video permission deferred until toggle (must NOT be requested during initial connection). 'Explicit resume on AudioContext post-connection' PASSED. Also reviewed /app/src/audio-worker.js: exports processAudioFrame, calculateRMS, calculatePeakLevel; handles 'process'/'reset' worker messages via self.onmessage/postMessage. Not implicated in the failures."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Read /app/run_tests.js (off-limits to modify): uses engine/browser-polyfill's setupBrowserGlobals/MockAudioContext/MockMediaDevices; WebView environment simulated via globalThis.__testEnv (userAgent containing MicroMessenger, _inUserGesture flag, _permissionRequests array). Read /app/engine/browser-polyfill.js (off-limits): mock document has addEventListener/removeEventListener and _simulateUserGesture which dispatches gestures; mock media devices record permission requests; mock AudioContext is suspended unless in a user gesture; also defines mock DOMException and window=globalThis."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Tail of run_tests.js (off-limits): video-deferral test resets __testEnv (_inUserGesture=false, _permissionRequests=[]), calls setupBrowserGlobals(), constructs App with openId 'wx_user5'/scenicId 'scenic_005', waits 100ms, sets _inUserGesture=true, calls app.handleStartClick(), waits 800ms, then inspects recorded permission requests. Also read /app/src/network-manager.js: NetworkManager with reconnect timer, retry count, online/offline handlers, getQuality/getRetryCount/destroy — not implicated in the failures."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Explored /app/engine/RTCEngine.js (read-only, off-limits): when a remote audio track arrives, _remoteAudioNode is set to {playing:true, volume:1.0} and 'audio-playback-started' is emitted only if the AudioContext state is 'running'; otherwise playing:false and 'audio-playback-failed' is emitted with reason 'AudioContext is suspended'. leaveRoom stops local tracks and destroys the audio manager; startAudioCapture only reports capturing:true when ctx.state === 'running'. Hence the fix must ensure the AudioContext is resumed via a user gesture in WebView."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "RTCEngine constructor (options.appId; _audioManager = new AudioContextManager(); _videoEnabled=false; _eventHandlers map; _connectionState 'disconnected'; stats interval). on(event, handler) registers into _eventHandlers. File sizes: /app/run_tests.js 325 lines, /app/engine/RTCEngine.js 344 lines."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "RTCEngine internals (read-only): stopAudioCapture filters out audio tracks (calling stop()) and nulls _localAudioNode; startVideoCapture(deviceId) sets _videoEnabled=true and pushes a video MediaTrack; stopVideoCapture sets _videoEnabled=false and stops/filters video tracks. Confirms video capture is a separate, explicitly-invoked operation — nothing in the engine forces video on connect."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Key test mechanics from run_tests.js (off-limits): WebView first-connection test creates App, waits 100ms, sets __testEnv._inUserGesture=true, calls app.handleStartClick(), waits 1000ms, then asserts app.isConnected and app.isAudioPlaying() on FIRST connection. Gesture-resume test asserts audio is NOT playing before the gesture, then calls document._simulateUserGesture('touchstart'), waits 300ms, and asserts audio IS playing. Each test clears require.cache for /src/ and /engine/RTCEngine modules before the next."
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "RTCEngine lines ~200-280 (read-only): setAudioInputDevice/setVideoInputDevice store device ids; setAudioVolume clamps _remoteAudioNode.volume to 0-1; muteLocalAudio sets _audioMuted and affects local audio tracks; capture methods as already summarized. No engine changes needed or allowed — the deferral fix lives in the caller (rtc-client.js)."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "RealtimeUtils.checkDevicePermission (RTCEngine.js, off-limits) detail: builds constraints from options (audio/video each default true), returns {audio:false, video:false} initially; on getUserMedia success stops tracks and marks the requested permissions true; on combined failure retries audio and video individually. Conclusion drawn: the caller must pass {video:false} for the initial WebView permission check so video is only requested on explicit toggle."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "grep/sed of RTCEngine.js lines 95-155: getAudioContext() returns this._audioManager.context; joinRoom(roomId, userId, token) sets state 'connecting', emits 'connection-state-changed', simulates an async connection, then adds a remote audio track and emits 'remote-track-added'; remote playback then depends on AudioContext state ('running' → 'audio-playback-started', otherwise 'audio-playback-failed' with reason 'AudioContext is suspended'). These are the engine APIs rtc-client.js relies on (joinRoom, getAudioContext, event handlers)."
+        }
+      ],
+      "note": "The diagnosis and repair phase is complete — rtc-client.js has been rewritten with the WebView audio-permission deferral, gesture-listener resume, and deferred video permission. I've condensed the earlier test output and the engine/test-harness exploration notes into short summaries that keep the key findings, so I can verify against them when re-running the suite."
+    },
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

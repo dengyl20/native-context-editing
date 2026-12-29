@@ -1,8 +1,9 @@
 # Examples
 
-Five small scripts that walk the NCE grammar, runtime, and annotation
-pipeline end to end. Standard library only, no network, no model calls.
-Each one is runnable from the repository root:
+To start with a recorded coding session, run `python3 -m nce.annotate`.
+[Explore all 100 examples](../docs/data/annotations/) or follow the [annotation guide](../ANNOTATION.md).
+
+These five short scripts introduce the grammar, runtime and supervision step by step. Run them from the repository root.
 
 ```
 python3 examples/01_token_grammar.py

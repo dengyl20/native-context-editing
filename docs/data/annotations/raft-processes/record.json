@@ -1,0 +1,198 @@
+{
+  "id": "raft-processes",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "5021abd3f3bc48482b7b5baf699f91158c68b30b8b5e053acdb06f2fcb7764bb",
+  "budget": 65536,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The protocol.md spec and file listing were fully digested into the implementation: turns 15-16 wrote the complete /app/raft_node.py implementing the protocol (confirmed in block 17), and from turn 17 onward only build/test execution and result monitoring occurred, so the verbatim protocol text is no longer needed."
+    },
+    {
+      "block": 3,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The harness.py/scenarios/sample_trace/old-Makefile contents were consumed to design the implementation completed at turn 16, and the old Makefile was superseded by the rewrite at turn 9; no later turn referenced these verbatim details."
+    },
+    {
+      "block": 4,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This harness.py section (lines 100-250) informed the implementation that was completed at turn 16; subsequent turns only ran and monitored the test suite, so the verbatim harness code is no longer needed."
+    },
+    {
+      "block": 5,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The harness internals and scenario definitions were digested into the node implementation completed at turn 16; later turns only interpreted self-describing PASS/FAIL test output and never needed these verbatim details."
+    },
+    {
+      "block": 6,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The remaining harness code and language-availability check were consumed by the implementation choice (Python) and the code written at turns 15-16; no later turn needed these verbatim details."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The broken tab-less heredoc Makefile shown here was superseded in full by the tabbed Makefile written at turn 8 (shown in block 9) and the final working Makefile at turn 9 (block 10); only the fact that /app/node was created as a wrapper remains relevant."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The failed printf approach and tab-less Makefile dump were superseded by the python-written tabbed Makefile produced at turn 8 (block 9) and finalized at turn 9 (block 10); the verbatim details are no longer needed."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The tabbed-but-misquoted Makefile shown here was superseded in full by the simplified working Makefile written at turn 9 (block 10), which built successfully; the quote-error details are no longer needed."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "drop",
+      "stage": "review",
+      "cause": "This block only records the Makefile being written and a failed `make build` because /app/raft_node.py did not yet exist; that dead-end branch was superseded when raft_node.py was successfully created via base64 parts and the build passed at turns 16-18, and the forward scan (turns 20-21) shows no later text references this failure, the Makefile text, or any offset/path from it — the final turns only cite the 8/8 harness results, so nothing is lost by dropping it."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This no-hit ls result ('raft_node.py does not exist') was consumed by turn 11's pivot to a new write method and was invalidated outright once the file was successfully written at turn 16 (block 17); it carries no lasting information."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This block is completely empty output from a silently failed heredoc command; it carries zero information and nothing after turn 12 depends on it."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This duplicate no-hit ls confirmation was consumed by turn 13's decision to try a new approach, and was invalidated once raft_node.py was written at turn 16; it is a stale no-match result with no lasting value."
+    },
+    {
+      "block": 14,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These failed attempts (missing /tmp/gen.py, missing raft_node.py, failed build) document a write route that was abandoned when turn 14 pivoted to the stdin-heredoc test; the route was fully superseded by the successful base64-part writes at turns 15-16, so only 'this approach was ruled out' retains value."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The 'wrote 4 lines' acknowledgement was a trivial mechanism test whose conclusion (heredoc-to-stdin works) was immediately applied and locked in by turn 15's successful part-1 write; the ack itself carries nothing needed later."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The 'Part 1 encoded: 3888 bytes' acknowledgement was consumed and locked in by turn 16's combine step that assembled the final /app/raft_node.py (block 17); the intermediate encoding state is no longer needed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 17,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Explored /app: harness/harness.py, harness/partitions.py, harness/protocol.md, 8 scenario JSONs under harness/scenarios/, sample_trace.txt, Makefile. Protocol facts: each node serves clients on Unix socket /tmp/raft_node_{id}.sock; the inter-node protocol on /tmp/raft_peer_{id}.sock is entirely our own design; nodes discover peers by connecting to /tmp/raft_peer_{other_id}.sock for other_id in 0..peer_count-1 (excluding self); recommended messages are RequestVote/RequestVoteReply and AppendEntries/AppendEntriesReply. Timing expectations: election timeout 150-300ms randomized, heartbeat interval 50ms, new leader elected within 5 seconds of previous leader failure, PUT must complete within 10 seconds or return ERR timeout, each scenario has a 30-second overall timeout."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "harness.py overview: spawns 3 node processes (NODE_COUNT=3), sockets in /tmp, writes results to /app/results.txt, runs 8 scenarios. NodeHandle.start() launches the executable; the harness parses node STATUS output lines of the form 'STATUS <id> <role> <term> <commit_index> <log_length>'. The original Makefile was a placeholder (no real build; test ran harness.py) and has since been replaced. At least 6 of 8 scenarios must pass."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "harness.py internals: parse_status reads parts[2]=role, parts[3]=term, parts[4]=commit_index, parts[5]=log_length from the STATUS line. Step actions include put_to_old_leader_expect_fail (sends PUT to the partitioned leader, only warns if it returns OK) and put_sequential_to_new_leader (sends 'PUT {prefix}{i} val{i}' with timeout 10 to living nodes other than the partitioned leader, trying followers until one returns OK)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Scenario details from harness output: minority_partition.json — start_all, wait_for_leader, PUTs, partition, wait 2s, heal_all, wait 5s, verify_all_keys prefix 'mp' count 15. stress.json — 200 PUTs with random kills/heals every 500ms (scenario timeout 60s), then heal_all, restart_all_killed, wait 8s, verify_stress_consistency."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "harness.py restart/stress logic: when restarting a killed node it unlinks stale /tmp/raft_node_{nid}.sock and /tmp/raft_peer_{nid}.sock before NodeHandle.start(). Environment: /usr/bin/python3 is Python 3.12.3; go 1.22.2 linux/amd64 and gcc are also available (implementation is Python)."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Created the current /app/node wrapper: '#!/bin/bash' + 'exec python3 /app/raft_node.py \"$@\"', chmod +x /app/node. The first Makefile heredoc attempt failed with 'Makefile:4: *** missing separator' because recipe lines had no tabs."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Failed Makefile fix attempts (printf command hit a shell syntax error; the heredoc rewrite again produced recipe lines without tabs → 'missing separator'). Superseded by the working Makefile written afterwards via Python."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "A Makefile attempt written via Python failed only because of doubled quotes in the py_compile line (''/app/raft_node.py'' → SyntaxError). Superseded by the working Makefile written next."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Current working Makefile (written via Python, tabs verified with cat -A): build → @echo 'Building Raft node...', @chmod +x /app/node, @python3 -m py_compile /app/raft_node.py, @echo 'Build complete.'; test: build → python3 /app/harness/harness.py /app/node; clean → rm -f /tmp/raft_node_*.sock /tmp/raft_peer_*.sock /tmp/raft_state_*.dat. At that point make build failed only because /app/raft_node.py did not yet exist; the file has since been created."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Encoded part 1 of the node implementation as base64 (3888 bytes) to /tmp/raft_part1.b64 as a workaround for heredoc size limits; all five parts were later decoded and assembled into /app/raft_node.py, so this intermediate artifact is superseded."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        }
+      ],
+      "reminder": "soft",
+      "note": "The investigation and setup phase is done, so I condensed the harness/protocol exploration and the failed Makefile attempts into their key conclusions (protocol details, scenario behavior, current Makefile and node wrapper), and removed the obsolete file-existence checks and intermediate script experiments. The implementation work continues from the completed raft_node.py."
+    },
+    {
+      "turn": 20,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

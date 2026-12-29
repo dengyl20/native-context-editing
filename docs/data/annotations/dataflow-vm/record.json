@@ -1,0 +1,297 @@
+{
+  "id": "dataflow-vm",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "de97064c19c087063c3148906c3c3bf5f3d93de0165309b1f1d1de79ea5e016f",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This bytecode/language spec was pure reference material for understanding the VM; its literal strings last appear at turn 20 (viewing the loop handlers in vm.c), after which all debugging (turns 21-33) worked directly against vm.c, compiler.py, expr_parser.py and disasm output, and the final answers at turns 33/34 describe only the bug-fix conclusions without quoting the spec; a one-sentence summary of the format suffices for any later reference."
+    },
+    {
+      "block": 4,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's `make test` (block 8) confirmed the test-03 heap-overflow crash was fixed and provided an updated failure list, fully superseding this ASan crash report."
+    },
+    {
+      "block": 6,
+      "after_turn": 27,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 26's finalize_tunnels_out fix (verified in block 27 at turn 27) rewrote the last function this view was still needed for; the corrected code now lives in vm.c."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 used this view only to confirm the realloc fix before running tests; the fixed function resides in vm.c and turn 8's `make test` (block 8) confirmed test 03 passes."
+    },
+    {
+      "block": 8,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 28's `make test` (block 28) superseded this 3/10 failure list with an updated 8/10 result after the precedence, FOR-auto, and finalize fixes."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This truncated tail view of compiler.py was never used; turn 25's grep and section reads (blocks 25-26) fetched the actually-needed compile_for_loop code in full."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13's `head -100` (block 13) and turn 15's awk view (block 15) fetched the needed parser sections in full, superseding this bottom-of-file screen view."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This screen view shows only the same bottom-of-file content already visible in block 11 and produced no adopted conclusion; blocks 13 and 15 later fetched the needed sections in full."
+    },
+    {
+      "block": 13,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's precedence fix (verified in block 16 at turn 16) resolved the only issue this tokenizer/parser-scaffold view was read for; nothing later references it."
+    },
+    {
+      "block": 14,
+      "after_turn": 14,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Duplicate bottom-of-file screen view carrying the same content as blocks 11-12; turn 15's awk output (block 15) fetched the precedence methods in full."
+    },
+    {
+      "block": 15,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's fix rewrote parse_additive, verified in block 16 at turn 16; the buggy version shown here is superseded by the corrected code in the file."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This block itself verifies the precedence fix is applied in expr_parser.py; no later turn references it and turn 28's `make test` confirmed test 06 passes."
+    },
+    {
+      "block": 17,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The WHILE/FOR handler snippets shown were never modified; turn 28's `make test` (block 28) confirmed all WHILE-based tests (03, 05, 08) pass, conclusively ending this examination."
+    },
+    {
+      "block": 18,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The WHILE handler snippets shown were never modified; turn 28's `make test` (block 28) confirmed all WHILE-based tests pass, so this partial duplicate view is no longer needed."
+    },
+    {
+      "block": 19,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's section view (block 20) re-showed the tunnel handlers and turn 22's awk view (block 22) fetched the FOR handlers in full, superseding this partial view."
+    },
+    {
+      "block": 20,
+      "after_turn": 22,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 22's awk view (block 22) fetched the full FOR_BEGIN/FOR_END handlers that these grep line-numbers pointed to; the tunnel/SCOPE snippets shown were never modified."
+    },
+    {
+      "block": 21,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Truncated screen view duplicating the WHILE-handler content already shown in blocks 17-18; no fix touched those handlers and turn 28's passing tests confirmed no further examination is needed."
+    },
+    {
+      "block": 22,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 26's finalize_tunnels_out fix, verified by tests 04/08 passing at turn 28 (block 28), resolved the nested-loop issue this full FOR_BEGIN/FOR_END view was read for."
+    },
+    {
+      "block": 23,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 25 fixed the COUNT_FROM_INPUT compiler bug and the programs were recompiled; turn 28's `make test` confirmed tests 04/07 pass, making these pre-fix disassemblies stale."
+    },
+    {
+      "block": 24,
+      "after_turn": 25,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 25's grep (block 25) and section view (block 26) located and fixed the FOR-auto bug, superseding this truncated head view of compiler.py."
+    },
+    {
+      "block": 25,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 25's fix, verified in block 26 at turn 26, resolved what these grep results pointed to; the corrected compile_for_loop is shown in block 26."
+    },
+    {
+      "block": 26,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This block itself verifies the COUNT_FROM_INPUT fix is in place in compiler.py; nothing after turn 26 references it."
+    },
+    {
+      "block": 27,
+      "after_turn": 27,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This block itself verifies the finalize_tunnels_out fix is applied; turn 28's `make test` (block 28) confirmed the affected nested-loop tests pass."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 9,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Initial `make test` run (before any fix): build succeeded but with warnings — implicit declaration of `tunnel_out_auto_append_desc` at src/vm.c:233 and conflicting types at vm.c:258 — then ASan aborted with a heap-buffer-overflow WRITE of size 8 in `tunnel_out_auto_append_desc` (writing past the malloc'd buffer). This crash has since been fixed; the remaining failures are semantic (wrong values / missing result variables), not memory errors."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Fix applied to `tunnel_out_auto_append_desc` in /app/src/vm.c: the old buggy version computed `double *dest = &tout->buffer[tout->count]`, incremented count, and only then realloc'd — writing into the old too-small buffer. The current version in the file checks `if (tout->count >= tout->capacity)` first, doubles capacity with realloc, then does `tout->buffer[tout->count] = value; tout->count++;`. Initial malloc sets capacity = TUNNEL_INITIAL_CAPACITY and count = 0. This was the heap-buffer-overflow's root cause and its fix is now in place."
+        }
+      ],
+      "note": "The crash-repair phase is done (tests 01-03 now pass), so I've tidied up the material it left behind: the original ASan crash log, the full vm.c listing, and the before/after fix snippet are now compressed into short summaries that keep the key locations and the exact nature of the fix. Moving on to the remaining semantic failures in tests 04-10."
+    },
+    {
+      "turn": 29,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Docs dump (BYTECODE.md + language spec). Key facts: .dfb header = magic \"DFVM\", uint16 LE version 1, uint32 LE instruction count, uint32 LE constant-array count, then constant pool (each array: uint32 LE length N followed by N float64 LE values), then the instruction stream (1-byte opcode + opcode-specific operands; strings have a specified encoding whose details were truncated — re-read docs/ if needed). Language: comments start with '#'. Operator precedence high→low: unary '-', then * / %, then + -, then comparisons > < == !=, then 'and', then 'or'. Built-ins: len(arr), get(arr, idx), append(arr, val), abs(val), max(a,b), min(a,b). Special variable __iter = current 0-based loop iteration index."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "vm.c excerpt (~lines 220-300): process_tunnels_out loops ls->tunnels_out; for each it reads the local via scope_get(&g_scope, tout->local_name, &found); if !found it logs and continues without appending; mode 0 calls tunnel_out_auto_append_desc(tout, val). Interpreter cases shown: INIT_SCALAR does vm_ensure_var + var_set_scalar + scope_set; COUNT_LITERAL sets vm->pending_count with mode 0; COUNT_FROM_INPUT sets pending_count_mode = 1. (The auto-append buffer bug in this region was subsequently fixed.)"
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Intermediate `make test` (after the first fix only): 3/10 passed. GCC warnings: implicit declaration of `tunnel_out_auto_append_desc` at src/vm.c:233 and conflicting types at vm.c:258 (still present in later builds). Failures at that point: 06 wrong values (precedence), 07 no result variable 'result', 08 wrong values, 09 [0,0,0,0] vs [60,120,180,240], 10 counter-sequence values vs expected. Superseded by the later 8/10 run; only 09 and 10 still fail."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Tail of compiler/compiler.py: compile_file(input_path, output_path) reads the .dfp lines, runs Parser(lines).parse(), Compiler().compile_program(prog), serialize_program(comp), and writes the bytes to output. CLI: `python3 -m compiler.compiler <input.dfp> [output.dfb]` (default output = input path with .dfb extension); prints \"Compiled <in> -> <out>\" on success."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "expr_parser.py parse_primary: '(' → consume, parse_or_expr, expect ')'. Numeric token → emit (OP_PUSH_CONST, float(tok)). Identifier → if name in BUILTINS and next token is '(': consume '(', parse comma-separated args with parse_or_expr (counting nargs), expect ')', emit (OP_CALL, name, nargs); otherwise emit (OP_PUSH_VAR, name). Anything else raises ValueError(f\"Unexpected token '{tok}'\"). compile_expression(expr_str) = tokenize(expr_str) + ExprParser(tokens).parse()."
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Head of compiler/expr_parser.py: imports OP_ADD/SUB/MUL/DIV/MOD/NEG, OP_CMP_GT/LT/EQ/NE, OP_AND/OR, OP_PUSH_CONST/PUSH_VAR/CALL from compiler.opcodes. OPERATOR_MAP maps '+','-','*','/','%','>','<','==','!=' to the corresponding OP_* codes. ExprParser helpers: current_token() returns token or None; consume() advances and returns token; expect(tok) raises ValueError(\"Expected 'X', got ...\") on mismatch; parse() runs parse_or_expr() then raises if tokens remain, returning self.code."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Precedence chain structure in expr_parser.py: parse → parse_or_expr → parse_and_expr → parse_comparison → parse_additive → parse_multiplicative → parse_unary → parse_primary. or/and loops append (OP_OR,)/(OP_AND,) after each operand. parse_unary emits (OP_NEG,) for a leading '-' else parse_primary. (The additive/multiplicative bodies in this view were the buggy pre-fix version, since corrected — see the precedence-fix note.)"
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Precedence fix applied to compiler/expr_parser.py (via /tmp/fix_precedence.py): parse_additive now calls parse_multiplicative and loops only on '+'/'-'; parse_multiplicative calls parse_unary and loops on '*','/','%'. Verified in the file after the edit. This was the operator-precedence bug fix."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "vm.c loop-begin setup excerpt: at loop start, LoopState *ls = &vm->loops[vm->loop_depth]; pending tunnels are memcpy'd into ls->tunnels_in / ls->tunnels_out (num_tunnels_in/out = vm->pending_tin_count/pending_tout_count), then vm->pending_tin_count, vm->pending_tout_count, vm->pending_count_mode, vm->pending_count are all reset to 0; scope_set(&g_scope, \"__iter\", 0.0); process_tunnels_in(vm, ls). WHILE_CHECK: if cond == 0.0 → vm->loop_depth--, ls = &vm->loops[vm->loop_depth], finalize_tunnels_out(vm, ls), cur_instr = end_idx + 1; else cur_instr++."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "vm.c interpreter cases: OP_PUSH_CONST reads f64 and push(vm, val). OP_PUSH_VAR reads name s1; val = scope_get(&g_scope, s1, &found); if not found, falls back to vm_get_var(vm, s1) — scalar → v->data[0], array → (double)v->length, found = 1. OP_WHILE_CHECK: cond == 0.0 → loop_depth--, finalize_tunnels_out on ls at the new depth, cur_instr = end_idx+1; else cur_instr++. OP_WHILE_END: process_tunnels_out(vm, ls) with ls = &vm->loops[vm->loop_depth - 1]; ls->iter++; scope_set __iter = (double)ls->iter; process_tunnels_in; cur_instr = begin_idx + 1."
+        },
+        {
+          "op": "drop",
+          "block": 21
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "vm.c tunnel opcode cases: OP_TUNNEL_IN_AUTO reads s1 (array name) and s2 (local name), fills vm->pending_tin[idx] with {array_name=s1, local_name=s2, mode=0}. OP_TUNNEL_OUT_AUTO reads s1 (local) and s2 (array), fills vm->pending_tout[idx] with {local_name=s1, array_name=s2, mode=0, buffer=NULL, count=0, capacity=0}. OP_TUNNEL_IN_BULK and OP_TUNNEL_OUT_BULK are analogous bulk-mode handlers filling the same pending arrays."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "Line map for src/vm.c (grep): opcode skip-list at lines 145-165 covers COUNT_LITERAL/COUNT_FROM_INPUT, FOR_BEGIN/FOR_END, WHILE_BEGIN/WHILE_END/WHILE_CHECK, SCOPE_PUSH/SCOPE_POP. Implementations: OP_COUNT_LITERAL at 401, OP_COUNT_FROM_INPUT at 408, OP_SCOPE_PUSH at 465, OP_SCOPE_POP at 471, OP_FOR_BEGIN at 477, OP_FOR_END at 533, OP_WHILE_BEGIN at 551, OP_WHILE_CHECK at 578, OP_WHILE_END at 592. The SCOPE_PUSH case calls scope_push(&g_scope) and SCOPE_POP calls scope_pop(&g_scope) (each logs depth). These scope cases are the prime suspects for the remaining 09/10 bug."
+        },
+        {
+          "op": "rewrite",
+          "block": 22,
+          "text": "vm.c OP_FOR_BEGIN (line ~477): reads end_idx; ls = &vm->loops[vm->loop_depth]; memset(ls, 0, sizeof(LoopState)); type = 0; iter = 0; begin_ip = cur_instr; end_ip = end_idx; copies pending tunnels into ls (excerpt truncated in the middle). OP_FOR_END (~533): ls = &vm->loops[vm->loop_depth - 1]; process_tunnels_out(vm, ls); ls->iter++; if (ls->iter < ls->count) → scope_set __iter = (double)ls->iter, process_tunnels_in, cur_instr = begin_idx + 1; else → vm->loop_depth--, finalize_tunnels_out(vm, ls), cur_instr++."
+        },
+        {
+          "op": "rewrite",
+          "block": 23,
+          "text": "Disassembly of 09_accumulate_inner.dfb (version 1, 23 instructions, consts [1,2,3,4] and [10,20,30]): [0] INIT_ARRAY outers const[0]; [1] INIT_ARRAY inners const[1]; [2] COUNT_LITERAL 4; [3] TUNNEL_IN_AUTO outers->ov; [4] TUNNEL_OUT_AUTO acc->result; [5] SCOPE_PUSH; [6] FOR_BEGIN @20; [7] INIT_SCALAR acc 0.0; [8] COUNT_LITERAL 3; [9] TUNNEL_IN_AUTO inners->iv; [10] SCOPE_PUSH; [11] FOR_BEGIN @18; [12-17] acc = acc + ov*iv (PUSH_VAR acc, PUSH_VAR ov, ADD, PUSH_VAR iv, MUL, STORE_VAR acc); [18] FOR_END @11; [19] SCOPE_POP; [20] FOR_END @6; [21] SCOPE_POP; [22] RESULT result. (The same output also contained 04_nested_multiply.dfb's disassembly, a now-passing test — omitted.)"
+        },
+        {
+          "op": "rewrite",
+          "block": 24,
+          "text": "compiler.py parser: parse_for_loop reads the FOR line; if parts[1] == 'auto' → count_mode 'auto', count_value 0; else count_mode 'literal', count_value = int(parts[1]). While collecting the body, 'IN ' lines go to tunnels_in and 'OUT ' lines to tunnels_out (hoisted regardless of position); all other statements go to body; stops and consumes the ENDFOR line. parse_while_loop begins analogously: condition = line[len('WHILE'):].strip(), then collects tunnels_in/tunnels_out and body."
+        },
+        {
+          "op": "rewrite",
+          "block": 25,
+          "text": "grep map for compiler/compiler.py: compile_program at line 249, compile_statement at 253, compile_for_loop at 268, compile_while_loop at 297, compile_compute at 328, compile_file at 404; the ForLoop(...) constructor is used around line 259. (Also contained a duplicate view of the parse_for_loop tail, already summarized.)"
+        },
+        {
+          "op": "rewrite",
+          "block": 26,
+          "text": "Fix in compiler/compiler.py compile_for_loop: for count_mode 'auto' it now emits OP_COUNT_FROM_INPUT 0 (previously OP_COUNT_LITERAL 0); literal mode still emits OP_COUNT_LITERAL with loop.count_value. Emission order: all TUNNEL_IN (auto/bulk), then all TUNNEL_OUT (auto/bulk), then the loop body, with the end index backpatched into FOR_BEGIN. This was the FOR-auto count fix."
+        },
+        {
+          "op": "rewrite",
+          "block": 27,
+          "text": "Fix to finalize_tunnels_out in src/vm.c (applied via /tmp/fix_finalize.py): previously it did vm_ensure_var + var_set_array(dest, tout->buffer, tout->count), which overwrote the destination array; now it does vm_ensure_var then appends each element with var_append(dest, tout->buffer[j]) in a loop, then frees tout->buffer and NULLs it (still guarded by tout->mode == 0 && tout->buffer && tout->count > 0). This was the tunnel-finalize accumulation fix."
+        }
+      ],
+      "note": "The precedence, FOR-auto, and tunnel-finalization fixes are done and 8/10 tests now pass, so I've condensed the code excerpts, disassembly output, and older test logs from that phase into short notes that keep the key line numbers and conclusions. I'm continuing with the remaining scope-restore bug affecting tests 09 and 10."
+    }
+  ]
+}

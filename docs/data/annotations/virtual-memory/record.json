@@ -1,0 +1,255 @@
+{
+  "id": "virtual-memory",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "d50db4943b0bf9cccb635ecd633a066031b37ed179ee0b49f7d826bea58ccd98",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The vm_types.h/backing_store.h definitions were digested into the complete vm_manager.c implementation written across turns 15-17; no later turn referenced the header verbatim contents again."
+    },
+    {
+      "block": 4,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The test harness fragment and Makefile contents were digested into the implementation written in turns 15-17 and the build commands used thereafter; the verbatim details were never needed again."
+    },
+    {
+      "block": 5,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The backing_store.c reference and harness fragment were consumed only as background for the implementation completed in turns 15-17; later turns only called the provided bs_* API without needing its source details."
+    },
+    {
+      "block": 6,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial harness view (main dispatch tail) was digested into the implementation completed in turn 17 and never referenced again."
+    },
+    {
+      "block": 7,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial harness view (mixed_workload end / stress start) was digested into the implementation completed in turn 17 and never referenced again."
+    },
+    {
+      "block": 8,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial harness view (eviction end / cow_basic start) was digested into the implementation completed in turn 17 and never referenced again."
+    },
+    {
+      "block": 9,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The grep line-number map of test functions served only to direct the subsequent sed reads, which were completed by block 15 at turn 15; the locating details were then superseded in full by the actual file contents read."
+    },
+    {
+      "block": 10,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial harness view was digested into the implementation completed in turn 17 and never referenced again."
+    },
+    {
+      "block": 11,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial harness view (cow_basic tail) was digested into the implementation completed in turn 17 and never referenced again."
+    },
+    {
+      "block": 12,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial harness view was digested into the implementation completed in turn 17 and never referenced again."
+    },
+    {
+      "block": 14,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The cow_basic fork-verification fragment (and the failed xxd probe) were digested into the implementation completed in turn 17 and never referenced again."
+    },
+    {
+      "block": 15,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The final cow_basic fork section and backing-store hex dump were consumed by the implementation written starting in turn 15 and completed in turn 17; no later turn needed these verbatim details."
+    },
+    {
+      "block": 16,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 16,
+        "kind": "drop"
+      },
+      "guard": "literal",
+      "reused": [
+        "g_bs_header"
+      ],
+      "visible_reuse": [
+        "g_bs_header"
+      ],
+      "cause": "This is the terminal echo of the first heredoc write from Turn 15, whose full content is already present in that GEN turn; it carries zero information increment beyond confirming the write occurred."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This is the terminal echo of the second heredoc write from Turn 16, whose full content is already present in that GEN turn; it is a pure write acknowledgement."
+    },
+    {
+      "block": 18,
+      "after_turn": 18,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This is the terminal echo of the final heredoc write from Turn 17, whose full content is already present in that GEN turn; it is a pure write acknowledgement."
+    },
+    {
+      "block": 19,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The REG_ERR compile error was diagnosed and fixed by Turn 20's addition of #define _GNU_SOURCE; the successful rebuild at turn 21 locked in the resolution, so the error details are no longer needed."
+    },
+    {
+      "block": 20,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The x86_64/REG_ERR-location diagnostics were consumed by Turn 20's fix; the conclusion was locked in by the successful rebuild at turn 21."
+    },
+    {
+      "block": 21,
+      "after_turn": 21,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This is a bare successful-build acknowledgement; the subsequent test run at turn 22 supersedes it as evidence that the binary was built and working."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 16,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Nothing much in context has outlived its purpose yet; continuing with the task."
+    },
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "append",
+          "text": "Consolidated phase note (exploration done; vm_manager.c fully written via heredoc; NOT yet built or tested): Repo files: /app/src/{Makefile, test_harness.c, vm_manager.c, backing_store.c}, /app/include/{vm_types.h, vm_manager.h, backing_store.h}, /app/data/{backing_store.bin, page_checksums.txt}; /app/output directory already created with mkdir -p. Build: make -C /app/src (gcc -Wall -Wextra -O2 -g -I../include, target test_harness). Run: /app/src/test_harness /app/data/backing_store.bin 6 all — harness calls json_start(\"/app/output/test_results.json\"), json_test_result per test, json_end; all 5 tests must report passed:true. main requires num_frames in [2, 65535]; valid test names: demand_paging, eviction, cow_basic, mixed_workload, stress, all. Test functions start at test_harness.c lines: demand_paging 95, eviction 188, cow_basic 287, stress 542. Key harness semantics: uses safe_read/safe_write helpers and read_page_checksum(); eviction test re-reads the last page after the eviction cycle and checks evictions/writebacks stats; mixed_workload verifies anonymous pages are zero-filled except written bytes (phase3) and re-reads file page 0 after eviction (phase4); stats struct fields include total_faults, major_faults, minor_faults, evictions, writebacks, cow_faults."
+        },
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Explored repo file listing plus /app/include/vm_types.h and /app/include/backing_store.h. vm_types.h: VM system uses 4KB pages and 32-bit virtual addresses with a two-level page table; VA decomposition: [31:22] L1 index (10 bits, 1024 entries), [21:12] L2 index (10 bits, 1024 entries), [11:0] page offset. backing_store.h API: bs_open(path, &header); bs_read_page(fd, header, page_index, buf) — handles decompression transparently, returns 0/-1; bs_write_page(fd, header, page_index, buf) — uncompressed writeback for dirty pages, 0/-1; bs_checksum(header, data, len) — 32-bit checksum per algorithm in header."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Read /app/src/backing_store.c: implements the CRC32 checksum used by bs_checksum via a static 256-entry table (polynomial 0xEDB88320, lazily initialized once via a crc32_table_init flag), plus the bs_open/bs_read_page/bs_write_page implementations matching backing_store.h. The same output included the start of test_cow_basic in test_harness.c: vm_init then bs_open, with failure paths recording json_test_result(\"cow_basic\", 0, \"vm_init failed\"/\"bs_open failed\") and cleaning up."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Line map of /app/src/test_harness.c from grep: test_demand_paging at line 95, test_eviction at 188, test_cow_basic at 287, test_stress at 542; main dispatches the tests demand_paging, eviction, cow_basic, mixed_workload, stress, and all (usage message lists the same names). An awk range extraction of test_cow_basic matched only the function signature (the next 'static int test_' pattern hit immediately), so sed ranges were used instead to read the test bodies."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "sed of test_harness.c lines 336-395 confirmed the cow_basic fork sequence: verify persisted write (0xDE at offset 0, 0xAD at offset 1), vm_fork_cow(&vm, &child), vm_set_active(&child), child reads must match parent values, child writes 0xBE at offset 0, child must then read 0xBE while parent (after vm_set_active(&vm)) must still read 0xDE, and child cow_faults > 0 is required. Also inspected /app/data/backing_store.bin with od (xxd is not installed in this container): the header region shows a little-endian page-offset table with entries 0x8140, 0x9140, 0xa140, ... increasing by 0x1000 per page, consistent with per-page offsets recorded in the backing-store header."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Final part of the heredoc writing /app/src/vm_manager.c (file write completed, terminated by VMEOF; not yet compiled): clock eviction gives frames a second chance, with a fallback that force-evicts at the clock-hand position; when evicting a dirty page whose PTE_GET_BSI backing-store index is not 0xFFFF, it calls bs_write_page to write the page back; it then clears PTE_PRESENT|PTE_IN_MEMORY|PTE_DIRTY|PTE_ACCESSED|PTE_WRITABLE in the PTE, resets the PFN to 0 via PTE_SET_PFN, calls mprotect(frame->data, PAGE_SIZE, PROT_NONE), marks frame->valid = 0, increments vm->stats.evictions, advances vm->clock.hand past the evicted frame, and returns the frame index; returns -1 only if all frames are pinned. allocate_frame first tries find_free_frame, else calls clock_evict."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Part of the heredoc writing /app/src/vm_manager.c — SIGSEGV handler (write completed with VMEOF; not yet built): the handler locates the owning VM from the faulting pointer; for an unhandled fault it restores SIG_DFL for SIGSEGV and raise(SIGSEGV). It computes offset = fault_ptr - vm->managed_memory and page_vaddr = offset & PAGE_MASK. Write-fault detection: on __x86_64__/__i386__ it reads ucontext REG_ERR & 0x2; on __aarch64__ (and other arches) it infers a write fault when the PTE already has PTE_PRESENT and PTE_IN_MEMORY (page readable ⇒ must be a write fault). It then calls vm_handle_fault(vm, page_vaddr, is_write); on failure it again resets the SIGSEGV handler to SIG_DFL and re-raises."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 14
+        }
+      ],
+      "note": "The exploration phase is complete and vm_manager.c has been fully written, so I've condensed the raw source dumps and terminal fragments from that phase into compact summaries — keeping the build/test commands, interface facts, and test-harness semantics — and I'm now moving on to building and running the tests."
+    },
+    {
+      "turn": 23,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Read /app/src/test_harness.c and /app/src/Makefile in full. Makefile: CC=gcc, CFLAGS='-Wall -Wextra -O2 -g -I../include', SRCS=test_harness.c backing_store.c vm_manager.c, target test_harness. Harness usage: ./test_harness <backing_store_path> <num_frames> <test_name>; valid tests demand_paging, eviction, cow_basic, mixed_workload, stress, all; it writes /app/output/test_results.json via json_start/json_test_result/json_end; uses safe_read/safe_write helpers and read_page_checksum(); main requires num_frames in [2, 65535]. These details are superseded by the consolidated phase note; kept here only as the source of that summary."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "Tail of the heredoc that completed writing /app/src/vm_manager.c (terminated by VMEOF). Visible portion is vm_destroy(): unmaps vm->managed_memory with munmap, frees vm->frame_table, frees each allocated vm->page_table.l2_tables[i], frees the vm->regions linked list, and closes vm->bs_fd only if > 0. The file write completed successfully at this point."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "First build attempt (make -C /app/src) failed compiling vm_manager.c: at line 288, 'REG_ERR' undeclared in sigsegv_handler (uctx->uc_mcontext.gregs[REG_ERR] & 0x2), suggested 'SIG_ERR'. Only a harmless -Wsign-compare warning in test_harness.c:84 otherwise. Error resolved in a later step."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "Diagnostics for the REG_ERR build error: uname -m reported x86_64; grep of /usr/include found REG_ERR defined in /usr/include/x86_64-linux-gnu/sys/ucontext.h."
+        },
+        {
+          "op": "rewrite",
+          "block": 21,
+          "text": "Build fix: ran sed -i '1i #define _GNU_SOURCE' /app/src/vm_manager.c, then make clean && make -C /app/src. Build succeeded — test_harness linked; only remaining warning is the pre-existing -Wsign-compare at test_harness.c:84 (int vs unsigned in read_page_checksum). This is the current, working build."
+        }
+      ],
+      "note": "The implementation phase is fully complete — the build succeeds and all 5 tests pass — so I have compressed the intermediate terminal logs (harness/Makefile dump, the tail of the file-write transcript, and the earlier build-failure diagnostics) into short summaries, keeping the build fix and final outcomes."
+    }
+  ]
+}

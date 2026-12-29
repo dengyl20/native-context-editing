@@ -1,0 +1,118 @@
+{
+  "id": "memory-store",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "a3bcab622e660883cfa5bb4dec334657531bef3207ca1779cf54bee87ee5b972",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The directory listing only pointed the way to files subsequently read in blocks 3 and 4, and turn 6's successful `make clean && make` digested the Makefile content, so neither verbatim detail is needed after that point."
+    },
+    {
+      "block": 3,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The original kvstore.c was fully analyzed in turn 4 and completely rewritten by the heredoc in turn 5 and again in turn 10 (block 11), and the needed test_harness.py portions were re-read in full in blocks 9 and 10, so the original source text and truncated harness text here are superseded."
+    },
+    {
+      "block": 5,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This garbled echo of the first rewrite of kvstore.c was superseded in full by turn 10's complete rewrite of the file (block 11), which then built cleanly and passed all tests."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure operation acknowledgements (head/grep verification and a successful compile) that were superseded by turn 11's clean rebuild and full passing test run shown in block 11."
+    },
+    {
+      "block": 7,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This failed intermediate test run (basic/hash failing due to missing GET/COUNT) was diagnosed via blocks 9 and 10 and superseded by turn 11's all-pass run in block 11; only the fact that a first attempt failed retains navigational value."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 8's rerun of the basic test alone reproduced the identical failure already recorded in block 7, adding zero new information."
+    },
+    {
+      "block": 9,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The test harness specification (run_kvstore, test_basic, early test_hash) was digested into the GET/COUNT implementation in turn 10 and locked in by turn 11's all-pass test run in block 11, so the verbatim harness text is no longer needed."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The remainder of the test harness (hash-test GET expectations, stress test) was consumed by turn 10's fix and confirmed satisfied by turn 11's all-pass run in block 11, so its verbatim details are no longer needed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 5,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 12,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial inspection of /app: contains Makefile, kvstore.c (5446 bytes), test_harness.py (11984 bytes), and a prebuilt kvstore binary (28680 bytes). /app/evidence/ contains crash_log.txt, hash_distribution.txt, strace_snippet.txt. Makefile: CC=gcc, CFLAGS=-Wall -Wextra -g -O2, TARGET=kvstore; 'all' builds kvstore from kvstore.c, 'clean' removes the target and *.o."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Original (pre-fix) kvstore.c source, plus the tail of test_harness.py. Original program: in-memory hash table (HT_SIZE 64, MAX_KEY 128), usage ./kvstore <snapshot_file>, SIGUSR1 triggers snapshot, SIGTERM/EOF triggers final snapshot — the buggy version later replaced. test_harness.py main() dispatches tests basic/hash/stress/atomic (or all), prints a Summary with per-test PASS/FAIL and an Overall line, and exits 0 only if all selected tests pass."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "First full rewrite of kvstore.c (heredoc): chained-bucket hash operations (ht_set head-insert, ht_del via pointer-to-pointer, ht_free), main loop parsing SET/DEL/SNAP/EXIT with a pending-snapshot check after the loop and a final snapshot on exit. This version compiled but was superseded: it lacked GET/COUNT output commands, so the basic and hash tests failed (0 output lines); the current version added them and passes all tests."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Test run after the first rewrite (before GET/COUNT support was added): basic FAIL ('Expected at least 4 output lines, got 0'), hash FAIL ('Expected 4 output lines, got 0'), stress PASS, atomic PASS — signal-safety and snapshot atomicity were already fixed; only command output was missing. Resolved in the current version, which passes all four tests."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "append",
+          "text": "test_harness.py reference (consolidated): KVSTORE='/app/kvstore'; run_kvstore(commands, snapshot_path, timeout=10). Tests: basic — SET/GET/DEL/SNAP operations, expects at least 4 output lines; hash — loads the snapshot, requires >= 90% of expected keys and >= 20 single-char keys (a-z) present, then runs SET a 100 / SET b 200 / GET a / GET b / SET ax 300 / SET ay 400 / GET ax / GET ay to catch hash collisions that ignore the last character; stress — background thread sends SIGUSR1 every ~2 ms (time.sleep(0.002)) during heavy writes, communicate timeout 30 s (TIMEOUT means likely deadlocked in signal handler), requires rc == 0 and a valid final snapshot; atomic — verifies snapshot atomicity (no partial writes). main() dispatches basic/hash/stress/atomic/all, prints per-test PASS/FAIL and Overall; exit 0 only if all pass."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        }
+      ],
+      "note": "The implementation phase is complete and all four tests pass, so I've tidied up the intermediate material it left behind: the initial file listings, the superseded first rewrite of kvstore.c and its failed test run, and the test-harness source excerpts are now condensed into short notes that keep the relevant facts. I'm continuing with final verification."
+    }
+  ]
+}

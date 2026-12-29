@@ -1,0 +1,207 @@
+{
+  "decisions": [
+    {
+      "turn": 6,
+      "context": 7128,
+      "before_blocks": 7,
+      "after_blocks": 7,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 8,
+      "context": 22467,
+      "before_blocks": 9,
+      "after_blocks": 9,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 13,
+      "context": 27398,
+      "before_blocks": 14,
+      "after_blocks": 14,
+      "text_saved": 8304,
+      "changes": [
+        {
+          "address": 2,
+          "before": 1047,
+          "after": 197
+        },
+        {
+          "address": 4,
+          "before": 1140,
+          "after": 147
+        },
+        {
+          "address": 6,
+          "before": 448,
+          "after": 201
+        },
+        {
+          "address": 7,
+          "before": 2694,
+          "after": 147
+        },
+        {
+          "address": 8,
+          "before": 2548,
+          "after": 104
+        },
+        {
+          "address": 9,
+          "before": 450,
+          "after": 97
+        },
+        {
+          "address": 10,
+          "before": 594,
+          "after": 155
+        },
+        {
+          "address": 11,
+          "before": 550,
+          "after": 119
+        }
+      ]
+    },
+    {
+      "turn": 17,
+      "context": 21776,
+      "before_blocks": 18,
+      "after_blocks": 16,
+      "text_saved": 3552,
+      "changes": [
+        {
+          "address": 3,
+          "before": 2425,
+          "after": 210
+        },
+        {
+          "address": 5,
+          "before": 920,
+          "after": 130
+        },
+        {
+          "address": 16,
+          "before": 372,
+          "after": 130
+        },
+        {
+          "address": 12,
+          "before": 269,
+          "after": 0
+        },
+        {
+          "address": 13,
+          "before": 36,
+          "after": 0
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        13
+      ],
+      "tokens": 28727,
+      "supervised": 14940
+    },
+    {
+      "turns": [
+        14,
+        17
+      ],
+      "tokens": 22454,
+      "supervised": 1563
+    },
+    {
+      "turns": [
+        18,
+        19
+      ],
+      "tokens": 18523,
+      "supervised": 73
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      1047,
+      1047
+    ],
+    [
+      3472,
+      3472
+    ],
+    [
+      4612,
+      4612
+    ],
+    [
+      5532,
+      5532
+    ],
+    [
+      5980,
+      5980
+    ],
+    [
+      8674,
+      8674
+    ],
+    [
+      11222,
+      11222
+    ],
+    [
+      11672,
+      11672
+    ],
+    [
+      12266,
+      12266
+    ],
+    [
+      12816,
+      12816
+    ],
+    [
+      13085,
+      13085
+    ],
+    [
+      13121,
+      4817
+    ],
+    [
+      5362,
+      5362
+    ],
+    [
+      5606,
+      5606
+    ],
+    [
+      5978,
+      5978
+    ],
+    [
+      6556,
+      3004
+    ],
+    [
+      3074,
+      3074
+    ],
+    [
+      3150,
+      3150
+    ]
+  ]
+}

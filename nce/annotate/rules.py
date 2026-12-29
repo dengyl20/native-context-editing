@@ -41,8 +41,13 @@ def passes_in_full(text: str) -> bool:
     return is_test_run(text) and not FAILURE_RE.search(text)
 
 
-def _command(ctx: Context, i: int) -> Optional[str]:
-    call = ctx.blocks[i].call
+def _command(call) -> Optional[str]:
+    if call is not None and call.name == "terminal":
+        commands = call.arguments.get("commands")
+        if isinstance(commands, list) and len(commands) == 1 and isinstance(commands[0], dict):
+            value = commands[0].get("keystrokes")
+            if isinstance(value, str):
+                return value.strip()
     if call is not None and call.name in COMMAND_TOOLS:
         return call.arguments.get("command")
     return None
@@ -82,10 +87,10 @@ class RuleBasedOfflineTeacher(OfflineTeacher):
                         b.index, u, TO_SUMMARY,
                         f"Turn {u} read {call_path(ctx.calls[u - 1][0])} in full; "
                         f"the hit list only pointed the way."))
-            elif _command(ctx, b.index):
-                cmd = _command(ctx, b.index)
+            elif _command(b.call):
+                cmd = _command(b.call)
                 u = next((u for u in range(b.entry_turn, ctx.T + 1)
-                          if any(c.name in COMMAND_TOOLS and c.arguments.get("command") == cmd
+                          if any(_command(c) == cmd
                                  for c in ctx.calls[u - 1])), None)
                 if u is not None:
                     out.releases.append(Release(

@@ -1,0 +1,117 @@
+{
+  "id": "mini-c",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "022780b759913fa07597c5539b6405b61f7b39a9dc5d6377d5c1e5db757563ab",
+  "budget": 65536,
+  "releases": [
+    {
+      "block": 6,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The ast.h/symtab.h/codegen.h heredocs landed on disk and the codegen.c heredoc branch failed (turn 10 'No such file') and was fully rewritten via Python in turns 11-13; the last cross-checking use of these headers' field names was writing the final codegen.c in turn 13, and turns 14-22 only reference the files by path (build/test commands) with no textual or locating dependency on this block."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This block is only a bare shell prompt: Turn 6's codegen.c heredoc silently produced no output and no file, as confirmed by turn 10's make failure and directory listing (blocks 10–11); it carries zero information increment."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Lexer.l, parser.y and main.c were written to disk at turn 8 and never edited afterward; every later build only references their paths, the broken Makefile portion was rewritten at turns 9-10, and the final summary (turn 22) lists the components by name only — no later turn checks against this block's original text."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This diagnostic cat -A view existed solely to reveal the missing recipe tabs, and turn 9's printf-based rewrite produced a correct tab-indented Makefile (confirmed in block 10), superseding it in full."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The printf Makefile landed on disk with correct tabs (verified by cat -A) and all later builds use the file, while the missing-codegen.c failure diagnosed here was resolved by the Python-script rewrite in turns 11-13; no later turn reuses this block's text or the failed-build diagnostics."
+    },
+    {
+      "block": 11,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The broken part-1 codegen.c written here (mangled string escapes) was rewritten from scratch by turn 13's gen_codegen.py using mode 'w' (block 13), so this failed attempt is superseded in full by block 13."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13's gen_codegen.py/gen_codegen2.py regenerated codegen.c parts 1–2 from scratch (block 13), superseding this block's appended part-2 text and resolving the compile errors shown here."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This is the transient Python-script echo appending codegen.c part 2; the content now lives in the on-disk file, turn 19's fix_codegen.py reads and patches the file from disk (its embedded old_func text is self-contained), and the passing builds at turns 14-15 and final verification at turn 21 depend only on the file, not this echo."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 14,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Initial source files created under /app/src: ast.h (DataType enum TYPE_INT/TYPE_FLOAT/TYPE_VOID; NodeType enum incl. PROGRAM, FUNC_DEF, PARAM, VAR_DECL, BLOCK, IF, WHILE, FOR, RETURN, ASSIGN, BINOP, UNARYOP, CALL, IDENT, INT_LIT, FLOAT_LIT, EXPR_STMT, GLOBAL_DECL; ASTNode struct), ast.c, symtab.h, symtab.c (Symbol/SymTab with scope_level, symtab_add_var, symtab_lookup, symtab_lookup_current_scope), and codegen.h declaring `int generate_tac(ASTNode *program);`. Full contents are on disk; transcript no longer needed verbatim."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Wrote the remaining initial sources (all on disk): /app/src/lexer.l (keywords int/float/void/if/else/while/for/return; operators &&, ||, !, <=, >=, ==, etc., %option noyywrap yylineno, includes parser.tab.h), /app/src/parser.y (full grammar; bison later reports exactly 1 shift/reduce conflict — dangling-else style, treated as acceptable), /app/src/main.c, and an initial Makefile. That Makefile was subsequently replaced; see the later Makefile rewrite note for the current build rules."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Replaced /app/Makefile (via printf, with real tabs): bison -d -o src/parser.tab.c src/parser.y; flex -o src/lex.yy.c src/lexer.l; links gcc -Wall -g -Isrc minicc from parser.tab.c, lex.yy.c, ast.c, symtab.c, codegen.c, main.c with -lfl; clean removes minicc and generated files. At that point `sed -i '1i#include <stdarg.h>' src/codegen.c` failed (codegen.c did not exist yet) and `make clean && make` stopped with \"No rule to make target 'src/codegen.c'\" after bison (1 shift/reduce conflict warning) and flex succeeded."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Verified /app/src contents: ast.c, ast.h, codegen.h, lexer.l, main.c, parser.y, symtab.c, symtab.h plus generated lex.yy.c/parser.tab.c/parser.tab.h; codegen.c was still absent. Started writing /app/src/codegen.c in parts via Python — Part 1 written: helpers new_temp/new_label (sprintf \"t%d\"/\"L%d\" with counters), semantic_error (prints \"Error: %s\\n\" to stderr, sets had_error), emit (two-space indent then vprintf), emit_noi (no indent)."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Appended more of codegen.c: op_to_str ('+','-','*','/','%'), relop_to_str (codes 1..6 → <, >, <=, >=, ==, !=), is_relop (op in 1..6). A `make` at this point failed in codegen.c lines ~49–51 with `missing terminating \" character` / `expected ')' before ';'` — the emit/emit_noi printf string literals were broken by the heredoc. This specific compile error belongs to an intermediate state of the file."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Ran /tmp/gen_codegen2.py which appended \"Part 2\" to /app/src/codegen.c: gen_expr call handling — looks up the function symbol, generates argument temps/types, on arity mismatch emits semantic error `argument count mismatch for '%s'` and still sets *result_type = func->ret_type; void calls emit `CALL name, arg_count` with result \"\" and TYPE_VOID; non-void calls emit `tN = CALL name, arg_count` and return the temp. Output: \"Part 2 done\"."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The compiler skeleton is written and the current blocker is just the missing -lfl library, so I have condensed the earlier file-creation transcripts and build logs into short notes keeping the file list, key implementation decisions, and each build error, and I am continuing with the linking fix."
+    }
+  ]
+}

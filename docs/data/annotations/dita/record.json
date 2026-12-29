@@ -1,0 +1,76 @@
+{
+  "id": "dita",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "a69d0442046e088889577b62ab7a13ff8b2b342062687802fff6be614db0b1e7",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 3 (turn 3) already transcribed the full map hierarchy and file inventory into its analysis, and the build script written at turn 5 reads guide.ditamap directly from disk; after the successful build at turn 6 no later turn references this verbatim listing/map output."
+    },
+    {
+      "block": 3,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 3 (turn 3) transcribed all conrefs, objects, and filter rules from these source files, and Turn 6 (turn 6) completed the exclusion-count verification against them; the build script re-reads the files from disk, so the verbatim source contents are no longer needed once the outputs were generated at turn 6."
+    },
+    {
+      "block": 4,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The failed cat-heredoc attempt was diagnosed at turn 4 and the python3-heredoc workaround was validated (block 5) and then successfully used by Turn 5 (turn 5) to write the full build script, superseding this error output; only the trace 'cat heredoc failed once, workaround adopted' retains navigational value."
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure operation acknowledgements (ls error, 'ok', empty-file listing) whose only content — that the python3-heredoc method works — was immediately consumed by Turn 5 (turn 5), which overwrote the empty file with the full build script; deleting these acks leaves later turns unaffected."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 (turn 6) finished verifying the report counts against the sources, and turn 7's cat (block 7) re-displayed the full report.json and print.html, superseding this block's output details; only 'the build ran successfully and printed Done' needs to remain."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial project inventory: /app/project contains filters/print.ditaval, filters/web.ditaval, guide.ditamap, shared/warehouse.dita, and topics/{diagnostics,maintenance,oil_change,overview,specifications,timing_belt}.dita. guide.ditamap (map title \"EJ25 Engine Service Guide\") hierarchy: overview (with child specifications), maintenance (with children oil_change and timing_belt), then diagnostics as a top-level topicref. All source files remain on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Ditaval rules and topic-source dump (full sources remain under /app/project). print.ditaval: exclude audience=online-only, include audience=print-only, include platform=workshop, exclude product=turbo. web.ditaval: include audience=online-only, exclude audience=print-only, include platform=workshop, include product=turbo. Topics contain conditional paragraphs and media objects, e.g. diagnostics.dita has <p audience=\"online-only\"> introducing an interactive flowchart, <object id=\"diag_flowchart\" data=\"../images/diagnostic_flow.html\" type=\"text/html\" width=\"1024\" height=\"768\"> with desc and scrolling/frameborder params, and <p product=\"turbo\"> about boost leak / wastegate codes P0234 and P0244."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Wrote the full pipeline to /app/build.py (script persists on disk; it strips DOCTYPE lines when parsing, walks ditamap topicrefs, applies ditaval filtering, converts media, and emits HTML plus a JSON report) and ran it successfully — it printed \"Done!\". Report statistics: print_exclusions {audience_online_only: 6, product_turbo: 2}; web_exclusions {audience_print_only: 2}; print_fallbacks_inserted: 7; web_media_conversions {video: 2, audio: 1, flash_deprecated: 2, iframe: 2}. objects_found entries visible in the output: timing_belt video ../images/timing_marks.mp4, timing_belt flash anim_timing ../images/timing_anim.swf, diagnostics iframe diag_flowchart ../images/diagnostic_flow.html (earlier list entries were truncated here; the full report is regenerable from the script)."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The build script has been written and run successfully, so I've condensed the earlier source-file dumps and setup attempts into compact notes keeping the ditaval rules, map hierarchy, and the reported build statistics, and removed the superseded trial-and-error output. The generated HTML and report details remain untouched."
+    }
+  ]
+}

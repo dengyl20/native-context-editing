@@ -117,8 +117,10 @@
       </a>
       <a class="btn" data-link="demo" href="#">
         <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-        Live demo
+        Inference replay
       </a>
+      <a class="btn" href="annotation.html">100 annotated traces</a>
+      <a class="btn" href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">Model weights</a>
     </div>
   </div>
 </section>
@@ -290,16 +292,16 @@
       <p class="eyebrow">Method</p>
       <h2>From recorded trajectories to a learned editing policy</h2>
       <p class="lead">
-        Recorded trajectories contain no edits. Two teachers annotate them, and training follows
-        the context as it is edited, so each decision is supervised on the context the agent will
-        actually face.
+        Two teachers turn a recorded session into training segments. The first finds the last
+        use of each observation. The second edits the live context. Follow the process in
+        <a href="annotation.html">100 annotated coding trajectories</a>.
       </p>
     </div>
 
     <div class="pipeline reveal">
       <article class="step">
         <h3>Recorded trajectories</h3>
-        <p>Long-horizon runs from Terminal-Bench and SWE-bench, with no edits of any kind.</p>
+        <p>A task, a sequence of agent actions and the observations each action produced.</p>
       </article>
       <article class="step">
         <h3>Offline release teacher</h3>
@@ -309,14 +311,11 @@
       </article>
       <article class="step">
         <h3>Online edit teacher</h3>
-        <p>Sees only the blocks and the release annotations available at that turn, and decides
-           when and how to edit. The edits are therefore safe to learn and executable by an agent
-           that cannot see ahead.</p>
+        <p>Sees the current blocks, their eligibility and the trigger. Writes native edits and a short rationale.</p>
       </article>
       <article class="step">
         <h3>Evolving-context distillation</h3>
-        <p>Each edit executes at the end of the turn that issues it, and every later decision is
-           built on the resulting context, matching inference time exactly.</p>
+        <p>After the audit, every editing turn closes a segment. The next segment starts with the edited state.</p>
       </article>
       <article class="step">
         <h3>Deploy</h3>

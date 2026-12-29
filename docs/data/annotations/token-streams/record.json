@@ -1,0 +1,166 @@
+{
+  "id": "token-streams",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "17162185fdddc8823770e7d01513f43aa201fa1a1d503bb2286322ba6c277a90",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 3,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Locating-type directory listing superseded in full by blocks 4-9 (turn 3), which read every listed strandmill source file in its entirety"
+    },
+    {
+      "block": 4,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's Edit to engine.py (_park_tick fix) consumed this read's content; after turn 10's verification passed no later turn needed the verbatim engine.py source, only the conclusion that _park_tick wrongly stepped parked requests"
+    },
+    {
+      "block": 5,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 6,
+        "kind": "rewrite"
+      },
+      "guard": "file_edit",
+      "cause": "Turn 6's /tmp/check.py reimplemented the token oracle and planner from scratch, digesting core.py's token spec; the file itself was never modified and its verbatim source was not needed after the checker was written"
+    },
+    {
+      "block": 7,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "review",
+      "proposal": {
+        "after_turn": 5,
+        "kind": "rewrite"
+      },
+      "guard": "file_edit",
+      "cause": "Journal.py was read at turn 3 and never edited or re-opened; its verbatim details (artifact filenames journal.jsonl/streams.jsonl/status.json, append-only JSON-lines format) were last cross-checked when the independent checker /tmp/check.py was written at turn 5 to parse those artifacts — later turns 6/8/9 only re-run the checker or open the artifact paths, which is path knowledge (a conclusion) that survives in a gist; the final report cites only the verification conclusions, not journal.py's source."
+    },
+    {
+      "block": 9,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "review",
+      "proposal": {
+        "after_turn": 3,
+        "kind": "drop"
+      },
+      "guard": "file_edit",
+      "cause": "Self-evidently trivial content — a one-line package docstring and an __all__ list — with zero role in diagnosis or fixes; forward scan of turns 4-12 shows no later text references the module list or anything else from this block (module imports elsewhere come from the individual file reads), so not even 'it happened' carries information."
+    },
+    {
+      "block": 10,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4's inspection concluded only 'no empty prompts in any workload'; all later turns replay the workload JSONs directly via the CLI and the independent checker, never needing the file contents shown here"
+    },
+    {
+      "block": 11,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's baseline run only confirmed exit codes; turn 7's checker output compared the baseline artifacts in detail, superseding the bare per-workload status lines"
+    },
+    {
+      "block": 13,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) already transcribed this block's key conclusions into the fix plan (both incidents confirmed on every contended workload, w4 green, w5a/w5b parity DIFFER); turn 10's all-OK verification then superseded the per-request failure details"
+    },
+    {
+      "block": 14,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 8,
+        "kind": "drop"
+      },
+      "guard": "literal",
+      "reused": [
+        "/app/strandmill/batchplan.py"
+      ],
+      "visible_reuse": [
+        "/app/strandmill/batchplan.py"
+      ],
+      "cause": "Pure operation acknowledgement of the batchplan.py Edit succeeding; no information beyond the edit itself"
+    },
+    {
+      "block": 15,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure operation acknowledgement of the engine.py Edit succeeding; no information beyond the edit itself"
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 8,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Repo layout under /app: CONTRACT.md, README.md, strandmill/ with __init__.py, batchplan.py, cli.py, core.py, engine.py, journal.py; workloads/ with w1-burst-fairshare.json, w2-decode-contention.json, w3-chunk-boundary.json, w4-regression-uncontended.json, w5a-paced-parity.json, w5b-burst-parity.json, w6-mixed-pressure.json, w7-stop-edges.json."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "README: Strandmill is a mock chunked-prefill continuous-batching engine (deterministic core in strandmill/core.py); run via `python3 -m strandmill.cli workloads/<w>.json /tmp/out`; CONTRACT.md is normative. workloads/ holds 8 JSON configs, each with chunk_size, max_batched_tokens, max_decoders, max_iterations (300), and requests (id, max_new, prompt token list, submit_iter). Visible examples: w1-burst-fairshare — chunk_size 5, max_batched_tokens 12, max_decoders 2, requests fa-long (max_new 8), fa-short-b (max_new 6), fa-mid (max_new 7); w7-stop-edges — chunk_size 3, max_batched_tokens 6, max_decoders 2, requests se-early (max_new 9), se-final (max_new 6), se-never (max_new 9), plus se-late. Full configs (prompt token lists, submit_iter values) are re-readable from /app/workloads/ at any time."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        }
+      ],
+      "note": "The diagnosis phase is locked in, so I've consolidated the baseline run results and the checker's failure output into one summary of the two confirmed failure modes, and condensed the directory/workload dumps down to the essentials. The contract and engine source stay in full since the code fixes start now."
+    },
+    {
+      "turn": 12,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Pre-fix source of /app/strandmill/engine.py (~250 lines), superseded by the fixed version that has since been applied and verified green on all 8 workloads. Structure per its docstring: one iteration = (1) arrivals — requests whose submit_iter has passed join the waiting list in workload order; (2) promotions — while the decode table has free capacity, the oldest parked request re-enters; (3) assembly via strandmill.batchplan.plan_iteration splitting the token budget between decode slots and prefill chunks (chunked prefill, least-served-first rotation). Tail of the file writes ledger.json (per-request bookkeeping, json.dump sort_keys=True). Defines Engine and EngineAbort (imported by cli.py)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "strandmill/core.py (mock inference core, deterministic pure function of the prompt): seed = sha256(\"strandmill/core/v4|\" + comma-joined prompt tokens); token_at(seed, i) derives decode token i from raw digest bytes; VOCAB bounds token ids to [0, 4096). StrandCore is a lifecycle witness: register(rid, prompt_tokens) resets cursor to 0; end(rid) drops state; cursor(rid) returns position; step(rid) returns tok at cursor and advances it unconditionally — a step on an iteration where the request holds no decode slot burns a token position and the client stream loses it forever (this witness property was central to the diagnosed bug). Raises CoreStateError for unregistered rids."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "strandmill/journal.py: RunArtifacts(out_dir) makes the dir and opens append-only journal.jsonl and streams.jsonl (flushed per line, so partial runs leave usable evidence). API: journal(record), stream(record), close(), write_status(ok, error=None, **extra) which writes status.json as {ok, error, **extra} with sort_keys=True."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Baseline diagnosis (pre-fix, via independent checker /tmp/check.py, exit 1; re-runnable with `python3 /tmp/check.py`): all 8 workloads completed (exit 0) but the oracle checker failed every contended workload — only w4-regression-uncontended was green — and w5a/w5b baseline parity DIFFERed. Two root causes: (1) the core cursor advanced on iterations where a request held no decode slot, losing/shiftingleading client-stream tokens (e.g. w7 se-never lost its first 4 oracle tokens; w1 all three requests mismatched); (2) batchplan packed prefill chunks first and gave decode the leftover, inverting the contract's decode-owed-first assembly (journal budget_left wrong, e.g. w1 it=3 fa-long got 7 want 6; w7 it=7 se-late got 3 want 1; journal/stream event-count mismatches). Both were fixed and verification is now green."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        }
+      ],
+      "note": "The fix phase is verified complete, so I've condensed the pre-fix source listings and the baseline diagnosis down to the root causes and key facts, and dropped the now-redundant file-update confirmations. Heading into the final sanity checks and wrap-up with a much lighter context."
+    }
+  ]
+}

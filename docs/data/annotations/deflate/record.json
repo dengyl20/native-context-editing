@@ -1,0 +1,70 @@
+{
+  "id": "deflate",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "8e1e1a22e861533007366aa2a284b9073022eb72e718581f61b312cdc7b43b19",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This failed first heredoc write (which left garbage in gunzip.c) was superseded in full by block 8's clean rewrite of /app/gunzip.c via /tmp/gen.py at turn 8; only the fact that a first write attempt failed needs to remain"
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure continuation prompt ('>') with zero information; turn 4 already responded to the stuck heredoc, and the heredoc closure is confirmed by block 5"
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Bare acknowledgement that the heredoc delimiter was accepted and the shell returned to prompt; turn 5 consumed this fact (checked the file tail) and no later turn needs it"
+    },
+    {
+      "block": 6,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The tail check revealing the corrupted file ending served only to motivate a rewrite, which block 8 (turn 8) completed successfully via /tmp/gen.py, fully superseding this diagnostic; only 'first write was corrupted' needs to remain"
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 8,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "There's little to clean up right now and the gain would be small, so I'll carry on."
+    },
+    {
+      "turn": 9,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Early attempt to create /app/gunzip.c by typing a full heredoc (`cat > /app/gunzip.c << 'ENDOFFILE'` with the entire inflate implementation — CRC32 table, bit reader, Huffman decoding, output buffer, CRC/size checks) directly into the shell. The heredoc did not terminate properly, so this never produced a valid source file. Superseded: /app/gunzip.c was later regenerated cleanly via /tmp/gen.py and compiled without errors."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Diagnostic check after the failed heredoc: `tail -5 /app/gunzip.c` showed the file ended with a literal `ENDOFILE` line (the terminator had been typed into the file itself) and the intended `gcc -O2 /app/gunzip.c -o /app/gunzip` had not actually run — the file was malformed. This state was superseded when /tmp/gen.py rewrote /app/gunzip.c (9735 bytes) and it compiled cleanly."
+        }
+      ],
+      "note": "The implementation phase is done (gunzip.c is written and compiles cleanly), so I've tidied up the leftover terminal output from the earlier, failed attempts to create the source file, keeping only short notes on what went wrong and how it was resolved. The successful build and the first passing test remain untouched, and I'm moving on to full testing."
+    }
+  ]
+}

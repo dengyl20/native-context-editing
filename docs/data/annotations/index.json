@@ -1,0 +1,2590 @@
+[
+  {
+    "id": "dual-buffer",
+    "title": "Replace the video player’s frame buffer",
+    "area": "Web",
+    "language": "TypeScript",
+    "turns": 20,
+    "blocks": 21,
+    "segments": 4,
+    "edit_turns": [
+      9,
+      14,
+      17,
+      20
+    ],
+    "operations": {
+      "rewrite": 11,
+      "drop": 6
+    },
+    "triggers": [
+      "milestone",
+      "soft",
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "ae64faa41e7e47c9434f3afdf680a67933a68013ae23b9a07a3de8473a5f1579",
+      "record": "f830f631b8eeef01ba4d737bfc015ed5abff4fc5083d500892aa395c9b0a7837",
+      "annotated": "5ec2ab50806d2c32ed55c7af63796d32eb535864004b94b7d0d8444c8d432560"
+    }
+  },
+  {
+    "id": "coroutine-runtime",
+    "title": "Repair a coroutine runtime",
+    "area": "Concurrency",
+    "language": "C",
+    "turns": 32,
+    "blocks": 33,
+    "segments": 3,
+    "edit_turns": [
+      21,
+      30,
+      32
+    ],
+    "operations": {
+      "rewrite": 14,
+      "append": 1,
+      "drop": 15
+    },
+    "triggers": [
+      "soft",
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "6999303ef96cb1259579ffe4f36e0e7dfdd00265ae3ab120ad821e87a11ec41d",
+      "record": "5a430531159f826d24b6dba1f971897302d23bb50a08e242a03e132f264c64ed",
+      "annotated": "9d33d52644d77f57c95b9f4e155f176fdc5e755cb0ed46bde97d27328778989f"
+    }
+  },
+  {
+    "id": "notification-tests",
+    "title": "Test a Vue notification component",
+    "area": "Testing",
+    "language": "TypeScript",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 3,
+    "edit_turns": [
+      13,
+      17
+    ],
+    "operations": {
+      "rewrite": 11,
+      "drop": 2
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "469f3d8844854599f75a6a58e5106a78ba4f1db5e7a82ca67e7c9b9aae834427",
+      "record": "99348e2161977db9c8dfb1b266edb7073f64be90a74dd99fef560756dc03b19a",
+      "annotated": "891563f2698d7089572660fe9e427dd12c6473c7733fa8bcc216edf06f8cce2f"
+    }
+  },
+  {
+    "id": "log-config",
+    "title": "Add configuration files and environment variables to a CLI",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 14,
+    "blocks": 15,
+    "segments": 3,
+    "edit_turns": [
+      7,
+      13
+    ],
+    "operations": {
+      "rewrite": 7,
+      "drop": 1
+    },
+    "triggers": [
+      "milestone",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "27c41a9f0a6f32fd03676ce292c3e1993f1ab2122e1f20a91b29292dcc7cd24a",
+      "record": "58b5beb039adf5cebb4c045746176b13300ac515f66a95fab259a29274a20760",
+      "annotated": "f6ef5f3753332bf71f8f17465afd0e71f367d39acffc7818c10045252685355a"
+    }
+  },
+  {
+    "id": "lock-free-queue",
+    "title": "Fix a lock-free producer and consumer queue",
+    "area": "Concurrency",
+    "language": "C",
+    "turns": 18,
+    "blocks": 19,
+    "segments": 3,
+    "edit_turns": [
+      8,
+      17
+    ],
+    "operations": {
+      "rewrite": 3,
+      "drop": 10,
+      "append": 1
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "338210cdb37b8fd08ee741e71f0cbd07d3d27ca5189ce1d04ec61e47b4182766",
+      "record": "fa5f261489cbf4a4d7858d42a0d67a3132aa24759c75fd423f84233d97674e30",
+      "annotated": "1ce5c2b2912ec09d861032daf5259cf904ded7d2d7c5827ff20f661c6366b0bb"
+    }
+  },
+  {
+    "id": "dark-theme",
+    "title": "Convert a CSS theme from light to dark",
+    "area": "Web",
+    "language": "Python",
+    "turns": 16,
+    "blocks": 17,
+    "segments": 3,
+    "edit_turns": [
+      9,
+      12,
+      16
+    ],
+    "operations": {
+      "drop": 3,
+      "rewrite": 11
+    },
+    "triggers": [
+      "soft",
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "3257db960d1d576842b4f338f8427bdf4a16ff411ec6709e22d792319c3958ec",
+      "record": "dff6f9f0a2b9dad68cd24db87163a60b126d1a1c947172b5209acb599d2b8f54",
+      "annotated": "61d53be9e8591ec2833bdbcec8aff0aec652dc6bf651ce22b2c9c72aacd90a42"
+    }
+  },
+  {
+    "id": "lsm-store",
+    "title": "Repair an LSM-tree key-value store",
+    "area": "Storage",
+    "language": "Python",
+    "turns": 33,
+    "blocks": 34,
+    "segments": 3,
+    "edit_turns": [
+      24,
+      29
+    ],
+    "operations": {
+      "rewrite": 22,
+      "drop": 4
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "c4e76fef599dcc95a7f95df0f71b9af45f7d5d7f60e632f6586f1658fca96db7",
+      "record": "d07d4e0bcc9c09c9802c6f28f4b64ad4a409c80704b16733a1611b0c2e26460e",
+      "annotated": "311d6177a00257dba5b41efb02f35f40333adf3e3c19a56bcc9bf8cdfe295327"
+    }
+  },
+  {
+    "id": "pathfinding",
+    "title": "Refactor four pathfinding algorithms",
+    "area": "Refactoring",
+    "language": "C++",
+    "turns": 21,
+    "blocks": 22,
+    "segments": 2,
+    "edit_turns": [
+      18,
+      21
+    ],
+    "operations": {
+      "append": 1,
+      "rewrite": 17,
+      "drop": 1
+    },
+    "triggers": [
+      "hard",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "d9f7323aab6886538ac2b852e1c4c4d015e55021a50b0d67927f80f2ff114c56",
+      "record": "8326f283785717f24e66a7d88205871d2d20a8d30d8dc3f75f319a9a6a70632b",
+      "annotated": "bf19b24bd2b9494b25105ce4c9b67b3b6755ef8ad84c93b21bcdddc4eddc0bdb"
+    }
+  },
+  {
+    "id": "test-isolation",
+    "title": "Find the tests that fail only when run together",
+    "area": "Testing",
+    "language": "Python",
+    "turns": 39,
+    "blocks": 40,
+    "segments": 3,
+    "edit_turns": [
+      28,
+      37
+    ],
+    "operations": {
+      "rewrite": 28,
+      "drop": 4
+    },
+    "triggers": [
+      "soft",
+      "hard"
+    ],
+    "sha256": {
+      "raw": "1aeb69faf4f2ae949782eee1a41965095be74dde83d1f8a58baecda9d2602bcf",
+      "record": "6a3819ae601ee224d203b181b770eef5af958f891cd8951cbed8c7de51780405",
+      "annotated": "d6682083314eb3f101cf603f8f4c8ef9de5e74842de4bed0c07acca2787164f9"
+    }
+  },
+  {
+    "id": "stream-hydration",
+    "title": "Reconcile streamed server output with hydration data",
+    "area": "Web",
+    "language": "Python",
+    "turns": 19,
+    "blocks": 21,
+    "segments": 2,
+    "edit_turns": [
+      13
+    ],
+    "operations": {
+      "drop": 3,
+      "rewrite": 7
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "9cb4de14f2834f32fabae1793836fe8879c230da3e185c18b1700fccc2f46dc3",
+      "record": "85b08c9700c66799b7adbbc0771165d794f42ae10257c9075225c93fbdcaa00d",
+      "annotated": "f99f1bacb5665ab099c351cf2ac0198efbd3ba4232454d326f52458896044215"
+    }
+  },
+  {
+    "id": "proto-compatibility",
+    "title": "Compare four versions of a Protobuf schema",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 58,
+    "blocks": 59,
+    "segments": 3,
+    "edit_turns": [
+      49,
+      52
+    ],
+    "operations": {
+      "rewrite": 3,
+      "append": 2,
+      "drop": 44
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "c6ff2ef79e414a3cb6e3db74d84b19c81deb91adeb01480c3addd60f96466de7",
+      "record": "97ce21eb410cd29ad3eff670bb65b55355739350a82855b06044b12a356bf21e",
+      "annotated": "0ded4773fc12204b83dd037e572248bdcd57404e8638163226f6226a1b69754a"
+    }
+  },
+  {
+    "id": "stale-build",
+    "title": "Track stale output in an incremental build",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 17,
+    "blocks": 18,
+    "segments": 2,
+    "edit_turns": [
+      15
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 1
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "16a5b1e5edc95b5c961f7b810becc0801a7b1a675ae0ee32e0bc6a8dfbf2401a",
+      "record": "1360ea32230f1cbf6beea24ad7f76eb3869c869000e9bfab8fef939388c705e2",
+      "annotated": "d70eb6fa8e23c2048f9dbc789fa6f51779bf93e357d80fc8d123104ae4c960d7"
+    }
+  },
+  {
+    "id": "training-config",
+    "title": "Add hyperparameter search to a training script",
+    "area": "Refactoring",
+    "language": "Python",
+    "turns": 27,
+    "blocks": 28,
+    "segments": 3,
+    "edit_turns": [
+      14,
+      22
+    ],
+    "operations": {
+      "rewrite": 3,
+      "drop": 17,
+      "append": 1
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "2b26b3f0ce9ff301e0a6a89c2c2e85326222ab48f81d96296ce158f32a0adf2d",
+      "record": "37f18db24c6f81435035c727cbe53f6a31ead9218d44174ed09bc41ffd42d09e",
+      "annotated": "9040cc03633cd7eb1b303c19f879e6a724da650028335861b86b35657ba64555"
+    }
+  },
+  {
+    "id": "job-shop",
+    "title": "Improve a scheduling solver and its runtime",
+    "area": "Performance",
+    "language": "Python",
+    "turns": 18,
+    "blocks": 19,
+    "segments": 3,
+    "edit_turns": [
+      14,
+      17
+    ],
+    "operations": {
+      "rewrite": 13,
+      "drop": 1
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "66f71a92afa7cd3f980263308205c88c8e3c619b5d4527e3ae5f5ee8a61c7507",
+      "record": "fd8a47401e9c043db0affdfc71ac1fc596e69bf4b6eff3611961c99bdabfe0ae",
+      "annotated": "7d30200d9d56a4a5f8e4ba8e13af6428f3e18e4d31fc6fde1d4e0d77a8d547fc"
+    }
+  },
+  {
+    "id": "thread-safe-tasks",
+    "title": "Repair races in a task queue",
+    "area": "Concurrency",
+    "language": "Python",
+    "turns": 22,
+    "blocks": 23,
+    "segments": 2,
+    "edit_turns": [
+      18,
+      22
+    ],
+    "operations": {
+      "append": 1,
+      "drop": 8,
+      "rewrite": 10
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "7e058fa4a93958cdb9fc5494ccbc8d045b355e6a638c4091d4a829c7e91f3bd5",
+      "record": "1d9fa0762967b071f167b89f2e65a8d7bc3c7ff57bd43bea77b0491f8496339b",
+      "annotated": "42647b675fb08f1b32ed0b068d48ba59cf53a16c8769540896843261ad85193a"
+    }
+  },
+  {
+    "id": "swift-colors",
+    "title": "Diagnose a crash in a color package",
+    "area": "Debugging",
+    "language": "Swift",
+    "turns": 18,
+    "blocks": 19,
+    "segments": 2,
+    "edit_turns": [
+      14
+    ],
+    "operations": {
+      "rewrite": 5,
+      "append": 1,
+      "drop": 6
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "7f27670c37a318c4846a40b634d4594e5c79c3b1d48156a232a799b6108af7f0",
+      "record": "d6f24c6f356dad43501b0909533facc7e4ee934f099e4cf068e39544bdde4774",
+      "annotated": "6a6d2f33914a70d3a9d322ec3ef58053663dff1c187efe4c5f39b5472171aa62"
+    }
+  },
+  {
+    "id": "build-scheduler",
+    "title": "Profile a slow CI scheduler",
+    "area": "Performance",
+    "language": "Python",
+    "turns": 16,
+    "blocks": 17,
+    "segments": 2,
+    "edit_turns": [
+      14
+    ],
+    "operations": {
+      "rewrite": 4,
+      "drop": 3
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "bafdc0689aabb6eed523e1400d794cc3c82b29d86b535cf27770e9e9672ad9fe",
+      "record": "8a2495b3befc13f57b92ea7bda660ac3e9b953f31138fc0556a5339ea6778060",
+      "annotated": "c43a43c691912255053d57692ce02657b2129ed44b2b51efb10c4fe44934e0c4"
+    }
+  },
+  {
+    "id": "shell-jobs",
+    "title": "Implement job control in a Unix shell",
+    "area": "Concurrency",
+    "language": "C",
+    "turns": 11,
+    "blocks": 12,
+    "segments": 2,
+    "edit_turns": [
+      5,
+      11
+    ],
+    "operations": {
+      "rewrite": 5,
+      "drop": 3
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "dce51c8bdb01781385a6044e911039d8c8576a35a2bd21570ad19ae0f59ea341",
+      "record": "c3c7ef8a626d2a3440681fe574f7ccec4e2d4fd4b06000cd8b55c136ab92e423",
+      "annotated": "02e3e2f0378916503399408b669d81eab1efdb856c1487bf9198780f45ee7383"
+    }
+  },
+  {
+    "id": "elf-linker",
+    "title": "Link relocatable object files into an executable",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 23,
+    "blocks": 24,
+    "segments": 2,
+    "edit_turns": [
+      21
+    ],
+    "operations": {
+      "drop": 6,
+      "rewrite": 8
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "6ad95089beba7616db01b7e66682cf9f6d9a6281a8eba6baed4c58a684bf14ca",
+      "record": "ca7a70c3176be0405c23f83c9d0b3b547e3f67700625bd385aae7d15565489a7",
+      "annotated": "e3cbd6a0610216e7155df75b3194652fed9bb19275b0576fbf7db4165f2dc051"
+    }
+  },
+  {
+    "id": "config-parser",
+    "title": "Speed up INI and TOML parsing",
+    "area": "Performance",
+    "language": "Python",
+    "turns": 27,
+    "blocks": 28,
+    "segments": 3,
+    "edit_turns": [
+      20,
+      24
+    ],
+    "operations": {
+      "rewrite": 13,
+      "drop": 7
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "21b6b266b05ea657156a07eb89a3a892ad9ad4a3cf482e427c9f5f831e8b2746",
+      "record": "b2751bbda29b4161dcaa6304436321c5e9746fdff52d9e93b501adc49ef2a4fb",
+      "annotated": "c3a4815d6f7023ffbe805bc041373039717451fe3fbc16be1c1db4706e1e2dfc"
+    }
+  },
+  {
+    "id": "perl-migration",
+    "title": "Port a Perl log pipeline to Python",
+    "area": "Refactoring",
+    "language": "Python",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 2,
+    "edit_turns": [
+      16,
+      19
+    ],
+    "operations": {
+      "append": 1,
+      "drop": 6,
+      "rewrite": 9
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "d1bd8bac75fe523b006a65feb97aa642a82721a1217d172187c76ef0f6a22106",
+      "record": "f9a1f8816a207a97453694ea890d0b5bade179fbaeae8a77ba6ac8c4ad1dd6a9",
+      "annotated": "a7121023181dd9bf2aa0ecc0177baf532ac716791863f9fb315dbeaad3467434"
+    }
+  },
+  {
+    "id": "token-streams",
+    "title": "Preserve stream positions under batch contention",
+    "area": "Concurrency",
+    "language": "Python",
+    "turns": 12,
+    "blocks": 20,
+    "segments": 2,
+    "edit_turns": [
+      8,
+      12
+    ],
+    "operations": {
+      "rewrite": 6,
+      "drop": 4
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "170ec5137cd1fd846a68895e3e1f5fd53455ded5b7804a44ff3252394d38f42b",
+      "record": "a176f677682735bb7ed08b793fa163dec52489dd80aba260f9a73713b855f815",
+      "annotated": "0ff51b2dffcf243c0a05bd74fcc73cea0fb2dfc66c560ccacb843fd2acf451ef"
+    }
+  },
+  {
+    "id": "event-stream",
+    "title": "Repair a Vue chat panel’s event stream",
+    "area": "Web",
+    "language": "JavaScript",
+    "turns": 15,
+    "blocks": 16,
+    "segments": 2,
+    "edit_turns": [
+      14
+    ],
+    "operations": {
+      "rewrite": 6,
+      "drop": 2
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "869e7fa614cf35f1a4ce74107570b7129e2f45c59b8d1c5b042fdd1c70d3f9c9",
+      "record": "410be46ba4a79b1206e83d08f7f6c69184dd21afce0341014ca7661b591b28a9",
+      "annotated": "2712a8acfc585bc994b7b9f00024bc3d0d131231fdac7069d2fd4e3208530dce"
+    }
+  },
+  {
+    "id": "flaky-tests",
+    "title": "Trace flaky tests back to their source",
+    "area": "Testing",
+    "language": "Python",
+    "turns": 26,
+    "blocks": 27,
+    "segments": 3,
+    "edit_turns": [
+      20,
+      23
+    ],
+    "operations": {
+      "rewrite": 14,
+      "drop": 4
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "8bbefbffe5578085a571d0ad1c71809c01b4fccebf126f93a8ac84f3e39f2e00",
+      "record": "8a5c53ed56140570ddef873ac733fa8957cd72636be8a70d427ab29af4883d56",
+      "annotated": "e8d770574d72bd1c683128d9502a894dadace242cba5bfbc08fc8dac2865b704"
+    }
+  },
+  {
+    "id": "mini-c",
+    "title": "Compile Mini-C into three-address code",
+    "area": "Languages",
+    "language": "C",
+    "turns": 22,
+    "blocks": 23,
+    "segments": 2,
+    "edit_turns": [
+      14
+    ],
+    "operations": {
+      "rewrite": 6,
+      "drop": 2
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "c97ed5d4c19254bfc024104d85b706ea567ea4472cf038a09b8f5ea19ccdbe3f",
+      "record": "e3f9c2159c5958b8975ae0c168ef9bb401ea0760dc6dc6cce8ff2d8529382ba1",
+      "annotated": "11367d812281768ac6a58a2317d092cfcb6ca2c7912331a9f261bf1e0e637cc4"
+    }
+  },
+  {
+    "id": "dbscan",
+    "title": "Repair a multithreaded clustering implementation",
+    "area": "Concurrency",
+    "language": "C",
+    "turns": 30,
+    "blocks": 31,
+    "segments": 3,
+    "edit_turns": [
+      21,
+      29
+    ],
+    "operations": {
+      "rewrite": 21,
+      "append": 1,
+      "drop": 5
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "f67e8ff273940a149af706c4946fab583f410af6e6c86f846e8c61601e2ffcb9",
+      "record": "3e758ce58b0927fff8c0c51cff1254438afab8f0c786302c9950e393a17245db",
+      "annotated": "387651db9acd875b101165349a3083ddfd128e3f6a51b53ccf6c885193609903"
+    }
+  },
+  {
+    "id": "monorepo",
+    "title": "Plan batch dependency updates in a monorepo",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 3,
+    "edit_turns": [
+      10,
+      14
+    ],
+    "operations": {
+      "drop": 1,
+      "rewrite": 8
+    },
+    "triggers": [
+      "milestone",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "4e910385df9de15713f6d8ac0399e3ef592ab2e814915f272deb53f0c557fbb9",
+      "record": "ab04b31ac540495ce62e8df5ab24cdce2e547544f85add0f6a786da08df96c2c",
+      "annotated": "d2ea3c2abf8e642af5a1f07c8b36acf40b9bb712277feecb5b70da135a6c1830"
+    }
+  },
+  {
+    "id": "ray-tracer",
+    "title": "Correct a ray tracer’s rendered output",
+    "area": "Debugging",
+    "language": "C",
+    "turns": 14,
+    "blocks": 15,
+    "segments": 2,
+    "edit_turns": [
+      5,
+      14
+    ],
+    "operations": {
+      "rewrite": 2,
+      "append": 1,
+      "drop": 9
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "598660af5ef261a8b183f91c985170f53497355d2321d298b68a52bad32dd9ff",
+      "record": "2fc93079beed28a8085e7199289bed35689795d94adb0fa93092fcd6ab219bb8",
+      "annotated": "0e2bbf4ff6b9c98449eb25f21547ef89f2e7a7c48689294f23fb4b1c80d3a728"
+    }
+  },
+  {
+    "id": "ci-dag",
+    "title": "Schedule a CI pipeline under resource limits",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 27,
+    "blocks": 28,
+    "segments": 3,
+    "edit_turns": [
+      18,
+      25
+    ],
+    "operations": {
+      "append": 2,
+      "drop": 7,
+      "rewrite": 15
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "5f5f54adac902c34f022f856fa24180150de661d9bc6f4c5406b2a8fe040e65d",
+      "record": "69300ff34d636d896f734f30d3277944c6b21ae7b475c283b094f1250fb596b9",
+      "annotated": "16a44661a6a52a0b4dfdb2a03a43c34ed36d993e8760524095d044a282ba78b7"
+    }
+  },
+  {
+    "id": "parallel-build",
+    "title": "Run a dependency graph in parallel",
+    "area": "Concurrency",
+    "language": "Bash",
+    "turns": 31,
+    "blocks": 32,
+    "segments": 4,
+    "edit_turns": [
+      8,
+      18,
+      22
+    ],
+    "operations": {
+      "rewrite": 15,
+      "append": 1,
+      "drop": 5
+    },
+    "triggers": [
+      "milestone",
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "840c2cfc3abbe2dbadd92e058351087fc34ca112007db790748c9d3c9643b113",
+      "record": "606663483675c20778ebbd37914112c59c4ae08ba1fe38c8716cb161f1237dda",
+      "annotated": "b928dd324cffa381f323868e2c182e7fca79636b51d1680010bbf9346494993f"
+    }
+  },
+  {
+    "id": "index-repair",
+    "title": "Repair a corrupted B-tree index",
+    "area": "Storage",
+    "language": "C",
+    "turns": 26,
+    "blocks": 27,
+    "segments": 3,
+    "edit_turns": [
+      21,
+      23
+    ],
+    "operations": {
+      "append": 1,
+      "rewrite": 14,
+      "drop": 6
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "847a87fc91a646d7dd81927ccf10bd73c70e84f7909c01173071ee04506e80f6",
+      "record": "a730b0059a0bd197bbc2f8c0a6044aa1460ac738872343c0d568b667ca855325",
+      "annotated": "f531420ab38fab4103890585c77750ac499b81d5c87827c43aea07979bbe8263"
+    }
+  },
+  {
+    "id": "telemetry",
+    "title": "Recover records from a telemetry stream",
+    "area": "Data",
+    "language": "Python",
+    "turns": 12,
+    "blocks": 13,
+    "segments": 2,
+    "edit_turns": [
+      11
+    ],
+    "operations": {
+      "rewrite": 6,
+      "drop": 1
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "ab4d679e93a22160d7cdc76d4caa63785f37c10b917b9229d8748fb7aad2c2cb",
+      "record": "2feb085c80f2a1ebf771dbb9a436f130638247c7e8a69d2e8db41ba67e30731f",
+      "annotated": "2ca9e27aac57bb74394c5c6d5f7822e88bd33c823d84957194cd63a235e5d64b"
+    }
+  },
+  {
+    "id": "calendars",
+    "title": "Convert dates between calendar systems",
+    "area": "Data",
+    "language": "Python",
+    "turns": 25,
+    "blocks": 26,
+    "segments": 3,
+    "edit_turns": [
+      19,
+      22
+    ],
+    "operations": {
+      "rewrite": 4,
+      "drop": 12,
+      "append": 1
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "086b326e40aa6987dbd367842ddd25c7c9db351dc78270cc5fb0b7146897b089",
+      "record": "c31eebce2c6c89794ca0b3714d16b1c093c459a95702878dcbf5dec3c7019df3",
+      "annotated": "df31d3f3866dda76c47ff3c269a2777faf977dc341172a9a831847c09a7e85f2"
+    }
+  },
+  {
+    "id": "gossip",
+    "title": "Reconcile membership in a twelve-node cluster",
+    "area": "Concurrency",
+    "language": "Python",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 2,
+    "edit_turns": [
+      11
+    ],
+    "operations": {
+      "drop": 4,
+      "rewrite": 2
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "87f39401fc911063ae83ab2067d59654f405d2819b649982bbaf7a742dac9237",
+      "record": "fc3122801bd7cce84a0cc0d02f3a5e3e1f6c7be484dc44306579c2602c1dde18",
+      "annotated": "8d41b65419c049e22f5363762c0ff03d40d250e165cb5e60da70968d17156870"
+    }
+  },
+  {
+    "id": "transit",
+    "title": "Query a transit network in SQLite",
+    "area": "Storage",
+    "language": "SQL",
+    "turns": 34,
+    "blocks": 35,
+    "segments": 2,
+    "edit_turns": [
+      18
+    ],
+    "operations": {
+      "append": 1,
+      "drop": 9
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "97939728dbf56aadad2ad4404a8b0186327ec20f3b773468bd5678de391bbd1d",
+      "record": "b681c6a49be3895e8def4e3650a5e9d9f20a68385fc61d89e42372705cd8b888",
+      "annotated": "1eb59e0db8072a7d9c2df5575a9dfeecd66aeb8c4f0ecdaf1c73d8164cce37a5"
+    }
+  },
+  {
+    "id": "miniregex",
+    "title": "Complete a small regular expression engine",
+    "area": "Languages",
+    "language": "Python",
+    "turns": 26,
+    "blocks": 27,
+    "segments": 2,
+    "edit_turns": [
+      19,
+      26
+    ],
+    "operations": {
+      "append": 2,
+      "drop": 18,
+      "rewrite": 3
+    },
+    "triggers": [
+      "milestone",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "754b33e6f8feb70519494c12e47ac00df2c3ac3500137d19741440ae7cb4f0fd",
+      "record": "fac214dd5f2268f5590e86db587c57d3baea7827219896248f52d292d23f7fe9",
+      "annotated": "c56e4e14d2dc6c2462eb49d685f36a6bcfb610bd437f2c15ac2a62c424081b26"
+    }
+  },
+  {
+    "id": "flutter-dialog",
+    "title": "Repair a Flutter task dialog",
+    "area": "Web",
+    "language": "Dart",
+    "turns": 14,
+    "blocks": 15,
+    "segments": 2,
+    "edit_turns": [
+      8,
+      14
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 1
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "9f225ed7a54cbec54ac9bf9b6104c5479622332d17ecd3d273c6df6492ece634",
+      "record": "9e2f6b059e1d673bef0204661dc9a05c1d2f96bc1fe553e542fc77a33933fbb6",
+      "annotated": "566dcc665893768d1240287d2bbcf8beff4158410a95ae0142a93f9071cb72c1"
+    }
+  },
+  {
+    "id": "forth",
+    "title": "Fit a Forth interpreter into 2,500 bytes",
+    "area": "Languages",
+    "language": "C",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 2,
+    "edit_turns": [
+      13
+    ],
+    "operations": {
+      "rewrite": 4,
+      "drop": 6,
+      "append": 1
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "627ef6bbc06e9502f092ef3cd2d6716470a46fbd7fbcec426f9e387b992a3067",
+      "record": "43ede0b0950e4533755fd8b6b3f54b1aa659067e667bef7f2650c868fbf5fd88",
+      "annotated": "65102325f772baa63860cad9da959d416cc29b0a87c278d5218a8e70c2634f7c"
+    }
+  },
+  {
+    "id": "task-engine",
+    "title": "Extend a task scheduling framework",
+    "area": "Refactoring",
+    "language": "Python",
+    "turns": 33,
+    "blocks": 34,
+    "segments": 2,
+    "edit_turns": [
+      23
+    ],
+    "operations": {
+      "append": 2,
+      "rewrite": 7,
+      "drop": 12
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "6e8eed75b8376bd5625054c7ae913e915966a4b1e2411d13dca8ef782cd1c95f",
+      "record": "e7c549c040fb8d2c8490ff8149300900faaa03498927f9a0715ff15df7ea99e0",
+      "annotated": "8d58180afb6eee3ef783a714898f50554b1f22c7c47fb0f0cb16eaddb1cf52c1"
+    }
+  },
+  {
+    "id": "plotting",
+    "title": "Match a chart pipeline to its reference output",
+    "area": "Data",
+    "language": "Python",
+    "turns": 22,
+    "blocks": 23,
+    "segments": 5,
+    "edit_turns": [
+      6,
+      15,
+      18,
+      21
+    ],
+    "operations": {
+      "rewrite": 16,
+      "drop": 2
+    },
+    "triggers": [
+      "milestone",
+      "soft",
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "a2048604b0b149ea94903f1f6ec816a46971229ec705354791fa704f97e3f4dc",
+      "record": "70bcde800509d15290e26bcd8a9b371823306edd7a814051dc0517e9ab8fb06c",
+      "annotated": "7b949d581c705901496a20e9c84e4ed58be3a3d7a0115ffa097da9a158b4799b"
+    }
+  },
+  {
+    "id": "brewlang",
+    "title": "Interpret a data transformation language",
+    "area": "Languages",
+    "language": "Python",
+    "turns": 22,
+    "blocks": 23,
+    "segments": 3,
+    "edit_turns": [
+      11,
+      18
+    ],
+    "operations": {
+      "drop": 6,
+      "rewrite": 5
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "338cce27367f0a2c6b5dd2e7c287014290ac85fd55dd39f068c18bbff017b0c2",
+      "record": "c94ad2a9758d884eaea2b01b301b9c0a6b428f9016a38788ad7d8430d90d11b1",
+      "annotated": "0b1f286439a039178b81537c0f4fa5e6040b3935db79c9965ab93be48bb4d1c0"
+    }
+  },
+  {
+    "id": "slang-toolchain",
+    "title": "Fix a compiler and its bytecode runtime",
+    "area": "Debugging",
+    "language": "C",
+    "turns": 21,
+    "blocks": 22,
+    "segments": 2,
+    "edit_turns": [
+      19
+    ],
+    "operations": {
+      "append": 1,
+      "rewrite": 5,
+      "drop": 9
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "396565988be1ed81be927beb1d9ffcbb100105310120402a50681f101a55d414",
+      "record": "bfdb73cdc8718eef7cd1f471022bdb3d8a90d8909936a66957229b7153388e3a",
+      "annotated": "1a75c0a8bfea51fb856f9ac48b28b015f820484104f6c35d593c97b3a874099a"
+    }
+  },
+  {
+    "id": "raft",
+    "title": "Debug a Raft simulator across six scenarios",
+    "area": "Concurrency",
+    "language": "Python",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 2,
+    "edit_turns": [
+      15,
+      19
+    ],
+    "operations": {
+      "rewrite": 10,
+      "append": 1,
+      "drop": 4
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "a7749a372537bcd191ba76fc3dab5691063bbb3451f630f2a33e5b6e3fba4ce0",
+      "record": "d1237e8fb45a7bea2b274eb2fbfe1abd47065b9eda2b03644f9c120d7045bc1d",
+      "annotated": "7874c3c91546c67248bbddc0792dcbca965dab13ffd15e0a2fda2a515474bda9"
+    }
+  },
+  {
+    "id": "csv-stages",
+    "title": "Repair a four-stage CSV pipeline",
+    "area": "Data",
+    "language": "Python",
+    "turns": 25,
+    "blocks": 26,
+    "segments": 2,
+    "edit_turns": [
+      20
+    ],
+    "operations": {
+      "append": 1,
+      "rewrite": 4,
+      "drop": 11
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "bd2d43f3cf02b8d91e4bea05833c31e2751c46b71e1dccb442bac81701449731",
+      "record": "c37275121371621b54803ad21a8022aa381e9790079e9578d8372b24d3efbc08",
+      "annotated": "1ac8886203269e3bc34d2d9c260141cf785ee48df739988b75d882bc37b22586"
+    }
+  },
+  {
+    "id": "video-codec",
+    "title": "Encode image sequences into a lossless video container",
+    "area": "Languages",
+    "language": "C",
+    "turns": 12,
+    "blocks": 13,
+    "segments": 3,
+    "edit_turns": [
+      7,
+      9
+    ],
+    "operations": {
+      "drop": 1,
+      "rewrite": 6
+    },
+    "triggers": [
+      "milestone",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "835d0fdfb1070c7a111cb699bc77ddf5b6ffcd16b8bdbe2be36f094bb30ca864",
+      "record": "714ac5ce2f368f017371647b0fca82959a5e3ec785ff044c39ba620b97321a38",
+      "annotated": "34e2c71dee08b776c793d63c242b84f8bd934d43788deef667335af283122813"
+    }
+  },
+  {
+    "id": "event-processing",
+    "title": "Extend an event processing pipeline",
+    "area": "Refactoring",
+    "language": "Python",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 2,
+    "edit_turns": [
+      11,
+      19
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 8
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "810d5c628922e7477ed072ddfc82be2f326411dbadc30f6324c49b1bf970525a",
+      "record": "7cd4086264cc4bce226fd928f2a194814204e17c6fa85043884f61b3829260d2",
+      "annotated": "84537612c95bb02847962d3dd8fdef3800736f524a6c9d34d6febae32a93b022"
+    }
+  },
+  {
+    "id": "parquet",
+    "title": "Reassemble a warehouse from Parquet fragments",
+    "area": "Data",
+    "language": "Python",
+    "turns": 24,
+    "blocks": 25,
+    "segments": 3,
+    "edit_turns": [
+      14,
+      23
+    ],
+    "operations": {
+      "append": 1,
+      "drop": 11,
+      "rewrite": 4
+    },
+    "triggers": [
+      "milestone",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "a85d96960bd44ba6843a3a13d9c8734209f9ba7e400c191f42df06f54c4592c6",
+      "record": "8a4e4bbb9bc20c092c96b87b8af7d3b4fe78f5f23d489fbfc41228ab41c18f82",
+      "annotated": "93c2c88d1fe6486d187eb6d7568a62e706932c66c81d96f6d19cb81537da2835"
+    }
+  },
+  {
+    "id": "scheduler-reports",
+    "title": "Repair a job scheduler and generate a run report",
+    "area": "Tooling",
+    "language": "Bash",
+    "turns": 33,
+    "blocks": 34,
+    "segments": 3,
+    "edit_turns": [
+      17,
+      23
+    ],
+    "operations": {
+      "append": 1,
+      "rewrite": 10,
+      "drop": 10
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "51f42deefb6c8a92b54b7ea00ffbf27fd20dcf3603cdb777e8e6105351b020d0",
+      "record": "a331d4d05ac54ff3a99293a3f8f04755a82a81d806871d430f8d727061e9257c",
+      "annotated": "94c7a7fdd2bfed7e51ae7d27b70b958c087fe1cd66280f82b649c67cf549e3a0"
+    }
+  },
+  {
+    "id": "forth-port",
+    "title": "Port a C calculator to Rust with identical output",
+    "area": "Refactoring",
+    "language": "Rust",
+    "turns": 25,
+    "blocks": 26,
+    "segments": 2,
+    "edit_turns": [
+      22
+    ],
+    "operations": {
+      "rewrite": 17,
+      "drop": 1
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "e3377c520a5cf9f9f08e1825ca8175902b35ba26123d538139e59ce8f357f06f",
+      "record": "9f3464c189b11bfb1d580b02531bd71aed7bd8f3c2b2f374972f4a16ab653763",
+      "annotated": "f8ca1c2858cb2b075860c9c8e958718683e2e652046fa09b5dfecdfa185e9896"
+    }
+  },
+  {
+    "id": "crash-analysis",
+    "title": "Group Python crashes by cause",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 18,
+    "blocks": 19,
+    "segments": 2,
+    "edit_turns": [
+      12,
+      18
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 7
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "18a32a00a59a77303239c6b42fcebbdf75d1ae6276f1741995d8a8b9e86ce213",
+      "record": "75457d91b15f2cef2156d8934443075afe206be908ce09049d26c583ec02b123",
+      "annotated": "ed70f104b8744ceace6047d894cf123f713ca8f9762822dcf75e7d70dc49a93b"
+    }
+  },
+  {
+    "id": "rfid",
+    "title": "Speed up a stream of RFID events",
+    "area": "Performance",
+    "language": "Python",
+    "turns": 16,
+    "blocks": 17,
+    "segments": 2,
+    "edit_turns": [
+      14
+    ],
+    "operations": {
+      "rewrite": 6,
+      "drop": 2
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "b9d8f8d86bd68ebd88d8e9124f85538b7c4409659f3b130c7ffdff83d31d0cf0",
+      "record": "8822be267f87a39438f925cc8fe8938b6f7ee3eae6b5317b426906635b1b9bed",
+      "annotated": "c4ccaf826db5168d9dec87e4d63181e41b71a1fba4914c4685c202ea70d602aa"
+    }
+  },
+  {
+    "id": "kv-repair",
+    "title": "Repair divergent key-value replicas",
+    "area": "Storage",
+    "language": "Python",
+    "turns": 23,
+    "blocks": 24,
+    "segments": 2,
+    "edit_turns": [
+      18
+    ],
+    "operations": {
+      "rewrite": 7,
+      "drop": 6
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "55989290aadc062b02b140d046d2cdebe7d1c340e2c6ee679a3624c676267d20",
+      "record": "a9a3ed8af8810b7a0b2d581b7a4ad9158d9fddaeaba1f8fc010b5c1c9ded0d03",
+      "annotated": "b391fb69827935e626b309350a48c35dd2d17767af9c247a7ad46fef8071e1f8"
+    }
+  },
+  {
+    "id": "memory-store",
+    "title": "Debug an in-memory key-value store",
+    "area": "Storage",
+    "language": "C",
+    "turns": 14,
+    "blocks": 15,
+    "segments": 2,
+    "edit_turns": [
+      12
+    ],
+    "operations": {
+      "rewrite": 4,
+      "drop": 4,
+      "append": 1
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "7614086d99a5be9a660aacd7feed39fcdfda110ef28fe3215992bdb3c91be91e",
+      "record": "68d2c2877b6e4023384cd5d02873e5bce9a01da538addc113b6c3adbb01f764d",
+      "annotated": "d8edba9e88fb5fe3d125e0ea7b3da812a3f0229e827631101d677e95bae8a01b"
+    }
+  },
+  {
+    "id": "link-errors",
+    "title": "Repair a multi-module build",
+    "area": "Tooling",
+    "language": "C",
+    "turns": 13,
+    "blocks": 14,
+    "segments": 2,
+    "edit_turns": [
+      11
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 1
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "f8ad398fdf9504d00312128f76c63d4da2f8093b349e27564f713a87053cef83",
+      "record": "01b7ae4d9d81c9933d85d8946c5f5be1a3790d99538188524c2878b6609af711",
+      "annotated": "156648d3eb0f385c153850e2d603212703d68b0657f3fcf7058f9aca7f878250"
+    }
+  },
+  {
+    "id": "property-tests",
+    "title": "Generate property-based tests",
+    "area": "Testing",
+    "language": "Python",
+    "turns": 27,
+    "blocks": 28,
+    "segments": 2,
+    "edit_turns": [
+      16
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 4
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "15ee74751dea0d974f6e72107dbfc9ece82957880907531991af3cc091051ac9",
+      "record": "b6e09d402db5f6d6ff01b081e51c83625f91ce7cd72d326bc3a06a4789b4d825",
+      "annotated": "8dc81035b4616e43b943a70a230c9ebadf57af98dfed5d31e18f66c1382d7bd6"
+    }
+  },
+  {
+    "id": "inventory",
+    "title": "Fix a Node.js inventory app’s startup crash",
+    "area": "Web",
+    "language": "JavaScript",
+    "turns": 11,
+    "blocks": 12,
+    "segments": 2,
+    "edit_turns": [
+      10
+    ],
+    "operations": {
+      "rewrite": 6,
+      "drop": 2
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "da3836131e1a692b96b38ee9491ae0cf4c2b98eb5e3038cac12f3be56b8a0dbc",
+      "record": "eab5d19735076e47f3b365e6ca881ad8d763f823be0eaba1ae565d9099eac333",
+      "annotated": "996407e5024c7265f5e0932f7f9798fba63c8912efc78880f340f498605c51b5"
+    }
+  },
+  {
+    "id": "fault-localization",
+    "title": "Prioritize tests with fault localization",
+    "area": "Testing",
+    "language": "Python",
+    "turns": 13,
+    "blocks": 14,
+    "segments": 2,
+    "edit_turns": [
+      9
+    ],
+    "operations": {
+      "rewrite": 6,
+      "drop": 1
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "0c0ce3ca073a9519b2ada7e43db1ba87c7c6450d594f22330aebfba202267303",
+      "record": "83e91e3daf67d5b6c5735d70c10f6584bcd0600c8f648b3919bf7b965fe9f680",
+      "annotated": "28e712d876f029c488dfcc356ca5111213024fc85155ab815ae93f73c6422352"
+    }
+  },
+  {
+    "id": "binary-records",
+    "title": "Repair a Python extension that parses binary records",
+    "area": "Debugging",
+    "language": "C",
+    "turns": 22,
+    "blocks": 23,
+    "segments": 4,
+    "edit_turns": [
+      7,
+      17,
+      19
+    ],
+    "operations": {
+      "rewrite": 12,
+      "drop": 4
+    },
+    "triggers": [
+      "milestone",
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "f7da29432e1918699e6a68624b2aaa05c64a8fd515c52b024ec6fbdb632586ee",
+      "record": "723df5eba302a7456b095d5c750e6f288057a4cbfab491c754bd9f9901025e8f",
+      "annotated": "0083b8cc43b9e1e13dd580eeb28f6374146f41ea9aaf23ab4c8e91abd6ad04f6"
+    }
+  },
+  {
+    "id": "auction",
+    "title": "Optimize a real-time auction engine",
+    "area": "Performance",
+    "language": "C",
+    "turns": 14,
+    "blocks": 15,
+    "segments": 2,
+    "edit_turns": [
+      13
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 3
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "dc5e5d34d3989abe9d146c0e870bdef8e258d8c6fa75f8f3b0a482c2e7d8c7ab",
+      "record": "d75b7acaf0e6b1075baace2fe84ff28632b6fa518b839089bd7b8d8d4027e813",
+      "annotated": "b9793070ab1e6905895ecc2ac31b5a727f84192cdcea26687146f09b6ee43cac"
+    }
+  },
+  {
+    "id": "pipeline-recovery",
+    "title": "Resume a build pipeline from checkpoints",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 24,
+    "blocks": 25,
+    "segments": 2,
+    "edit_turns": [
+      18
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 5
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "2b5991642ceae0e11305e929c6807e0201027304e31951012b1c37a4bb163d20",
+      "record": "df1ed513201d6f2949db1ede45c6a801f3598d538854bd65fceb23a0ab67850b",
+      "annotated": "2f89eb17accb5cff3fe7fe47a43a9600b517690483dff6f4fd9b499de4da456c"
+    }
+  },
+  {
+    "id": "cache-flush",
+    "title": "Optimize a cache flush engine",
+    "area": "Performance",
+    "language": "C",
+    "turns": 23,
+    "blocks": 24,
+    "segments": 4,
+    "edit_turns": [
+      13,
+      16,
+      19
+    ],
+    "operations": {
+      "rewrite": 11,
+      "drop": 4
+    },
+    "triggers": [
+      "hard",
+      "hard",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "c1a26da00bc87f4fb78fecc4d373a69c923b7d281e86d2350e9d4a008ac92b2f",
+      "record": "2fdb76d03fbab547827ab097d9da47b40a094e57bedc2bbda457999091bff296",
+      "annotated": "c22d4c9c87f6dcd6edc2f8131569ba427316032c64490ba066d8f263ed2440a0"
+    }
+  },
+  {
+    "id": "optimizer",
+    "title": "Repair an SSA compiler optimization",
+    "area": "Languages",
+    "language": "C++",
+    "turns": 24,
+    "blocks": 25,
+    "segments": 3,
+    "edit_turns": [
+      14,
+      20,
+      24
+    ],
+    "operations": {
+      "rewrite": 14,
+      "drop": 6
+    },
+    "triggers": [
+      "milestone",
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "7a5fdf3b81410688730b80ebc025fb7570af54f9cd536d2c5020fe9b1ff0555b",
+      "record": "674999e32a5c88930a56d9244ca987c1e29e086f403dca19fa80312ce201596f",
+      "annotated": "6bb85f09393925b47f9bdd6e9ad4497e685dd08dc56863531200a5b7e843474e"
+    }
+  },
+  {
+    "id": "distributed-locks",
+    "title": "Extend a distributed lock manager",
+    "area": "Concurrency",
+    "language": "Python",
+    "turns": 13,
+    "blocks": 14,
+    "segments": 2,
+    "edit_turns": [
+      11
+    ],
+    "operations": {
+      "rewrite": 4,
+      "drop": 1
+    },
+    "triggers": [
+      "hard"
+    ],
+    "sha256": {
+      "raw": "2d862529bae9f6f33467ebbe983252224075c6b34045af224c336e482401353d",
+      "record": "e0ffd2801823cc7fb9a8de44ddb8976a5bd5cf85478e94a41f339d455741f8c0",
+      "annotated": "b246e71737b2aaf238fb4788e5c993e720a2783f144d77729491e2f5c769caf7"
+    }
+  },
+  {
+    "id": "font-subset",
+    "title": "Fix font subsetting in a document pipeline",
+    "area": "Debugging",
+    "language": "Python",
+    "turns": 25,
+    "blocks": 26,
+    "segments": 3,
+    "edit_turns": [
+      7,
+      17
+    ],
+    "operations": {
+      "rewrite": 11,
+      "append": 1,
+      "drop": 1
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "e4dc5632abde289d7456af66e8a58dfc687c19cd974dd1f9b92a81c8fab07b79",
+      "record": "bbe3ec54c160745e0e84a6e13e75915d278f32cec33613d1bae216bc908dc8b8",
+      "annotated": "d34533ca13f27388f3b3d4d4ea58ee7bfb7090d5e9c985cfcb20bc808d8d76f8"
+    }
+  },
+  {
+    "id": "virtual-memory",
+    "title": "Implement a userspace memory manager",
+    "area": "Storage",
+    "language": "C",
+    "turns": 26,
+    "blocks": 27,
+    "segments": 3,
+    "edit_turns": [
+      18,
+      23
+    ],
+    "operations": {
+      "append": 1,
+      "rewrite": 11,
+      "drop": 7
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "6e2373fb0d53641f67df466119e32a2cf5080f59e2c318a8211006100306320d",
+      "record": "2270fc0692ed894c335259a1c5fdd5f739cb7319ef7818d4ec824034ae106f96",
+      "annotated": "df09efcf722807ed5c31e56649515ae378c089b8b1819f04c5fc076bd501b39d"
+    }
+  },
+  {
+    "id": "event-filter",
+    "title": "Correct filtering of window events",
+    "area": "Debugging",
+    "language": "Python",
+    "turns": 25,
+    "blocks": 26,
+    "segments": 3,
+    "edit_turns": [
+      15,
+      23
+    ],
+    "operations": {
+      "drop": 6,
+      "append": 1,
+      "rewrite": 13
+    },
+    "triggers": [
+      "milestone",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "865dbc681b7fa8d6274735fe47c152ed288c92c3207ef4c4dcd9b87b5011751c",
+      "record": "27ab42876950ead0e9efea83a8938a2661a942c084c43ce2ca71073824984a98",
+      "annotated": "3758cbe30cae7307036f3e3c3579d4d8b0bf79be3d11b760c87cd575e71417e7"
+    }
+  },
+  {
+    "id": "camera-rules",
+    "title": "Test sixteen camera configuration rules",
+    "area": "Testing",
+    "language": "Python",
+    "turns": 27,
+    "blocks": 28,
+    "segments": 3,
+    "edit_turns": [
+      9,
+      19
+    ],
+    "operations": {
+      "drop": 2,
+      "rewrite": 6
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "3244cd8af0178cb945aa4b608fad70204ef8a3f2fbea162f202b0b77411150cb",
+      "record": "53a25de113bea741187c2dd32230e457868e358d2f4f07c0f1328f7bdee1f81f",
+      "annotated": "f444050e529e8b0fced55ee0fb9f96417144f572d049c864fad36467ddbf3c75"
+    }
+  },
+  {
+    "id": "tracker-schema",
+    "title": "Migrate an experiment tracker’s database schema",
+    "area": "Storage",
+    "language": "Python",
+    "turns": 18,
+    "blocks": 19,
+    "segments": 2,
+    "edit_turns": [
+      12
+    ],
+    "operations": {
+      "rewrite": 5,
+      "drop": 5
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "3465adfee67e5b1cd9a87479185f96c81679a519b90ca0fa721af86563202871",
+      "record": "a01b02b8a9d027ae56da54c528b40810697f626dc672d24e27a3a6380099f68a",
+      "annotated": "7e2c2064b3bce93f323ef6283e585c2913c47af7dd860fd65f0510523238a5fd"
+    }
+  },
+  {
+    "id": "test-order",
+    "title": "Infer test dependencies from execution order",
+    "area": "Testing",
+    "language": "Python",
+    "turns": 23,
+    "blocks": 24,
+    "segments": 4,
+    "edit_turns": [
+      10,
+      14,
+      19
+    ],
+    "operations": {
+      "rewrite": 14,
+      "drop": 2
+    },
+    "triggers": [
+      "soft",
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "cb4c8bed44789f44a9b9716795f048a014e7557234518635744d19d6ce1cf415",
+      "record": "50cf17fb0c0d5f4b8436abd800900ceed2b24c329dab064bcddde454c7c626a5",
+      "annotated": "95d7823a24dd189102c190725f6fb8607a180c0d4a97a791eda6a91296b807be"
+    }
+  },
+  {
+    "id": "dataflow-vm",
+    "title": "Trace dataflow errors across a compiler and a VM",
+    "area": "Languages",
+    "language": "Python",
+    "turns": 36,
+    "blocks": 37,
+    "segments": 3,
+    "edit_turns": [
+      9,
+      29
+    ],
+    "operations": {
+      "rewrite": 20,
+      "drop": 3
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "6908a345f7cb654b1ec1f6b39d43fb0edb5418eaece6bc9b2cfe316887d4b8be",
+      "record": "f8d8435c80d8d34b16cedddf293d19f7ba3b61d7b64c1da9b0a51d6197927aa0",
+      "annotated": "b31f2db8ba1cb26e660d4266801a3d8e498f421839afa2d051eb8a1f32dbcfd2"
+    }
+  },
+  {
+    "id": "graph-speed",
+    "title": "Speed up a graph analysis engine",
+    "area": "Performance",
+    "language": "Python",
+    "turns": 29,
+    "blocks": 30,
+    "segments": 2,
+    "edit_turns": [
+      18
+    ],
+    "operations": {
+      "drop": 3,
+      "rewrite": 12
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "ee32aea3640fa5f9a42852c63f87d51b4f319903aa5a45a542bfe3388ce03b80",
+      "record": "d306b06f0eb62fb2bd3b7d053224dcc1363e57a4ac84f14bd0599c5a56d700ed",
+      "annotated": "e73e7b9166f55d66180de0b79537796886812b8943a51991ed7c01f15c5bd35a"
+    }
+  },
+  {
+    "id": "expansion",
+    "title": "Build a text expansion engine",
+    "area": "Languages",
+    "language": "Python",
+    "turns": 32,
+    "blocks": 33,
+    "segments": 3,
+    "edit_turns": [
+      24,
+      26
+    ],
+    "operations": {
+      "append": 1,
+      "rewrite": 7,
+      "drop": 13
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "fbb15bfbbafb870f15b7d64da103acf5050a022912b9444140b8f17597240f9e",
+      "record": "cba67a8939d9ce450546934c19bb29ca93677ed9eeb613cd19d872194b49831c",
+      "annotated": "7b97fefc75be4e07be6292bb548850bd883c9eb5ca7fe9276633310834ae635a"
+    }
+  },
+  {
+    "id": "mesh-levels",
+    "title": "Produce multiple resolutions of a triangle mesh",
+    "area": "Data",
+    "language": "Python",
+    "turns": 17,
+    "blocks": 18,
+    "segments": 3,
+    "edit_turns": [
+      11,
+      15
+    ],
+    "operations": {
+      "rewrite": 7,
+      "drop": 4
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "1cf7956facd19a4d11dc211d43dfc2b1cf45fd39e45798566e33701ac372a05d",
+      "record": "8950a6d13bc5dd69c92e67de662947c77e19163e6b0a924ccb3527859062149e",
+      "annotated": "6f1942590e7425d8bb9fe4e99ad98b56a830dfd5eae614681cabf4b834347fb5"
+    }
+  },
+  {
+    "id": "deflate",
+    "title": "Implement a gzip decompressor",
+    "area": "Languages",
+    "language": "C",
+    "turns": 12,
+    "blocks": 13,
+    "segments": 2,
+    "edit_turns": [
+      9
+    ],
+    "operations": {
+      "rewrite": 2,
+      "drop": 2
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "e723cbf259d35488406b2620fe89ed564cb9477f45247fff137659241f556fb0",
+      "record": "8dac6d2624b00c56c10183987d2129fd2d1a4232587afc12c926bf6ac4a6ec74",
+      "annotated": "76cb5ec3023695f89d0470ec9bce8654884654be8303663d990ea1cb4305e359"
+    }
+  },
+  {
+    "id": "gestures",
+    "title": "Restore gesture recognition after a refactor",
+    "area": "Debugging",
+    "language": "Python",
+    "turns": 38,
+    "blocks": 39,
+    "segments": 4,
+    "edit_turns": [
+      26,
+      28,
+      35
+    ],
+    "operations": {
+      "rewrite": 21,
+      "drop": 7,
+      "append": 1
+    },
+    "triggers": [
+      "soft",
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "88072f94a992af7295a0fa1ed41b6209a81db16ff58ec15112dd702639f0ef4f",
+      "record": "0103922507660bf16354e2b4ea9a811a0a5301bcc03c50f4bfd381d58e30144b",
+      "annotated": "0221d4194707be221110fe7511098f2706651069953d6b05d852fb5780fb80fe"
+    }
+  },
+  {
+    "id": "pebble",
+    "title": "Repair the Pebble compiler toolchain",
+    "area": "Languages",
+    "language": "C",
+    "turns": 42,
+    "blocks": 43,
+    "segments": 4,
+    "edit_turns": [
+      23,
+      31,
+      39,
+      42
+    ],
+    "operations": {
+      "drop": 7,
+      "rewrite": 21
+    },
+    "triggers": [
+      "soft",
+      "soft",
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "71a848241384df1daad2468fb04b902d77d53b474a6649003b0d59a55eb6120e",
+      "record": "e1693e8e38bc39f3261d34ec07bff459e8d8e15a5baa67fabcdebe717bc6a2fe",
+      "annotated": "3ec45d62cb5a77776ff8ec713773f80d66f53e9e510c16701f52ad0d2de6fc32"
+    }
+  },
+  {
+    "id": "filesystem",
+    "title": "Resolve file links in a build manifest",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 14,
+    "blocks": 15,
+    "segments": 2,
+    "edit_turns": [
+      13
+    ],
+    "operations": {
+      "rewrite": 9,
+      "drop": 1
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "bede4a41be452b2d4b08de473f321495530729653edf1eff53f1505f07704c1a",
+      "record": "41a1d484b6f8d8c759459752bbf1f360b83b678f10058b6d99decf44d068cdc7",
+      "annotated": "cd6f172b2e8b546a23b18a938b0e68ddb7b34613fd595d7874357090c912ad60"
+    }
+  },
+  {
+    "id": "wasm",
+    "title": "Write a WebAssembly interpreter",
+    "area": "Languages",
+    "language": "Python",
+    "turns": 21,
+    "blocks": 22,
+    "segments": 2,
+    "edit_turns": [
+      18
+    ],
+    "operations": {
+      "rewrite": 3,
+      "drop": 8
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "8b041d19c02b3a317f96651b7231b3608bd84a3ab6c4c6c99c1cc7fbb1004f8b",
+      "record": "248e1cd9b54692233575a1d6e088c5372bafbac9d2bb15867878e659dc57f6ae",
+      "annotated": "e34dba23f4bafb3fcbedc7665796339788b1f632656f2fc9f1e36a2dfcb71a59"
+    }
+  },
+  {
+    "id": "tcl-port",
+    "title": "Port a Tcl application to Python",
+    "area": "Refactoring",
+    "language": "Python",
+    "turns": 26,
+    "blocks": 27,
+    "segments": 2,
+    "edit_turns": [
+      24,
+      26
+    ],
+    "operations": {
+      "rewrite": 18,
+      "drop": 5
+    },
+    "triggers": [
+      "hard",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "b41f4ba18bdac597311e65a7624e3256bdacc92b8a3485ffa0d000e65e2e0b5a",
+      "record": "4708a7a8122e85fefce3f6de8958f16e8bf11cd3f87bdfbf369bde9d0d9c4b02",
+      "annotated": "10e863cbf0850ffe7bcad79113eea0dc921be4693130a329f2ac8fa5ce11873a"
+    }
+  },
+  {
+    "id": "dashboard",
+    "title": "Migrate a GTK dashboard",
+    "area": "Refactoring",
+    "language": "C",
+    "turns": 24,
+    "blocks": 25,
+    "segments": 2,
+    "edit_turns": [
+      17,
+      24
+    ],
+    "operations": {
+      "rewrite": 18,
+      "drop": 1
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "c9571219537abffb37d0c9aaf95b1920240be4c2b7968fe2a752b34993b8488e",
+      "record": "a0b28c32964efb2f089e160031f301127f7def43133e2939cc4edbae222e61cb",
+      "annotated": "a1ff0376af650b767f7f5f4050d55873054de780bcc8a9a6c23c47c25268a2ee"
+    }
+  },
+  {
+    "id": "search",
+    "title": "Restore search engine behavior",
+    "area": "Debugging",
+    "language": "Python",
+    "turns": 18,
+    "blocks": 19,
+    "segments": 2,
+    "edit_turns": [
+      12,
+      18
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 3
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "4f44a4e96916b8aa3bbab88c9fc7ce592b75333d1fcd845cce7c3b392359b6b7",
+      "record": "4e3fb409f91d570655ae34c9f82bbc4baf74d37fabd770934ca9441262fd3f60",
+      "annotated": "b03d2610561bd5036923713495491626cc745408cdfc3b1b7ddf5b302601c961"
+    }
+  },
+  {
+    "id": "snapshots",
+    "title": "Build command-line tools for filesystem snapshots",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 16,
+    "blocks": 17,
+    "segments": 3,
+    "edit_turns": [
+      10,
+      14
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 1
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "61fdfba3d75e08088fa508d718d863c484afbf4d5134dfe57bf357d61dab2dde",
+      "record": "656bfb000298a556343f13ff2a5de1fe630fd54b5def3294f106b63d015d49f7",
+      "annotated": "72b356e04ff7a396236300a1eb25215f05a9de56b473078c951c40b251e49f60"
+    }
+  },
+  {
+    "id": "make-targets",
+    "title": "Build targets in dependency order",
+    "area": "Tooling",
+    "language": "Python",
+    "turns": 37,
+    "blocks": 38,
+    "segments": 3,
+    "edit_turns": [
+      25,
+      33
+    ],
+    "operations": {
+      "rewrite": 19,
+      "drop": 9
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "558882d15322b82c1c63af48adf936e7da82f7bde7eb0df246fb1ed9948d85e3",
+      "record": "0a208872bc3845e7bc833dcd6154a91d31bf3cfff323d0bc16e9b6d74699d015",
+      "annotated": "1b5a4ada605800bddf48aa29aef84fe0e92eb767b5f9f9461c6aaea1bd420163"
+    }
+  },
+  {
+    "id": "parallel-dataflow",
+    "title": "Match parallel dataflow with sequential execution",
+    "area": "Concurrency",
+    "language": "Python",
+    "turns": 39,
+    "blocks": 40,
+    "segments": 2,
+    "edit_turns": [
+      26,
+      39
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 21
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "949aa67e07b7f3a5add290595ecd6c2b6b0bf3ca491023819b00d1a875e0b11f",
+      "record": "bf9e63f5af83e46b655c401869b0d5be36daa6627c4a6e12b0c3279316e9a77d",
+      "annotated": "d2c21f0d3d05b2848d71133add8530ac2ea3a0bdedd5e23cf0f755de5d2de2ad"
+    }
+  },
+  {
+    "id": "webrtc",
+    "title": "Fix audio on the first WebRTC connection",
+    "area": "Web",
+    "language": "JavaScript",
+    "turns": 18,
+    "blocks": 19,
+    "segments": 2,
+    "edit_turns": [
+      15
+    ],
+    "operations": {
+      "rewrite": 11,
+      "drop": 1
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "5609ac3d5e032f84a310d968825f10301cac336367b46c7d9725c4b576056e6d",
+      "record": "2ef791497fa99adce924a0b3a1e8b48637e00992ca51dda23607a31d80d31b8c",
+      "annotated": "d7d597caa0ce5133416cc4ed7a7912ab712a6428dd25adfff1332e4e0f868321"
+    }
+  },
+  {
+    "id": "dita",
+    "title": "Transform a DITA project into HTML",
+    "area": "Web",
+    "language": "Python",
+    "turns": 11,
+    "blocks": 12,
+    "segments": 2,
+    "edit_turns": [
+      7
+    ],
+    "operations": {
+      "rewrite": 3,
+      "drop": 2
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "cbd76bf041b0ebc2e411541fc57a94c28fbc60f3ecc82b9844e4d77e6b7dcebd",
+      "record": "c8d64566b7e6b8ecc5f5469244023bc55b6abc306a4ba37247a9c562e1c6b9ea",
+      "annotated": "3ebee8f6c1518f6e96d2c8d35f1362f6450198a8a1295f47ad613755da9943ca"
+    }
+  },
+  {
+    "id": "cubemap",
+    "title": "Assemble a panorama from cube faces",
+    "area": "Data",
+    "language": "Python",
+    "turns": 13,
+    "blocks": 14,
+    "segments": 2,
+    "edit_turns": [
+      10
+    ],
+    "operations": {
+      "drop": 1,
+      "rewrite": 3
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "a55ac6e1e3c6a6c63f2d8dc505fcbf5628b53e4cb9eb74c2d7e5dfeef19ad331",
+      "record": "1be82076703824b8803b113eb1c260e88b24aaf18770867d8b543dfacd9e75da",
+      "annotated": "caf1b993ffb347b1480806417d6560d9ca1890cfd0e7d53241bca82f18634c4f"
+    }
+  },
+  {
+    "id": "bytecode",
+    "title": "Repair a bytecode interpreter",
+    "area": "Languages",
+    "language": "C",
+    "turns": 20,
+    "blocks": 21,
+    "segments": 3,
+    "edit_turns": [
+      15,
+      17
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 3
+    },
+    "triggers": [
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "bf46fffef9a7d99b2e33b04afbf07475ad1cfea35044ace4507bdbfeed8befa9",
+      "record": "cc69ebe1ae5c61c5575b40a26e41fd6010ad40fb6ba3c200fa4131d5a6885d95",
+      "annotated": "03ccc8111ed715233f59d49d3fdfcf4ccdca22ab58e083120db5be8ad6c30e0c"
+    }
+  },
+  {
+    "id": "iter-proof",
+    "title": "Prove a property of repeated function application",
+    "area": "Languages",
+    "language": "Coq",
+    "turns": 12,
+    "blocks": 15,
+    "segments": 2,
+    "edit_turns": [
+      11
+    ],
+    "operations": {
+      "rewrite": 3,
+      "drop": 4
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "e9b8c8c794e1c6668bc8b65014049bc320c3e21b734eaace92473f822a7736e8",
+      "record": "0a0617b3c2b5e43d6d95d896960a1e271c7ea88fd732ac309d4d8dad1775ea00",
+      "annotated": "20f36699fb9ad523a41a37352e6e2ef3e5e98ebc174386f9e30acc4783cecac1"
+    }
+  },
+  {
+    "id": "n-body",
+    "title": "Accelerate a direct gravity calculation",
+    "area": "Performance",
+    "language": "Python",
+    "turns": 24,
+    "blocks": 25,
+    "segments": 3,
+    "edit_turns": [
+      17,
+      20
+    ],
+    "operations": {
+      "rewrite": 8,
+      "drop": 4,
+      "append": 1
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "49fb7c20938a6ac409c42973895d327eb237aecacb57fdb8cc2a3134088ee6c9",
+      "record": "6f36bcca31985a1c1fbe1301d5805d5f6c4d52d65f5b4e36f01888ea5f8aca18",
+      "annotated": "1aedf63d36a5a191a8a7a45b15f392d501de0eb3019b94b524735e478ad0d9c5"
+    }
+  },
+  {
+    "id": "wal",
+    "title": "Implement transactions and crash recovery",
+    "area": "Storage",
+    "language": "Python",
+    "turns": 20,
+    "blocks": 21,
+    "segments": 2,
+    "edit_turns": [
+      10
+    ],
+    "operations": {
+      "drop": 5,
+      "rewrite": 3
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "c37a7a92e226876ad3fe9cd563b8d4826d67c3cc227527f3aa7204fbb41ab583",
+      "record": "7685f4493866309e8406fcbf79d8553ecacbcc25fae43be01ca0c352615e8d64",
+      "annotated": "a2f791d7609e4b0a8ed3ea9f1e329bc82912c2276a94f897497fc4b7fab8f5f7"
+    }
+  },
+  {
+    "id": "code-metrics",
+    "title": "Compare two versions of a code metrics analyzer",
+    "area": "Testing",
+    "language": "Python",
+    "turns": 19,
+    "blocks": 20,
+    "segments": 4,
+    "edit_turns": [
+      7,
+      12,
+      14
+    ],
+    "operations": {
+      "rewrite": 8,
+      "append": 1,
+      "drop": 2
+    },
+    "triggers": [
+      "milestone",
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "ac2dc63a8b25527f48828dac4581b7e9a777176600c9a259d38fc8098898ebd3",
+      "record": "0e5415ab794c5a2a9c1ec5daf44398256863d0cf0a6c59e4fe94136c5612d079",
+      "annotated": "4a653b4f9417c6fe5e58d31112400360dca0d69c9da64d8846b310d61921670d"
+    }
+  },
+  {
+    "id": "squad-loader",
+    "title": "Refactor a TypeScript workflow loader",
+    "area": "Refactoring",
+    "language": "TypeScript",
+    "turns": 21,
+    "blocks": 22,
+    "segments": 2,
+    "edit_turns": [
+      19
+    ],
+    "operations": {
+      "append": 1,
+      "drop": 4,
+      "rewrite": 12
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "cbd54d3d791fdc3394c63c7e0a378acc7a395f3567b260cc193ae457dc237b44",
+      "record": "8eeb60c7a4ccf5b1c9271d138b9fb73f41bb936545f28d5d41492e66d4f2f1d3",
+      "annotated": "df5e9a8532d53ef5f37e1370649cddcb07eca8b154ffa3b3178729cc96974343"
+    }
+  },
+  {
+    "id": "parallel-make",
+    "title": "Fix an intermittent failure in parallel builds",
+    "area": "Concurrency",
+    "language": "Bash",
+    "turns": 17,
+    "blocks": 18,
+    "segments": 3,
+    "edit_turns": [
+      10,
+      14
+    ],
+    "operations": {
+      "rewrite": 5,
+      "append": 1,
+      "drop": 3
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "90e956751d3c80baf6be7f73e19ef6280bdc872655223dd244575f5410359570",
+      "record": "c6984c1a42b6145b9e247c732fc7483b97f4eff9b07dc19cbbe09de9fffb8f14",
+      "annotated": "2c479e9f3709f42014c73042c43f200b13ab0e3a86c7d25ea395f65d94d5e036"
+    }
+  },
+  {
+    "id": "pipeline-results",
+    "title": "Find the source of incorrect pipeline output",
+    "area": "Debugging",
+    "language": "Python",
+    "turns": 16,
+    "blocks": 17,
+    "segments": 2,
+    "edit_turns": [
+      12
+    ],
+    "operations": {
+      "rewrite": 5,
+      "drop": 2
+    },
+    "triggers": [
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "fe9de70399e973ea9e8ca47a10434cf486e2b1689c261c6b0422a0ea8a07a07a",
+      "record": "d8ea8f88563fb550df41b60446aabf23a72b584de031bd04362e8c20fd081dd4",
+      "annotated": "246f030312f602e3ed387d7aaedca2a0bc1f6a5f60b0c97495bd3cf97e5f9aca"
+    }
+  },
+  {
+    "id": "mixed-build",
+    "title": "Fix a mixed C and Fortran build",
+    "area": "Tooling",
+    "language": "C",
+    "turns": 17,
+    "blocks": 18,
+    "segments": 3,
+    "edit_turns": [
+      9,
+      13
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 1
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "89342877dcf17bf00aea3d8c9ebcacffe43b4e422f93e21b34521153c4aa8b6b",
+      "record": "259e3fed4cc659dcc60bad7358aabf7894cccac28c78745d6054563212040533",
+      "annotated": "ed7a039aed5f78020f09b3779b978bc9ec9a2480fed285bdb636028cd0071bc4"
+    }
+  },
+  {
+    "id": "expression-vm",
+    "title": "Debug an expression evaluator",
+    "area": "Debugging",
+    "language": "C",
+    "turns": 49,
+    "blocks": 50,
+    "segments": 4,
+    "edit_turns": [
+      35,
+      42,
+      48
+    ],
+    "operations": {
+      "rewrite": 35,
+      "drop": 7
+    },
+    "triggers": [
+      "soft",
+      "soft",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "b801575af5c7fc176dbeee91477f785b4e6836c83ad28b7d49687ff3b183d58a",
+      "record": "153727a53400669117a682da5212407beb2103b618c29cf1469e020ecb21b855",
+      "annotated": "feb796164680a9ecde4dfae26f3ded142ed4b110b6df0d116ae8ab2c9bc4050d"
+    }
+  },
+  {
+    "id": "decisions",
+    "title": "Analyze a decision graph in SQLite",
+    "area": "Storage",
+    "language": "Python",
+    "turns": 15,
+    "blocks": 16,
+    "segments": 3,
+    "edit_turns": [
+      11,
+      14
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 2
+    },
+    "triggers": [
+      "soft",
+      "soft"
+    ],
+    "sha256": {
+      "raw": "aef92c73febae8f28435a8bfebe52e1705f55b14eda13f17477943b045d3747e",
+      "record": "84444004fca21c4213a721c4a10156f9cddf0e8be01e050c83ebd7a62f898922",
+      "annotated": "b3bdf256b44b098b5c16e134345d4a88f1695eda5a9a5e8ff8376391887c0c1c"
+    }
+  },
+  {
+    "id": "raft-processes",
+    "title": "Run a three-process consensus service",
+    "area": "Concurrency",
+    "language": "Python",
+    "turns": 21,
+    "blocks": 22,
+    "segments": 2,
+    "edit_turns": [
+      17
+    ],
+    "operations": {
+      "rewrite": 10,
+      "drop": 5
+    },
+    "triggers": [
+      "soft"
+    ],
+    "sha256": {
+      "raw": "345f91efc018ac61392323d4f752b5c5617f4e8cd57585c1229f467b34479253",
+      "record": "329d333150a5dc324ae69ba0064cea14454c0ec3e97b2f255addf4d37e1075db",
+      "annotated": "290fbdccd6d054f330cadda81c310804b79bfb9aaec5054badef1a0b36266c5f"
+    }
+  },
+  {
+    "id": "menu",
+    "title": "Query a restaurant menu in MySQL",
+    "area": "Storage",
+    "language": "SQL",
+    "turns": 26,
+    "blocks": 27,
+    "segments": 3,
+    "edit_turns": [
+      8,
+      22
+    ],
+    "operations": {
+      "rewrite": 14,
+      "drop": 2
+    },
+    "triggers": [
+      "milestone",
+      "milestone"
+    ],
+    "sha256": {
+      "raw": "65020c0bea95baa53ae81fbb0b2c3400a09b8b9077f3ba2229a8ea62f683d569",
+      "record": "8d2fb53b9a2d48101a90fca45710f0077491c50bffaff6883ac57e038caca0bd",
+      "annotated": "567eebdad33b3829c747d62aea77f5753341e44a301004df77d826d5a5044972"
+    }
+  }
+]

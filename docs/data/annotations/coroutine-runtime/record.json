@@ -1,0 +1,381 @@
+{
+  "id": "coroutine-runtime",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "912f2aa2a4672195c17fad3ad3bb5ac086e317849f2688b3bd5d5fc307c39e60",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The Makefile's build/test behavior was confirmed by turn 2's successful `make test` run (block 3), and every file in this listing was subsequently fetched in full (coro.h at turn 4, test_harness.c at turns 5-8), so this directory listing/Makefile preview is superseded."
+    },
+    {
+      "block": 3,
+      "after_turn": 31,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 30's `make test` (output in block 31, turn 31) shows all 15 tests passing, fully superseding this initial 8/15 failure listing; only the fact that 7 tests originally failed retains navigational value."
+    },
+    {
+      "block": 4,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The header's API semantics were digested into the bug diagnosis by turn 26 and locked in by turn 29's patch; turns 30-32 only compile, test, and summarize, needing none of the header details verbatim."
+    },
+    {
+      "block": 5,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The truncated middle of this cat (the actual test bodies) was re-fetched via sed in blocks 6-8 (turns 6-8), and the visible infrastructure/main sections were never referenced again."
+    },
+    {
+      "block": 6,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test expectations for tests 3-5 were consumed by the five-bug diagnosis completed at turn 26 and by the turn-28 patch; no turn after 28 references these test details."
+    },
+    {
+      "block": 7,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test expectations for tests 6-10 were digested into the bug diagnosis (turn 26) and consumed by the turn-28 patch; the remaining turns only verify and report."
+    },
+    {
+      "block": 8,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test expectations for tests 10-13 were digested into the bug diagnosis (turn 26) and consumed by the turn-28 patch; no later turn references them."
+    },
+    {
+      "block": 9,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The config/list-utility/scheduler-struct section was digested into the analysis (list_remove was used in the turn-28 patch), and turns 30-32 never need these details again."
+    },
+    {
+      "block": 10,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This scheduler/trampoline/stack-allocation exploration implicated no bug and was fully digested before the turn-28 patch; later turns only compile and test."
+    },
+    {
+      "block": 11,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial screen view of sched_run/channel-creation code was superseded by the fuller reads in blocks 13-17 and consumed by the turn-28 patch; no later turn references it."
+    },
+    {
+      "block": 12,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial view of chan_try_recv internals was superseded by block 16/17's fuller reads and consumed by the turn-28 patch; turns 30-32 never reference it."
+    },
+    {
+      "block": 13,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This overlapping view of close/try_send/buffered-send code was superseded by block 17 (turn 17) and block 28's (turn 28) more complete views, and was consumed by the turn-28 patch."
+    },
+    {
+      "block": 14,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These close-wake and try_send fragments were superseded by block 29's full close function (turn 29) and block 28's precise try_send view (turn 28), then consumed by the turn-28 patch."
+    },
+    {
+      "block": 15,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These overlapping chan_try_send fragments were superseded by block 17 (turn 17) and block 28 (turn 28) and consumed by the turn-28 patch."
+    },
+    {
+      "block": 16,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This chan_try_recv view was superseded by block 17's complete 500-650 read at turn 17 and consumed by the turn-28 patch; no later turn references it."
+    },
+    {
+      "block": 17,
+      "after_turn": 30,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Partial read of coro.c lines 500-650 whose details (missing memcpy in unbuffered send, buffered tail/write order) were last needed when the patch script rewriting those exact lines was applied and verified at turn 30; from turn 31 onward the final report cites only the bug conclusions, not the verbatim code, and no later tool call uses line numbers or text from this block (turns 27-29 used their own targeted reads)."
+    },
+    {
+      "block": 18,
+      "after_turn": 24,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This select-tail screen fragment was superseded in full by block 24's complete coro_select read at turn 24."
+    },
+    {
+      "block": 19,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This function line map was used only to navigate the source; it was superseded by block 27's targeted greps (turn 27) and consumed by the turn-28 patch, and no turn after 28 references it."
+    },
+    {
+      "block": 20,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These timer/group fragments were superseded by block 26's full group-function read at turn 26, and the timer code was never implicated in any bug."
+    },
+    {
+      "block": 21,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These select/timer/group fragments were superseded by block 24's complete select read (turn 24) and block 26's full group read (turn 26)."
+    },
+    {
+      "block": 22,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This group_wait/destroy/trace tail was superseded in full by block 26's 848-901 read at turn 26."
+    },
+    {
+      "block": 23,
+      "after_turn": 24,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These select/timer fragments were superseded in full by block 24's complete coro_select read at turn 24."
+    },
+    {
+      "block": 24,
+      "after_turn": 30,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Exploratory read of coro_chan_send/coro_select superseded by the more precise verification reads in turns 27-29 and finally dead when the patch editing those functions passed at turn 30; turn 31's summary references only the select-cleanup bug conclusion, which survives in a gist, and no later command's offsets or arguments come from this block."
+    },
+    {
+      "block": 25,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The group-code tail was superseded by block 26 (turn 26), and the try_send fragment was re-read precisely in block 28 at turn 28 immediately before the patch."
+    },
+    {
+      "block": 26,
+      "after_turn": 30,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Pre-fix view of coro_exit and coro_group_wait (source of the WAIT_NONE vs WAIT_GROUP bug) whose original text was last needed to write/apply the fix at turn 30; the turn-30 final report cites only the fix conclusion, and later turns contain no reads or cross-checks against this block's exact text."
+    },
+    {
+      "block": 27,
+      "after_turn": 29,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These line-number greps existed solely to target the turn-28 patch, which consumed them; turns 30-32 never reference these line numbers."
+    },
+    {
+      "block": 28,
+      "after_turn": 30,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Line-number verification reads taken immediately before patching were consumed by writing/applying the Python fix script in turn 30, which is the last edit of coro.c; the passing test run at turn 31 and the final report need neither the old text nor these line offsets, so only the state 'bug locations confirmed' needs to survive as a gist."
+    },
+    {
+      "block": 29,
+      "after_turn": 30,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Final pre-patch look at coro_chan_close and select cleanup that served as the last cross-check for the fixes applied and verified at turn 30 (tests pass at turn 31); after the edit no turn needs the pre-fix verbatim code, and the final report only restates the completed=true→false conclusion, which a gist preserves."
+    },
+    {
+      "block": 30,
+      "after_turn": 30,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure operation acknowledgement: the echoed script duplicates Turn 29 verbatim and the only new information is 'All fixes applied successfully', which is immediately confirmed by block 31's passing test run."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 21,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial listing of /app/coro_runtime: contains only Makefile, coro.c (924 lines), coro.h, test_harness.c (815 lines). Makefile: CC=gcc, CFLAGS=-Wall -Wextra -g -O0 -std=c11, target test_runner built from coro.c + test_harness.c; `make test` builds and runs ./test_runner; `make clean` removes test_runner, test_results.txt, /tmp/coro_test_trace.csv."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "test_harness.c (815 lines): comprehensive suite of 15 tests, each returning 0 on success / nonzero on failure. Infrastructure: results are written to /app/coro_runtime/test_results.txt as \"PASS <name>\" or \"FAIL <name>: <reason>\"; a SIGSEGV/SIGBUS during a test is caught and reported as \"CRASHED (SIGSEGV/SIGBUS)\" without aborting the run; prints \"SUMMARY: <passed>/<total> passed\" and the binary returns nonzero if any test failed. Specific test bodies (buffered channel, select, channel close, task groups, select_cleanup, buffered_ordering, group_failures, etc.) were inspected via targeted sed reads and those excerpts remain available."
+        }
+      ],
+      "reminder": "soft",
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    },
+    {
+      "turn": 24,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Looking at what's in context, there isn't much worth clearing out yet, so I'll keep going."
+    },
+    {
+      "turn": 29,
+      "trigger": "soft",
+      "edits": []
+    },
+    {
+      "turn": 30,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "append",
+          "text": "Consolidated diagnosis of pre-patch coro.c (the authoritative current code is the patched /app/coro_runtime/coro.c — re-read it for exact lines; pre-patch line numbers below shifted slightly after the turn-28 patch inserted code). Five bugs were diagnosed and fixed by the applied patch: (1) unbuffered chan_try_send set w->completed = true without copying data — fixed by inserting memcpy(w->data, data, chan->elem_size) before completion (pre-patch line ~504); (2) buffered chan_try_send advanced chan->buf_tail BEFORE writing data to the old tail slot (pre-patch lines 539-541) — fixed to memcpy first, then increment tail/buf_count; (3) coro_chan_close (line 459) woke all blocked receivers and senders marking them completed, but close signaling to blocked receivers was broken — a close-signaling fix was included in the patch; (4) coro_group_wait blocked the parent with wait_reason = WAIT_NONE instead of WAIT_GROUP, so coro_exit's wake-parent check (parent->state == CORO_BLOCKED && parent->wait_reason == WAIT_GROUP) never fired — fixed to set WAIT_GROUP (pre-patch grep confirmed WAIT_GROUP was only ever read, at lines 203/326, never assigned); (5) coro_select freed its waiters array without removing non-winning waiters from the channel wait queues, leaving dangling list links — fixed by adding a loop that list_remove()s every waiter with !completed before free(waiters).\n\nStructural facts from the exploration: config constants CORO_STACK_SIZE = 64 KiB, CORO_GUARD_SIZE = 4096, CORO_MAX_TASKS = 1024, CORO_MAX_TRACE = 8192; stacks allocated via mmap with a PROT_NONE guard page; scheduler dispatches via swapcontext between g_task_contexts[idx] and sched->main_ctx, idx found by scanning sched->all_tasks. coro_chan_create calloc's the ring buffer (buf_head/buf_tail/buf_count) and inits send_waiters/recv_waiters lists. chan_try_send / chan_try_recv return 1 = success, 0 = would block, -1 = closed. coro_chan_send/recv park a coro_waiter_t {task, data, is_send, completed, select_idx} on the channel's waiter list and swap to the scheduler. coro_chan_recv returns -1 if chan->closed && !waiter.completed. coro_select resumes, picks the first completed waiter as winner, sets cases[i].ok = true, then clears self->select_waiters/select_count and frees the waiters array. coro_sleep_us inserts a timer into a deadline-sorted list and blocks with WAIT_TIMER. coro_exit marks the task dead, decrements group pending, increments group failed on nonzero exit code, and wakes a WAIT_GROUP parent when pending hits 0. coro_group_wait returns grp->failed; coro_group_destroy just free(grp). Pre-patch grep: w->completed = true appeared at 8 sites (469, 482, 504, 524, 557, 584, 603, 637)."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "drop",
+          "block": 16
+        },
+        {
+          "op": "drop",
+          "block": 18
+        },
+        {
+          "op": "drop",
+          "block": 20
+        },
+        {
+          "op": "drop",
+          "block": 21
+        },
+        {
+          "op": "drop",
+          "block": 22
+        },
+        {
+          "op": "drop",
+          "block": 23
+        },
+        {
+          "op": "drop",
+          "block": 25
+        },
+        {
+          "op": "drop",
+          "block": 27
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "coro.h (full file on disk at /app/coro_runtime/coro.h — re-read it when exact signatures/types are needed). API surface: scheduler lifecycle (coro_sched_create/destroy/run), coro_spawn(sched, name, func, arg), cooperative yield, CSP-style unbuffered and buffered channels (coro_chan_create(sched, capacity, elem_size) / destroy / send / recv / close), select multiplexing via coro_select(cases, ncases, has_default) with coro_select_case_t fields op (CORO_SELECT_SEND / CORO_SELECT_RECV), chan, data, ok; structured concurrency via coro_group_create / coro_group_spawn / coro_group_wait / coro_group_destroy; timer-based wakeups; tracing (coro_trace_enable/disable); internal coro_get_sched exposed for testing."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "test_harness.c excerpt (lines ~130-300): end of t2 unbuffered test — expects r == 0 and t2_received == 42. t3 buffered_channel: producer sends values into a buffered channel; failure returned code 2 pre-fix. t5 select_basic: two channels; a sender delivers 99 on ch1; selector runs coro_select over 2 RECV cases; test returns 1 if coro_sched_run != 0, 2 if t5_selected_case != 1, 3 if t5_received_val != 99."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "test_harness.c excerpt (lines ~300-500): t6 select_default — coro_select on an empty unbuffered channel with has_default = true must return -1 (t6_result), otherwise return 2. t10 select_cleanup: t10_selector does coro_select on RECV from t10_ch1 and t10_ch2; t10_sender1 sends 100 on ch1; after select the selector does a normal send of 200 on t10_ch2 — if select left a dangling waiter on ch2 this crashes or misbehaves."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "test_harness.c excerpt (lines ~500-650): test_select_cleanup spawns selector, sender1 and t10_phase2_recv (which yields 5 times then coro_chan_recv on ch2, setting t10_phase2_ok = 1 if it receives 200). t13 group_failures: parent creates a group and spawns good1, bad1, good2, bad2 (good children exit 0, bad children exit nonzero); t13_fail_count = coro_group_wait(grp) must equal 2 (returns 2 if not); test returns 1 if coro_sched_run != 0."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "Pre-patch function map of coro.c (line numbers were measured before the turn-28 patch inserted lines, so they are shifted by a few lines now; use grep to re-locate): coro_exit 310, coro_chan_close 459, coro_chan_send 652, coro_chan_recv 690, coro_select 727, coro_group_create 848, coro_group_spawn 862, coro_group_wait 877, coro_group_destroy 901."
+        }
+      ],
+      "note": "The bug-hunting phase is finished — all five fixes are now applied — so I've consolidated the pre-fix code exploration into a single diagnosis note and condensed the test-harness excerpts down to what each failing test expects. I'm keeping the bug locations and fix descriptions, and moving on to verification."
+    },
+    {
+      "turn": 32,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Initial (pre-fix) `make test` run: compiled cleanly, 8/15 passed. Failures: buffered_channel (error 2), select_basic (error 3), channel_close (error 2), task_group (error 1, deadlock: 1 alive task, none runnable), select_cleanup (error 1, deadlock), buffered_ordering (error 2), group_failures (error 1, deadlock). All of these were subsequently fixed; the latest run shows 15/15."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Pre-patch excerpt of chan_try_send in coro.c: unbuffered path popped a waiting receiver and set w->completed = true (originally without copying the data); buffered path memcpy'd w->data into chan->buffer at the tail slot, advanced buf_tail/buf_count, and readied the waiter's task. Superseded — the patched code on disk at /app/coro_runtime/coro.c is authoritative; re-read it if exact lines are needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 24,
+          "text": "Pre-patch excerpts of coro_chan_send (blocking path: builds coro_waiter_t on the task's stack with is_send/select_idx = -1, enqueues, sets CORO_BLOCKED and swaps to the scheduler main context) and coro_select's resume path (winner = first waiter with completed set, sets cases[i].ok = true, frees the waiters array and clears self->select_waiters/select_count). Superseded by the patched coro.c on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 26,
+          "text": "Pre-patch excerpts of coro_exit and group functions: coro_exit marks the task CORO_DEAD, records exit_code, decrements alive_count, decrements group->pending, increments group->failed on nonzero code, and wakes a WAIT_GROUP parent when pending reaches 0; coro_group_wait sets grp->parent = self, returns grp->failed immediately if pending == 0, otherwise blocks and returns grp->failed on resume; coro_group_destroy frees the group. Superseded — current code is on disk in /app/coro_runtime/coro.c."
+        },
+        {
+          "op": "rewrite",
+          "block": 28,
+          "text": "Pre-patch verification reads confirming the buffered-send ordering bug: in the old code chan->buf_tail was incremented and buf_count incremented BEFORE the memcpy wrote the element at the (now stale) tail slot. Also re-confirmed the unbuffered path lacked the data copy. Both were fixed by the applied patch; the authoritative code is the patched coro.c on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 29,
+          "text": "Pre-patch excerpts of coro_chan_close (sets closed = true and wakes all blocked receivers and senders by setting w->completed = true and readying their tasks) and coro_select's tail (winner selection, free(waiters), and — pre-patch — no removal of non-winning waiters from channel queues, which caused the select_cleanup deadlock). Superseded by the patched coro.c on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 30,
+          "text": "Turn-28 patch step: a python3 script applied the five diagnosed bug fixes to /app/coro_runtime/coro.c via line-index edits — inserted memcpy(w->data, data, chan->elem_size) before completion in unbuffered chan_try_send, reordered the buffered send to memcpy before advancing buf_tail/buf_count, added channel-close and related fixes, and inserted removal of non-completed (non-winning) select waiters from channel queues before free(waiters). Output: \"All fixes applied successfully\". Confirmed working by the subsequent 15/15 test run."
+        }
+      ],
+      "note": "All 15 tests now pass, so the debugging phase is complete. I've condensed the pre-patch code excerpts, the initial failing test run, and the patch-application log into brief notes of their conclusions, keeping the diagnosis summary and the passing test result intact. Nothing remains but the final completion confirmation."
+    }
+  ]
+}

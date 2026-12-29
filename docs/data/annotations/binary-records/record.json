@@ -1,0 +1,231 @@
+{
+  "id": "binary-records",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "3eda339acb122994e7ca0fe86a22dcfc41a2f82f265d9f40b7ca939ddf885042",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 rewrote recparser_module.c fully implementing the FORMAT.md spec, and turn 13 confirmed the build and module work; the verbatim format spec, setup.py content, and file listing are no longer needed, only the note that the format is little-endian with a 16-byte header and 30-byte sensor payloads."
+    },
+    {
+      "block": 3,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 6,
+        "kind": "rewrite"
+      },
+      "guard": "literal",
+      "reused": [
+        "1700000000"
+      ],
+      "visible_reuse": [
+        "1700000000"
+      ],
+      "cause": "Turn 6 (Turn 6) replaced the entire original C source with a corrected rewrite on disk; the original source's verbatim content is superseded, leaving only the trace that the original contained the endianness/padding/pool bugs."
+    },
+    {
+      "block": 4,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's full rewrite of recparser_module.c superseded this section view of the original source (parse_records with swap calls and sizeof(SensorRecord) advance); only the located-bug trace is needed."
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's full rewrite of recparser_module.c superseded this section view of the original file-reading/header-validation code; only the trace that the header path was reviewed is needed."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's rewrite eliminated the struct-memcpy path entirely, consuming the sizeof(SensorRecord)=32 vs 30-byte-payload diagnostic; only that conclusion needs to remain."
+    },
+    {
+      "block": 7,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16 rewrote the entire file again with the pool-allocator fix, superseding this first rewritten version in full; the current source on disk is the authoritative version."
+    },
+    {
+      "block": 8,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13 imported the module and self_test returned True, resolving the silent-build confusion; only the conclusion that the .so existed and the build succeeds silently needs to remain."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 13 confirmed the module builds and works; this rm/rebuild probe produced no output and no lasting information beyond what turn 13 locked in."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 13 confirmed the module imports and self_test passes; the exit-code/distutils/.so checks here are pure operation acknowledgements fully superseded by that confirmation."
+    },
+    {
+      "block": 11,
+      "after_turn": 13,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 13 confirmed the module works despite the silent build; this --verbose probe produced no output and no adopted conclusion."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 13 confirmed the module imports and works; these python-version/sysconfig/exec probes were a dead-end debugging branch with no adopted conclusion."
+    },
+    {
+      "block": 13,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 18 re-ran self_test and parse_file successfully on the final build (block 18), superseding this earlier confirmation and its timestamp details."
+    },
+    {
+      "block": 14,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16 fixed the pool-allocator overflow that caused this malloc crash; the verbatim crash/output details are superseded, leaving only the trace that parse_file initially crashed with heap corruption."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 15's corrected header-parsing script (block 16) superseded the failed struct.unpack, and xxd being absent is irrelevant; nothing from this block was adopted."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16 used these header numbers (150 records, 4800-byte ParsedRecord array vs 4096-byte pool block) to design the pool fix; only that conclusion needs to remain."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17 built this final source cleanly and turns 18-22 only ran build/test/validation commands; the verbatim source lives on disk, so only the note that the final version (no swaps, field-wise memcpy, dynamic-capacity pool) was written needs to remain."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Diagnostic read of the original recparser_module.c (487 lines; the original is preserved at /app/recparser/recparser_module.c.bak). Confirmed the CRC32 implementation is the standard little-endian variant (table built with polynomial 0xEDB88320, compute_crc32 starts at 0xFFFFFFFF and processes bytes LSB-first) and looks correct — no changes needed there. parse_file(input_path, output_path) reads the entire file into memory before validating the header. The bugs were isolated to the record-decoding path, not the CRC or file-reading logic."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Continued diagnostic read of the original parse_file flow: it validates file_size >= 16 and the header fields, verifies the CRC32 computed over all bytes after the header against header.crc32, creates a memory pool, then calls parse_records(file_data + header.header_size, file_size - header.header_size, header.num_records, pool, &records, &count) and opens output_path for JSON output. This overall flow was sound and was retained in the corrected rewrite; the defects were in parse_records itself (spurious big-endian byte swapping, struct-padding overread, wrong offset advance)."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Struct-size probe on this Linux x86_64 system: the original SensorRecord definition (double timestamp; uint8_t sensor_id; uint8_t padding; float temperature, pressure, humidity; uint32_t status_flags, sequence) has sizeof = 32 bytes, while the on-wire record is packed at 30 bytes (8+1+1+4+4+4+4+4). This padding overread was one of the three confirmed root causes; the corrected rewrite decodes the packed 30-byte layout explicitly."
+        }
+      ],
+      "note": "The root-cause diagnosis phase is complete and the corrected recparser_module.c has been written and compiled, so I've condensed the old-source inspection reads and the struct-size probe into short notes keeping the key findings, and I'm moving on to functional testing."
+    },
+    {
+      "turn": 17,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app contains data/telemetry.bin, data/FORMAT.md, recparser/setup.py, recparser/recparser_module.c. FORMAT.md (full record-layout table can be re-read at /app/data/FORMAT.md) defines a 16-byte file header: offset 0 magic `TELE` (char[4]), offset 4 version uint16 (currently 2), offset 6 header size uint16 (16), offset 8 number of records uint32, offset 12 CRC32 uint32. All fields little-endian; records packed consecutively with no padding; CRC32 computed over all bytes after the header to EOF; status flags: bit 0 = sensor OK, bit 1 = battery low, bit 2 = calibrated; sequence numbers monotonically increasing from 0. setup.py builds extension 'recparser' from recparser_module.c via distutils with extra_compile_args=['-O2']."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Full listing of the original recparser_module.c (pre-fix). Historical only: the original is preserved on disk at /app/recparser/recparser_module.c.bak, and the working file has since been replaced by a corrected rewrite. Key original findings (CRC32 little-endian implementation correct, parse_file flow sound, defects in parse_records) are recorded in the earlier diagnostic notes."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "First corrected rewrite of recparser_module.c was written via heredoc and built with `python setup.py build_ext --inplace` (silent). This version was later superseded by a second rewrite after parse_file crashed with a malloc error; the current source lives on disk at /app/recparser/recparser_module.c."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Build verification: `python3 setup.py build_ext --inplace` exits 0 and produces no output (success is silent); `from distutils.core import setup, Extension` imports fine; the built extension is recparser.cpython-311-x86_64-linux-gnu.so."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Environment probe: Python 3.11.15 (main, Mar 16 2026, GCC 14.2.0); sysconfig INCLUDEPY=/usr/local/include/python3.11, LDLIBRARY=libpython3.11.so. Running setup.py via exec with sys.argv = ['setup.py','build_ext','--inplace'] was also silent (build succeeds without output)."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "First functional test: `recparser.parse_file('/app/data/telemetry.bin', '/app/output.json')` crashed with `malloc(): invalid size (unsorted)` / `Aborted (core dumped)`, and /app/output.json was left empty. This happened with the first corrected rewrite; a second rewrite of the source has since been written and rebuilt."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Diagnostic attempts: `xxd` is not installed on this system. An initial Python struct header probe failed with `ValueError: too many values to unpack (expected 4)`; superseded by the successful header probe that followed."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Successful header probe of /app/data/telemetry.bin: Magic b'TELE', Version 2, Header size 16, Num records 150, CRC32 0xAB620921, File size 5116, Data size 5100, bytes per record '(with preamble)' = 34.0, ParsedRecord array needed = 150 * 32 = 4800 bytes, pool block size 4096. This 34-byte actual record stride (vs. the 30 bytes of raw fields) was the key clue for the second rewrite."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The debugging work has piled up a lot of terminal output, so I condensed the old source listings, build attempts, and diagnostics into brief notes — keeping the binary format facts, the malloc crash symptom, and the header-probe numbers — and removed the redundant rebuild runs. The current state of the fix is untouched and I'm continuing."
+    },
+    {
+      "turn": 19,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Second (current) rewrite of /app/recparser/recparser_module.c was written via a `cat > ... << 'ENDOFFILE'` heredoc (full current source is on disk at that path). This rewrite fixed the pool-allocator heap-overflow bug found in the first rewrite. It was then rebuilt from scratch with `rm -rf build/ *.so && python3 setup.py build_ext --inplace`, which exited 0 (EXIT: 0)."
+        },
+        {
+          "op": "drop",
+          "block": 13
+        }
+      ],
+      "note": "The heap-overflow fix is confirmed working, so I've collapsed the bulky heredoc that wrote the corrected C source and the superseded earlier build check into brief notes — the full corrected source remains on disk at /app/recparser/recparser_module.c, and the passing verification outputs are kept intact. Now moving on to final verification."
+    }
+  ]
+}

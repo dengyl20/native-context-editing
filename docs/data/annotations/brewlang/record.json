@@ -1,0 +1,159 @@
+{
+  "id": "brewlang",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "c8fed78bc3a819d7cf81456df3e427e124030e0aa3ae447b879d8bddc71699cb",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The full spec.md was re-read verbatim at turn 8 (block 9, and identically in blocks 3 and 5 before that), so this first spec read's details are superseded in full by block 9; only 'spec located and its content captured later' needs to remain."
+    },
+    {
+      "block": 3,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's full re-read (block 9) reproduced the entire spec and all actual recipe files, superseding this block's spec copy; the five .brew 'No such file' errors were dead ends already corrected by block 4's directory listing at turn 4."
+    },
+    {
+      "block": 4,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This directory listing only pointed the way to the .recipe and data files, and turn 8 (block 9) fetched the full contents of every file it listed, superseding it in full."
+    },
+    {
+      "block": 5,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 (block 9) re-read spec.md in full verbatim, superseding this identical spec copy; the spec details live on in block 9."
+    },
+    {
+      "block": 6,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Its listing information (recipe/data filenames, no interpreter) was consumed by turn 6's decision to write the interpreter, and the file listings are superseded by block 9's full content reads at turn 9."
+    },
+    {
+      "block": 7,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's revised interpreter (block 10) ran all 5 recipes successfully, superseding this failed first attempt; only the fact that the first attempt failed on path resolution needs to remain."
+    },
+    {
+      "block": 8,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 (block 9) re-read recipe 01 in full along with all other recipes and the complete spec, superseding this partial preview in full."
+    },
+    {
+      "block": 11,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13 (block 14) re-catted all 8 output files in full verbatim, superseding this first full output dump; the conclusion 'all outputs produced and look correct' is retained."
+    },
+    {
+      "block": 12,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13's full content re-verification (block 14) superseded this ls/wc existence-and-line-count check, which had already served its purpose of confirming all 8 files exist."
+    },
+    {
+      "block": 13,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This head -2 preview of all outputs was superseded in full by block 14's complete re-cat of every output file in the same turn's command batch."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure grader-confirmation prompt with zero information increment; it was consumed by turn 15's response and no later text needs it."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 11,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 2
+        },
+        {
+          "op": "drop",
+          "block": 3
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Directory layout confirmed: /app/recipes/ contains 01_spirits.recipe (207B), 02_playlist.recipe (459B), 03_potency.recipe (274B), 04_conditional.recipe (333B), 05_blend_final.recipe (1817B). /app/data/ contains ingredients.csv (475B), pairings.csv (289B), tracks.csv (608B). /app/ contains data/, output/, recipes/, and spec.md (2448B). Recipe files use the .recipe extension (not .brew)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Duplicate read of /app/spec.md; the complete specification (BrewLang v1.0: POUR, SERVE, FILTER, SORT, TRANSFORM, BLEND, FIFO queues, REPEAT, IF COUNT/SUM, UNIQUE, etc.) is preserved in full in the later combined spec-and-data read, so this copy carries no additional information."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Confirmed there is no existing /app/interpreter.py — the interpreter must be written from scratch. Recipe files are the five .recipe files and data files are ingredients.csv, pairings.csv, tracks.csv (as recorded in the directory-layout note)."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "First inline Python interpreter attempt (heredoc) was superseded by the fixed working version. It failed with: FileNotFoundError: [Errno 2] No such file or directory: 'ingredients.csv' while running 01_spirits.recipe, because POUR paths were not resolved against /app/data. Lesson: relative POUR paths must be resolved via a resolver that tries /app/<path>, then /app/data/<path>, then /app/output/<path> (absolute paths used as-is). The corrected interpreter with resolve_pour() now runs all five recipes successfully."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Recipe 01_spirits.recipe contents (already executed successfully): POUR ingredients.csv INTO stock / FILTER stock WHERE category == spirit / FILTER stock WHERE potency > 39.0 / SORT stock BY potency DESC / SERVE stock TO spirits_top.csv. The accompanying `head -20` of spec.md was a duplicate of the full spec read elsewhere."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The interpreter is now working and all five recipes ran successfully, so I have condensed the earlier exploration and the failed first interpreter attempt into brief notes, keeping the file layout, the recipe contents, and the path-resolution lesson. The full spec, the working interpreter, and the generated outputs are still needed, so I left them untouched."
+    },
+    {
+      "turn": 18,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "drop",
+          "block": 15
+        }
+      ],
+      "reminder": "soft",
+      "note": "The output verification pass is done and the latest full file reads already contain everything needed, so I removed the redundant earlier listings (duplicate CSV dumps, file-size checks, and a stale confirmation prompt) and am keeping the current outputs and pending confirmation intact."
+    },
+    {
+      "turn": 21,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Most of what I'm holding is still in use, so I'll leave it as is and continue."
+    }
+  ]
+}

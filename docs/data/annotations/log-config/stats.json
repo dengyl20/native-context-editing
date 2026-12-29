@@ -1,0 +1,146 @@
+{
+  "decisions": [
+    {
+      "turn": 7,
+      "context": 18309,
+      "before_blocks": 8,
+      "after_blocks": 7,
+      "text_saved": 5263,
+      "changes": [
+        {
+          "address": 2,
+          "before": 1683,
+          "after": 110
+        },
+        {
+          "address": 3,
+          "before": 2559,
+          "after": 155
+        },
+        {
+          "address": 4,
+          "before": 39,
+          "after": 0
+        },
+        {
+          "address": 5,
+          "before": 600,
+          "after": 146
+        },
+        {
+          "address": 6,
+          "before": 1021,
+          "after": 228
+        }
+      ]
+    },
+    {
+      "turn": 13,
+      "context": 19729,
+      "before_blocks": 13,
+      "after_blocks": 13,
+      "text_saved": 3078,
+      "changes": [
+        {
+          "address": 7,
+          "before": 2592,
+          "after": 89
+        },
+        {
+          "address": 8,
+          "before": 125,
+          "after": 114
+        },
+        {
+          "address": 10,
+          "before": 803,
+          "after": 239
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        7
+      ],
+      "tokens": 19153,
+      "supervised": 9411
+    },
+    {
+      "turns": [
+        8,
+        13
+      ],
+      "tokens": 20268,
+      "supervised": 2249
+    },
+    {
+      "turns": [
+        14,
+        14
+      ],
+      "tokens": 16738,
+      "supervised": 36
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      1683,
+      1683
+    ],
+    [
+      4242,
+      4242
+    ],
+    [
+      4281,
+      4281
+    ],
+    [
+      4881,
+      4881
+    ],
+    [
+      5902,
+      5902
+    ],
+    [
+      8494,
+      3231
+    ],
+    [
+      3356,
+      3356
+    ],
+    [
+      4041,
+      4041
+    ],
+    [
+      4844,
+      4844
+    ],
+    [
+      4981,
+      4981
+    ],
+    [
+      7373,
+      7373
+    ],
+    [
+      7873,
+      4795
+    ],
+    [
+      4856,
+      4856
+    ]
+  ]
+}

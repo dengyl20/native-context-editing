@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore 100 coding trajectories, the evidence behind each native context edit and the resulting LongCat training segments.">
+  <title>Annotation · Native Context Editing</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/fonts.css">
+  <link rel="stylesheet" href="static/tokens.css">
+  <link rel="stylesheet" href="static/annotation.css">
+  <script src="static/annotation.js" defer></script>
+</head>
+<body>
+<a href="#reader" class="skip">Skip to the trajectory</a>
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="./"><span class="mark" role="img" aria-label="LongCat"></span><span>NCE</span></a>
+    <nav aria-label="Project">
+      <a href="./">Overview</a><a href="demo.html">Inference</a>
+      <a class="wide" href="https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE">Model</a>
+      <a href="https://github.com/dengyl20/native-context-editing">GitHub ↗</a>
+      <button id="theme" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Native Context Editing <span>/</span> Annotation</p>
+      <h1>From a trace to <em>training data</em></h1>
+      <p class="lead">See which tool results an agent keeps, what it rewrites and how each edit shapes the next training example.</p>
+    </div>
+    <div class="run">
+      <p>Reproduce this example <a href="https://github.com/dengyl20/native-context-editing/blob/main/ANNOTATION.md">Guide ↗</a></p>
+      <button id="copy" title="Copy command" disabled><code id="command">python3 -m nce.annotate</code>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+      </button>
+      <div id="copied" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <p id="message" role="status">Loading the collection…</p>
+  <article id="reader" hidden>
+    <div class="case-top">
+      <div class="case-row">
+        <div class="case-pick">
+          <button class="browse" id="browse" aria-haspopup="dialog">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="11" y="2" width="5" height="5" rx="1"/><rect x="2" y="11" width="5" height="5" rx="1"/><rect x="11" y="11" width="5" height="5" rx="1"/></svg>
+            All <span id="total">100</span> traces
+          </button>
+          <span id="ordinal"></span>
+        </div>
+        <div class="pager">
+          <button id="previous" aria-label="Previous example" title="Previous example">←</button>
+          <button id="next" aria-label="Next example" title="Next example">→</button>
+        </div>
+      </div>
+      <h2 id="case-title"></h2>
+      <div class="case-row meta-line"><div id="meta"></div><button class="link" id="task">Read task <span aria-hidden="true">↗</span></button></div>
+    </div>
+
+    <div class="chart-panel">
+      <div class="case-row chart-label"><span>Observation tokens <button class="info" id="counts" aria-label="How tokens are counted">?</button></span>
+        <span class="legend"><i></i> Removed by edits</span>
+      </div>
+      <div id="chart" role="group" aria-label="Select a turn"></div>
+      <div class="case-row rail">
+        <div class="steppers">
+          <button id="back" aria-label="Previous turn">‹</button>
+          <label for="scrub">Turn <strong id="turn"></strong></label>
+          <input type="range" id="scrub" min="1" step="1" aria-label="Turn number">
+          <button id="forward" aria-label="Next turn">›</button>
+        </div>
+        <div id="jumps" role="group" aria-label="Editing turns"></div>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Annotation stages">
+      <button data-page="raw"><span>01</span> Raw<span class="wide"> trace</span></button>
+      <button data-page="release"><span>02</span> Release<span class="wide"> points</span></button>
+      <button data-page="edits"><span>03</span> <span class="wide">Native edits</span><span class="narrow">Edits</span></button>
+      <button data-page="segments"><span>04</span> Segments</button>
+    </nav>
+    <section id="detail" aria-label="Turn details"></section>
+    <footer class="downloads">
+      <span>Download</span>
+      <a data-file="raw.json">Raw</a><a data-file="record.json">Teacher record</a>
+      <a data-file="annotated.json">Annotated</a><a data-file="segments.jsonl">Segments</a>
+      <a data-file="stats.json">Token counts</a>
+      <a class="all-traces" href="https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip">All 100 · ZIP</a>
+    </footer>
+  </article>
+  <section class="guide">
+    <h2>Annotate your own trace</h2>
+    <div>
+      <p>Start with a conversation in JSON or a batch in JSONL. Each run writes the annotated actions, the audit report and the training segments.</p>
+      <pre>python3 -m nce.annotate session.json --html -o run</pre>
+      <a href="https://github.com/dengyl20/native-context-editing/blob/main/ANNOTATION.md">Input formats and model teachers ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot"><a href="./">Native Context Editing</a><a href="https://arxiv.org/abs/2610.25550">Paper ↗</a></footer>
+
+<dialog id="collection" aria-labelledby="browse-title">
+  <div class="dialog-head"><h2 id="browse-title">Coding trajectories</h2><button class="close" aria-label="Close collection">×</button></div>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search tasks or languages" aria-label="Search tasks or languages">
+    <select id="area" aria-label="Task area"><option value="">All areas</option></select>
+    <select id="operation" aria-label="Edit type"><option value="">All edits</option><option value="append">Append</option><option value="drop">Drop</option><option value="rewrite">Rewrite</option><option value="multiple">Multiple turns</option><option value="hard">Hard reminder</option></select>
+  </div>
+  <p class="list-count" id="found" aria-live="polite"></p>
+  <div id="choices"></div>
+</dialog>
+<dialog id="document" aria-labelledby="doc-title">
+  <div class="dialog-head"><h2 id="doc-title">Task</h2><button class="close" aria-label="Close document">×</button></div>
+  <pre id="doc-body"></pre>
+</dialog>
+</body>
+</html>

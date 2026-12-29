@@ -1,0 +1,102 @@
+{
+  "id": "iter-proof",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "fc0a7192876d31307df5c816ec829820ec77ada831354b565c78e6698c80a350",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 4,
+      "after_turn": 3,
+      "kind": "drop",
+      "stage": "review",
+      "cause": "Trivial `ls` exploratory listing whose only content (existence of Main.v and _CoqProject) was immediately superseded by direct reads/edits of /app/Main.v; no later tool call takes a path or argument from this listing, and the final answer never cites it."
+    },
+    {
+      "block": 5,
+      "after_turn": 4,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 4's edit (replacing only the Admitted proof) consumed this baseline-compile confirmation, and the successful builds at blocks 11/16 later supersede it entirely; the bare 'EXIT OK' acknowledgement carries no further information."
+    },
+    {
+      "block": 6,
+      "after_turn": 5,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure acknowledgement of turn 4's edit; turn 5's compile attempt and turn 7's re-read verify the actual file state, so the ack itself has zero information increment."
+    },
+    {
+      "block": 7,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's edit replaced the failing assembly proof with the corrected 7-goal version, resolving the 'n is already used' error; only the fact that the first attempt failed at line 200 remains relevant."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's edit rewrote this exact region (the proof script at lines 194-201), superseding the snapshot of the broken proof; the theorem statement lines it contained remain fully available in block 2."
+    },
+    {
+      "block": 9,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's reasoning and corrected proof fully digest this goal dump — the conclusion (repeat split yields 7 goals with n already introduced) is transcribed into turn 8's edit rationale and the final summary."
+    },
+    {
+      "block": 10,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure acknowledgement of turn 8's edit; turn 9's compile (block 11) verifies the actual file state, so the ack itself carries nothing worth keeping."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 5,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 11,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Final proof of target_theorem in /app/Main.v (lines 176-201): the theorem statement is unchanged (Part I: forall m n, n < ack m n and ack m n < ack m (S n); Part II: forall m n, ack (S m) n = iter (ack m) (S n) 1 and ack m n <= ack (S m) n; Part III: forall n, ack 1 n = n + 2, ack 2 n = 2 * n + 3, ack 3 n = 2 ^ (n + 3) - 3). Proof body: `repeat split.` then `- exact dom.` `- exact mono_succ.` `- exact block.` `- exact level_mono.` `- intros n. split; [apply ack1 | split; [apply ack2 | apply ack3]].` then `Qed.` — i.e., the whole theorem is discharged by six previously proven lemmas: dom, mono_succ, block, level_mono, ack1, ack2, ack3."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "An earlier compile of Main.v failed with: `File \"./Main.v\", line 200, characters 11-12: Error: n is already used.` This was the goal-splitting issue in the final bullet of the target_theorem proof; it was fixed by restructuring that step to `intros n. split; [apply ack1 | split; [apply ack2 | apply ack3]].`, after which the build succeeded."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Directory listing of /app showed exactly two files: Main.v and _CoqProject (no additional .v files were created)."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        }
+      ],
+      "note": "The proof now compiles, so I've tidied up the intermediate build logs and the earlier failed attempt from this phase, condensing them to the essentials: the final proof script's structure and the lemma names it relies on, plus a note on the one compile error that was diagnosed and fixed. Now moving on to final constraint verification."
+    }
+  ]
+}

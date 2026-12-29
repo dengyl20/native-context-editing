@@ -1,0 +1,286 @@
+{
+  "id": "dashboard",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "a126ba953acbb0fd0225085fb5d6ee0339db767fa2492edf7e9112b990bdfa01",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Every file in this directory inventory was subsequently read during turns 3-10 (blocks 3-10), and Turn 10's grep over the source paths at turn 10 was the last command that relied on this listing; the locating information is superseded in full by the file contents now in context."
+    },
+    {
+      "block": 3,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 15,
+        "kind": "rewrite"
+      },
+      "guard": "literal",
+      "reused": [
+        "10000"
+      ],
+      "visible_reuse": [
+        "10000"
+      ],
+      "cause": "Turn 11 (turn 11) completed the bug diagnosis from these core sources; config_parser.c was rewritten at turn 11 and ring_buffer.c at turn 15, while stats_engine.c and serializer.c required no changes (their suites passed in every run), so the original source details were superseded by the rewritten files on disk."
+    },
+    {
+      "block": 4,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 17,
+        "kind": "rewrite"
+      },
+      "guard": "literal",
+      "reused": [
+        "10000"
+      ],
+      "visible_reuse": [
+        "10000"
+      ],
+      "cause": "Turn 17 (turn 17) rewrote renderer.h/.c, dashboard_window.h/.c and main.c for the GTK4 drawing model and application lifecycle, superseding the original GTK2 sources; the verify.sh/check_binary.py behavior had already been distilled into the migration plan."
+    },
+    {
+      "block": 5,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 15,
+        "kind": "rewrite"
+      },
+      "guard": "literal",
+      "reused": [
+        "10000",
+        "1000000"
+      ],
+      "visible_reuse": [
+        "10000",
+        "1000000"
+      ],
+      "cause": "The test expectations shown here were consumed by the config parser fix (turn 11) and the ring buffer fix (turn 15, guided by the fuller re-read in block 15); stats_engine.c needed no changes, and the mock data files are read at runtime by --validate, so no verbatim detail was needed afterward."
+    },
+    {
+      "block": 6,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17 (turn 17) wrote main.c's headless validate path using the serializer_write signature from this header; the signature was consumed and the header itself remains on disk unchanged."
+    },
+    {
+      "block": 7,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21 (turn 21) rewrote metrics_collector.c in full (cyclic mock reads plus strictly increasing timestamps), superseding the original implementation shown in this partial view."
+    },
+    {
+      "block": 8,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Turn 10's comprehensive re-read and issue analysis digested this partial view of test_stats_engine.c, and the stats engine was never edited (only config_parser, ring_buffer, metrics_collector, renderer, dashboard_window, main were changed), so no later edit needs the original test text; the final summary at turns 23-24 cites only the conclusion that tests pass, not the verbatim test bodies."
+    },
+    {
+      "block": 9,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The ring-buffer test tail was superseded by the targeted full re-read at turn 15 (which drove the get_range fix), and the dashboard.conf/README orientation content was last referenced literally around turn 21 (validation-mode paths/values); after turn 21 all work relies on the already-written code and the verify.sh output, and the final summary quotes none of this block verbatim."
+    },
+    {
+      "block": 10,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The test-file heads were superseded by the targeted full re-read at turn 15, and the metrics_collector.h head had to be checked against the original text when turn 17 rewrote it (gtk/gtk.h -> glib.h), which was verified by the successful GTK4 build at turn 18; from turn 19 on only already-written files and test output are used, and the final summary cites conclusions only."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 (turn 11) diagnosed the config parser failures from this run and immediately rewrote config_parser.c; block 12 (turn 12) confirmed the fix with all config tests passing, superseding this failing-run output."
+    },
+    {
+      "block": 12,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The rewritten config_parser.c was already persisted to disk (the heredoc echo was consumed), and turn 14's tee capture (block 14) recorded the complete test output, superseding this partial view of the same run."
+    },
+    {
+      "block": 13,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 14's tee capture (block 14) recorded the complete failing test output including the scrolled-off ring buffer results, fully superseding this partial screen view."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15 (turn 15) used these test expectations (oldest-first ordering, strictly monotonic timestamps after wrap) to write the ring buffer fix; from then on make test enforces them, so the verbatim expectations were no longer needed."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This run confirmed the ring buffer fix with all 41 tests passing, a conclusion restated by the later full runs in blocks 20 and 23; the per-line PASS details were not needed again."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17 (turn 17) rewrote metrics_collector.h to include glib.h instead of gtk/gtk.h, resolving the only core-library GTK include found by this grep; verify.sh re-checks this constraint, so the hit list is superseded."
+    },
+    {
+      "block": 18,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The rewritten main.c was persisted to disk, and turn 19's gtk4 build compiled it successfully, so the heredoc echo no longer needs verbatim retention."
+    },
+    {
+      "block": 19,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 19 (turn 19) noted the successful build and its single unused-function warning; the turn-20 rewrite of metrics_collector.c removed that function and subsequent rebuilds superseded this compile output."
+    },
+    {
+      "block": 21,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21 (turn 21) diagnosed the non-monotonic timestamp failure from this output and rewrote metrics_collector.c; block 22 (turn 22) showed the binary check passing, superseding the failure details."
+    },
+    {
+      "block": 23,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Turn 23 at turn 23 digested this verify.sh log into the six-check pass conclusion; turns 24's confirmation and the final state cite only that conclusion (all checks passed), never the verbatim PASS/OK lines, and no further commands depend on the log text."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 17,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial project exploration: /app/dashboard contains Makefile, README.md, dashboard.conf, src/ with .c/.h pairs for metrics_collector, dashboard_window, renderer, serializer, stats_engine, config_parser, ring_buffer, plus main.c; tests/ contains test_serializer.c, test_ring_buffer.c, run_tests.sh and test_data/ (mock_mem.txt, valid.conf, malformed.conf, plus other test files truncated in output). Outside the project: /app/verify.sh, /app/check_binary.py, /app/.protected_checksums."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Tail of tests/test_stats_engine.c: main() runs test_moving_average_simple, test_moving_average_single, test_moving_average_empty, test_percentile_median, test_percentile_p95, test_percentile_p99, test_percentile_single, test_stats_compute_basic, test_stats_compute_empty, test_stats_finite_values, test_stats_percentile_order; prints summary line 'Stats Engine: %d passed, %d failed (out of 12)'."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Pre-fix test run: Stats Engine 16 passed / 0 failed, Serializer 11 passed / 0 failed, but Config Parser failed 3 assertions: 'valid: interval 500 (line 30)', 'valid: width 640 (line 31)', 'legacy: display 64 (line 38)'. Defaults (interval 1000, width 800), legacy parse, and malformed-handling assertions passed. make test exited with error ('2 test suite(s) failed')."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Rewrote src/config_parser.c via heredoc. Visible content: config_set_defaults sets update_interval_ms=1000, ring_buffer_display_count=32, title 'System Dashboard' (nul-terminated via strncpy), window_width=800, window_height=600, show_load_avg=TRUE, mock_dir empty; config_get_title returns config->title (rest of file truncated in output). Post-rewrite test output: Config Parser 9 passed, 0 failed — interval 500, width 640, and legacy display 64 now pass — but at this point 1 test suite (ring buffer) still failed."
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Tail of tests/test_ring_buffer.c: test_full_buffer_wrap_ordering pushes RING_BUFFER_CAPACITY+20 samples (cpu_usage = i*1.0, timestamp = 3000+i), then expects ring_buffer_get_range(&rb, out, RING_BUFFER_CAPACITY) to return 64, with out[0].cpu_usage == 20.0 (oldest surviving sample) and strictly monotonic timestamps after wrap. main() runs: test_init, test_push_one, test_push_multiple, test_get_range_basic, test_get_range_partial, test_overflow, test_clear, test_full_buffer_ordering, test_full_buffer_wrap_ordering; summary line 'Ring Buffer: %d passed, %d failed (out of 15)'."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Final make test result after all core fixes: every suite passes — Ring Buffer suite passes, Stats Engine 16 passed / 0 failed, Serializer 11 passed / 0 failed, Config Parser 9 passed / 0 failed; output ends with '=== All tests passed ==='. Core library bug-fixing phase is complete; next phase is the GTK4 UI migration."
+        }
+      ],
+      "note": "The core library bug-fixing phase is complete, so I have compressed the intermediate test runs and file listings from that phase into short summaries — keeping the key facts: what was broken (config parser value handling, ring buffer wrap ordering), what was changed, and the final all-tests-pass result. The original source listings needed for the GTK4 migration are left untouched, and I am continuing with the UI migration."
+    },
+    {
+      "turn": 24,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Makefile dump (output truncated): CC=gcc, CFLAGS='-Wall -Wextra -g -O0'; GTK2/GTK4/GLIB/CAIRO flags via pkg-config; CORE_SRC = src/ring_buffer.c src/stats_engine.c src/metrics_collector.c src/serializer.c src/config_parser.c; UI_SRC = src/renderer.c src/dashboard_window.c src/main.c; targets include gtk2, gtk4 (rest truncated). Also src/config_parser.c parse loop: recognized keys are update_interval, display_count (→ ring_buffer_display_count via atoi), title, width, height, show_load_avg (true/'1'), mock_dir (strncpy); ends with g_strfreev(lines); return TRUE."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "src/renderer.h defines RendererContext {RingBuffer *ring_buffer; StatsResult *stats; int width, height;} plus renderer_init(ctx, rb, stats) and renderer_draw(GtkWidget*, cairo_t*, gpointer); renderer.c body truncated. /app/check_binary.py verifies: magic bytes, version, entry count, all entry values finite, monotonically increasing timestamps, all stats finite, and expected file size (header + entries + stats); prints OK per check and exits 1 on any FAIL. tests/run_tests.sh simply cds to the project root and runs make test."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "src/stats_engine.c: stats_moving_average returns 0.0 for count 0, else sum/count; stats_percentile mallocs a sorted copy (visible portion truncated). Test data: tests/test_data/mock_mem.txt = 10 values (55.2, 62.1, 48.7, 71.3, 39.8, 58.4, 66.9, 43.2, 74.5, 51.6); a mock cpu file partially visible ending …41.2, 63.8. valid.conf: update_interval=500, display_count=16, title=\"Test Dashboard\", width=640, height=480, show_load_avg=true. malformed.conf: 'this is not valid', '= missing key', 'title \"no equals sign\"', 'update_interval = not_a_number', bare '=', width=800. legacy_v1.conf: update_interval=2000, display_count=64, title=\"Legacy Dashboard v1\", width=1024, height=768, show_load_avg=false."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "src/serializer.h binary format (must not change): magic bytes 0x44 0x41 0x53 0x48, SERIALIZER_VERSION 2. Packed SerializerHeader {uint8_t magic[4]; uint8_t version; uint8_t reserved[3]; int32_t entry_count; int32_t stats_offset}. Packed SerializedEntry {double cpu_usage, mem_usage, load_avg; int64_t timestamp}. Packed SerializedStats {double cpu_moving_avg, mem_moving_avg, load_moving_avg, cpu_p50, cpu_p95, cpu_p99, mem_p50, mem_p95, mem_p99; int32_t sample_count; int32_t padding}. API: serializer_write(path, rb, stats), serializer_read_header(path, header)."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Tail of the ORIGINAL src/metrics_collector.c, before it was rewritten in full: collect callback zeroed sample values on error, tracked last_cpu/last_mem/last_load, pushed to the ring buffer and incremented sample_counter; metrics_collector_start attached a g_timeout_source_new(1000) source; stop removed it; get_latest returned the last values. This version was entirely replaced by the rewritten metrics_collector.c, which fixed duplicate timestamps in validate mode."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "tests/test_ring_buffer.c main() runs test_init, test_push_one, test_push_multiple, test_get_range_basic, test_get_range_partial, test_overflow, test_clear, test_full_buffer_ordering, test_full_buffer_wrap_ordering; summary line 'Ring Buffer: %d passed, %d failed (out of 15)'. dashboard.conf: update_interval=1000, display_count=32, title=\"System Monitor Dashboard\", width=800, height=600, show_load_avg=true. README.md documents make gtk2/gtk4/test/clean and the validation command ./dashboard_gtk4 --validate --mock-dir tests/test_data --output /tmp/out.bin (intro still describes the app as GTK2)."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Assertion bodies from tests/test_stats_engine.c: moving_average tests use ASSERT_NEAR with tolerance 0.001 — {10,20,3 values} avg 20.0, single {42.0}→42.0, empty (NULL,0)→0.0; percentile tests: p50 of {1..5} = 3.0, p95 of 1..100 asserted in (94,97), p99 of 1..100 in (98,100], single {77.0}. Consistent with the already-recorded test list and passing results; no further action needed from this content."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "grep for GTK includes across src/: only src/metrics_collector.h, src/renderer.h, src/dashboard_window.h and src/main.c include <gtk/gtk.h>. The core files (ring_buffer, stats_engine, serializer, config_parser — both .c and .h) contain no GTK includes, so the GTK4 migration only affected the UI files plus metrics_collector.h."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "Tail of the src/main.c rewrite (written via heredoc): activate() calls dashboard_window_create(&g_dw, app). main() parses --validate, --mock-dir <dir>, --output <file> from argv; in validate mode it requires both mock_dir and output_path (otherwise prints usage to stderr and returns 1) and returns run_validate(mock_dir, output_path); otherwise it creates GtkApplication \"org.dashboard.app\" with G_APPLICATION_DEFAULT_FLAGS, connects the \"activate\" signal, runs g_application_run, then dashboard_window_destroy(&g_dw) and g_object_unref(app)."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "make clean && make gtk4: dashboard_gtk4 compiled successfully with the GTK4 pkg-config flags (gcc command shown in full). Only warning: 'read_mock_value defined but not used' at src/metrics_collector.c:21 — subsequently resolved by the full rewrite of metrics_collector.c."
+        },
+        {
+          "op": "rewrite",
+          "block": 21,
+          "text": "Intermediate binary check that exposed the timestamp bug: python3 /app/check_binary.py /tmp/validate.bin passed magic, version, entry count=10 and finite values, but FAILED with 'Timestamps not monotonically increasing at entry 1: 783981173 >= 783981173' — duplicate timestamps produced by the original metrics_collector. This motivated the full rewrite of src/metrics_collector.c; after the rewrite, all binary checks pass (see final verify result)."
+        },
+        {
+          "op": "rewrite",
+          "block": 23,
+          "text": "Final /app/verify.sh result: 'ALL 6 CHECKS PASSED'. Includes 'PASS: All tests passed' (make test), Check 5 validation mode succeeded ('Validation complete: 10 samples collected, written to /tmp/validate.bin'), and Check 6 binary validation succeeded: magic bytes, version, entry count = 10, all entry values finite, timestamps monotonically increasing, all stats finite, file size correct (416 bytes) — 'All binary checks passed!'. Task goal (GTK4 migration + headless --validate, all 6 checks) is met."
+        }
+      ],
+      "note": "The GTK4 migration and headless validation phase is finished with all 6 verification checks passing, so I've condensed the raw source dumps, build logs, and test output from that work into short summaries — keeping the binary format details, the key bug fix, and the final results — before wrapping up."
+    }
+  ]
+}

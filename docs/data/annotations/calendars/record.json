@@ -1,0 +1,213 @@
+{
+  "id": "calendars",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "5a6a57aad7fcde0f10d8b7cb41eccaa29462345058fefe279709014bb3fd1d7f",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 19 (turn 19) rewrote /app/src/converter.py in full with the complete implementation (confirmed written in block 20), so the original skeleton source and the find file listing are fully superseded; only 'converter.py skeleton once read here' retains navigational value."
+    },
+    {
+      "block": 4,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This initial cat of utils.py/dates.py was truncated to an irrelevant tail (docstrings); it is superseded in full by the targeted extractions in block 8 (turn 8) and block 15 (turn 15)."
+    },
+    {
+      "block": 5,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Second truncated full read of utils.py showing only festival code; superseded in full by block 8's targeted extraction of the core calendar functions at turn 8."
+    },
+    {
+      "block": 6,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The constants, month names, and _is_leap from head-100 of utils.py were digested into the implementation written at turn 19 and confirmed correct by the all-vector validation at turn 21."
+    },
+    {
+      "block": 7,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Sed 100,361 output was truncated to an irrelevant festival tail; superseded in full by block 8's python extraction of the actual elapsed-days/month-length functions at turn 8."
+    },
+    {
+      "block": 8,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The core Hebrew algorithms (_elapsed_days with dehiyyot, _days_in_year, _long_cheshvan, _short_kislev, _month_length) were transcribed into the implementation at turn 19 and locked in by the zero-error test-vector validation at turn 21."
+    },
+    {
+      "block": 9,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Truncated terminal tail from the sed reads; superseded in full by the targeted function extractions in block 10 (turn 10) and block 15 (turn 15)."
+    },
+    {
+      "block": 10,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The complete _month_length function was copied into the implementation at turn 19 and its correctness confirmed by the passing validation at turn 21."
+    },
+    {
+      "block": 11,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The HebrewDate class conventions (Nissan=1, Adar II=13, jd parameter) were digested into the implementation at turn 19 and locked in by validation at turn 21; the rest was docstring."
+    },
+    {
+      "block": 12,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Partial JulianDay class view superseded in full by block 15's targeted reads of JulianDay.to_heb and HebrewDate.jd at turn 15."
+    },
+    {
+      "block": 13,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Locating grep result (line numbers 443/515/908, epoch 347997); superseded in full by block 15, which fetched the actual method bodies at those exact line numbers."
+    },
+    {
+      "block": 14,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Truncated terminal tail showing only docstrings; superseded in full by block 15's same-turn extraction of the actual jd/to_heb implementations."
+    },
+    {
+      "block": 15,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "JulianDay.to_heb, HebrewDate.jd, and the 347996.5 epoch offset were transcribed into the implementation at turn 19 and verified by the zero-error test-vector run at turn 21."
+    },
+    {
+      "block": 16,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Truncated tail of test_vectors.json display; superseded in full by block 18's compact one-line-per-vector extraction at turn 18."
+    },
+    {
+      "block": 17,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Truncated middle chunk of test_vectors.json; superseded in full by block 18's compact per-vector listing at turn 18."
+    },
+    {
+      "block": 21,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Validation script and result ('Total errors: 0, all vectors PASSED'); its conclusion was transcribed verbatim into Turn 21's analysis at turn 21, and no code was changed afterward."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 19,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Structure map of /app/lib/pyluach/dates.py from grep: `jd` property defs at lines 76, 443, 629, 908; `to_heb` defs at 86, 515, 722, 993. Key Hebrew logic: JulianDay.to_heb (line 515) checks `if self.day <= 347997` (line 524) and does `jd -= 347997` (line 528), then compares against `utils._elapsed_days(year)` (lines 530, 534). HebrewDate.jd (line 908) computes `jd = utils._elapsed_days(self.year)` (line 919). The Hebrew epoch offset 347997 is used here."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Tail of /app/data/test_vectors.json — last two vectors: one with hebrew 5575/3/10, french_republican 23/9/29, islamic 1230/7/10, jd 2384142.5 (Gregorian fields not shown in this excerpt); and gregorian 1793/1/21 = hebrew 5553/11/8 = french_republican 1/5/2 = islamic 1207/6/8, jd 2375960.5."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 17
+        }
+      ],
+      "note": "The research phase is complete, so I have cleared out the exploratory dumps of pyluach docstrings and festival code that yielded nothing for the converter, and condensed the remaining pieces (the dates.py line map and two test vectors) into short reference notes before starting the implementation."
+    },
+    {
+      "turn": 21,
+      "trigger": "soft",
+      "edits": []
+    },
+    {
+      "turn": 22,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial file inventory: /app/data/{challenge_dates.json, spec.md, test_vectors.csv, test_vectors.json}, /app/src/converter.py (plus __init__.py), pyluach library under /app/lib/pyluach/{dates,gematria,hebrewcal,parshios,utils}.py. converter.py's stable interface, still current: convert_date(year, month, day, calendar) returns a dict; batch_convert(input_file, output_file) loads a JSON list of {year,month,day,calendar}, calls convert_date per entry, and writes results with json.dump(..., indent=2); CLI: `python3 -m src.converter <input.json> <output.json>`. The original TODO-stub version shown here is superseded — all TODO functions have since been fully implemented."
+        },
+        {
+          "op": "append",
+          "text": "Pyluach exploration notes (implementation phase; superseded — converter.py is complete and all test vectors pass). /app/lib/pyluach/dates.py = 1208 lines, utils.py = 361 lines. HebrewDate months are numbered Nissan=1 … Tishrei=7, second Adar = 13. Month lengths from utils._month_length: months [1,3,5,7,11] = 30; [2,4,6,10,13] = 29; month 12 = 30 in leap years else 29 (leap iff ((7*year)+1)%19 < 7); Cheshvan (8) = 30 iff _days_in_year(year)%10==5; Kislev (9) = 29 iff _days_in_year(year)%10==3. Hebrew epoch: JulianDay.to_heb subtracts 347997; HebrewDate.jd = utils._elapsed_days(year) + (day-1) + 347996.5. JulianDay.jd simply returns self.day."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "rewrite",
+          "block": 21,
+          "text": "Full validation run over /app/data/test_vectors.json exercising round-trip conversions in both directions (calendar→JD and JD→calendar) for Hebrew, French Republican, and Islamic for every vector: output ended with 'Total errors: 0' and 'All test vectors PASSED!' — zero failures. This confirms the implemented converter.py is correct against all supplied vectors."
+        }
+      ],
+      "note": "The converter implementation is complete and every test vector passed, so I have condensed the earlier library-exploration dumps and the initial source listing into short notes keeping only the key facts (file layout, pyluach epoch/month rules, and the zero-error test result), freeing up room for the final output validation."
+    }
+  ]
+}

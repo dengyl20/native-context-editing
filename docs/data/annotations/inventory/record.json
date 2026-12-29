@@ -1,0 +1,116 @@
+{
+  "id": "inventory",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "cb590ddd7141cea7452d10b33db12b98f6b9f7d4fbdf931c5a5fe20f22569c2b",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's test run pinpointed the last remaining failure (test 3, $database not injected) and Turn 9's analysis transcribed the needed conclusions about the lifecycle and test structure; from turn 10 on only execution and verification occurred, so the verbatim ls/test-runner.js/app.js dump is no longer needed"
+    },
+    {
+      "block": 3,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's heredoc rewrote utils/database.js in full, and turns 6-7 verified the new file's header and createTaskListTable section; the original database.js read and the pages listing were superseded by the rewrite and by block 4's full page-file reads"
+    },
+    {
+      "block": 4,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's Turn 9 rewrote all three page components to require the database module directly, superseding the original page-file contents; turn 10's test run (block 10) then confirmed all pass"
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The hanging first test run's conclusion (initialization deadlock) was transcribed into Turn 5's diagnosis and the complete failure output arrived in block 6, while the reference listing and package.json were never consulted again"
+    },
+    {
+      "block": 6,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's test run (block 9) showed tests 1 and 2 passing, confirming the database.js fix and superseding the pre-fix timeout failure output and the messy heredoc echo of the new file"
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's deeper check (block 8) verified the critical createTaskListTable section of the rewritten file, superseding the 200-character header probe whose only conclusion ('file starts correctly') was recorded in Turn 7's analysis"
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's Turn 8 used this snippet only to confirm the deadlock fix was in place and immediately proceeded to run the tests, whose passing output in block 9 supersedes it"
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's analysis fully transcribed the diagnosis (tests 1-2 pass, test 3 fails because $database is not injected), and turn 10's all-pass run (block 10) superseded the failure output"
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 10,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app contains app.js, test-runner.js, data/, node_modules/, package.json, package-lock.json, pages/ (goods-detail, item-detail, task-list), utils/, and reference/. test-runner.js runs three stages: (1) Concurrent Initialization, (2) Table Schema, (3) Component Operations. app.js runApp() fires App.onLaunch() and App.onShow() concurrently via Promise.all, closes the database in finally, and exits 0/1 based on success; it exports { App, runApp }."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "utils/database.js (original): better-sqlite3 wrapper with databaseState = { isInitialized, isInitializing, isOpen, tableCreationLock, initRetryCount }; DB_CONFIG points at data/inventory.db (name 'inventory'). Exports: initDatabase, createTaskListTable, createGoodsTable, executeUpdate, executeQuery, openDatabase, closeDatabase, isDatabaseOpen, getDatabaseState, DB_CONFIG."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Original page components (goods-detail.js, task-list.js) accessed the database via `this.$database.executeQuery` / `this.$database.executeUpdate`, but this.$database is undefined when the components are exercised by the tests — the cause of the Test 3 failure. goods-detail had loadDetail/saveGoodsInfo; task-list had loadTasks/createTask/updateTaskStatus. These files have since been rewritten to use the database module directly."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "reference/better-sqlite3-helper contains README.md, package.json, src/database.js, LICENSE, index.d.ts. package.json: dependency better-sqlite3 ^9.6.0; scripts start=node app.js, test=node test-runner.js. First test run: TEST 1 FAIL — concurrent onLaunch/onShow triggered 'Database initialization timeout' (createTaskListTable kept waiting while the database was initializing until the timeout expired)."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Fixed utils/database.js by rewriting the whole file via a heredoc; this resolved the concurrent-initialization deadlock so Tests 1 and 2 passed. The module's export surface is unchanged (initDatabase, createTaskListTable, createGoodsTable, executeUpdate, executeQuery, openDatabase, closeDatabase, isDatabaseOpen, getDatabaseState, DB_CONFIG); the current file on disk holds the fixed implementation. Note: shell commands in a batch must each end with a newline, otherwise they get concatenated."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Intermediate run after the utils/database.js fix: TEST 1 (Concurrent Initialization) PASS and TEST 2 (Table Schema) PASS; TEST 3 FAIL with 'Failed to load goods detail: Cannot read properties of undefined (reading executeQuery)' — page components still used the undefined this.$database. Diagnosis: components must access the database module directly. This run is superseded by the final all-pass run."
+        }
+      ],
+      "note": "The initialization and schema fixes are confirmed working and the final test run shows all tests passing, so I have condensed the earlier exploration output, the original failing runs, and the intermediate file dumps into brief conclusions, keeping the current fixed code and the latest passing test output intact."
+    }
+  ]
+}

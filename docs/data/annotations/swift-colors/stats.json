@@ -1,0 +1,173 @@
+{
+  "decisions": [
+    {
+      "turn": 14,
+      "context": 18015,
+      "before_blocks": 15,
+      "after_blocks": 10,
+      "text_saved": 9214,
+      "changes": [
+        {
+          "address": 2,
+          "before": 271,
+          "after": 132
+        },
+        {
+          "address": 4,
+          "before": 2621,
+          "after": 134
+        },
+        {
+          "address": 5,
+          "before": 2365,
+          "after": 131
+        },
+        {
+          "address": 6,
+          "before": 1278,
+          "after": 87
+        },
+        {
+          "address": 7,
+          "before": 169,
+          "after": 47
+        },
+        {
+          "address": 15,
+          "before": 0,
+          "after": 281
+        },
+        {
+          "address": 8,
+          "before": 602,
+          "after": 0
+        },
+        {
+          "address": 9,
+          "before": 436,
+          "after": 0
+        },
+        {
+          "address": 10,
+          "before": 596,
+          "after": 0
+        },
+        {
+          "address": 11,
+          "before": 140,
+          "after": 0
+        },
+        {
+          "address": 12,
+          "before": 1256,
+          "after": 0
+        },
+        {
+          "address": 13,
+          "before": 292,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "turn": 18,
+      "context": 10615,
+      "before_blocks": 14,
+      "after_blocks": 14,
+      "text_saved": 0,
+      "changes": []
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        14
+      ],
+      "tokens": 18998,
+      "supervised": 5502
+    },
+    {
+      "turns": [
+        15,
+        18
+      ],
+      "tokens": 10647,
+      "supervised": 233
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      271,
+      271
+    ],
+    [
+      2963,
+      2963
+    ],
+    [
+      5584,
+      5584
+    ],
+    [
+      7949,
+      7949
+    ],
+    [
+      9227,
+      9227
+    ],
+    [
+      9396,
+      9396
+    ],
+    [
+      9998,
+      9998
+    ],
+    [
+      10434,
+      10434
+    ],
+    [
+      11030,
+      11030
+    ],
+    [
+      11170,
+      11170
+    ],
+    [
+      12426,
+      12426
+    ],
+    [
+      12718,
+      12718
+    ],
+    [
+      13067,
+      3853
+    ],
+    [
+      4020,
+      4020
+    ],
+    [
+      4108,
+      4108
+    ],
+    [
+      5315,
+      5315
+    ],
+    [
+      5379,
+      5379
+    ]
+  ]
+}

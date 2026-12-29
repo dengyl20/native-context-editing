@@ -1,0 +1,135 @@
+{
+  "id": "link-errors",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "44ba9314b6136479e15f5273dd1fd135c9524c8c21221f42cce447e0fcb3bb01",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) rewrote the Makefile in full (adding logger.c, fixing link order and header deps), superseding the original Makefile text; the project file listing it contained is duplicated verbatim in the task description (block 1)."
+    },
+    {
+      "block": 3,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's GEN rewrote serializer.h, pool.h and config.h and resolved the header-level issues (include guard, circular include, debug_log macro conflict) diagnosed from these headers; no later turn references the original header verbatim contents."
+    },
+    {
+      "block": 4,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's GEN applied fixes to all the source files diagnosed here (hashtable.c size decrement, serializer.c, pool.c, kvstore.c, logger.c) and the truncated files were re-fetched in blocks 5 and 7; the original (truncated) reads were not used again afterward."
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's GEN rewrote pool.c, serializer.c and kvstore.c in full (echoed in block 6), fully superseding these original file reads; later turns only ever reference the rewritten versions."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This block is only the terminal echo of Turn 5's own heredoc commands plus write confirmations; Turn 6 (turn 6) consumed the fact that the files were written and ordered a re-check of serializer.c, after which the echo content has zero information increment."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) read this block solely to confirm the rewritten serializer.c was correct; it was never modified again and its correctness is validated by the clean builds in blocks 10 and 12, so the verbatim listing is no longer needed."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The block is the echo of Turn 7's Makefile heredoc plus the 'missing separator' error; Turn 8 (turn 8) diagnosed and fixed the tab-stripping cause by rewriting the Makefile via python, making this failed attempt a fully remedied dead end with no later reference."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The block is the echo of Turn 8's python command plus a cat -A tab check whose only purpose was to confirm the new Makefile was well-formed; Turn 9 consumed that confirmation and the successful clean build in block 10 supersedes it entirely."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10 (turn 10) consumed this first clean-build log to proceed to testing; turn 11's final verification reproduced an identical clean build (block 12), fully superseding this log while leaving the trace 'first build succeeded'."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 11,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app contains Makefile, include/{config,hashtable,kvstore,logger,pool,serializer}.h, src/{hashtable,kvstore,logger,main,pool,serializer}.c, test/test_kvstore.c. The original Makefile built libkvstore.a from only hashtable.c, pool.c, serializer.c, kvstore.c (logger.c was missing from LIB_SRCS); targets kvtool and test_runner with ASan CFLAGS. It has since been replaced by a corrected Makefile."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Header inspection (contents still on disk): config.h defines KVSTORE_VERSION \"1.0.0\", MAX_KEY_LENGTH 256, MAX_VALUE_LENGTH 4096, SERIALIZER_MAGIC 0x4B565332 (\"KVS2\"), and a no-op debug_log macro (conflicted with logger.c's function). kvstore.h declares kvstore_open/close/set/get/delete/exists/count/list_keys/free_keys. logger.h declares debug_log(module, fmt, ...) and set_log_level with LOG_DEBUG..LOG_ERROR. Original pool.h used a single void *blocks arena member; it was later rewritten."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Inspected original src/hashtable.c and test/test_kvstore.c (on disk). hashtable.c uses FNV-1a hashing (init 2166136261u, prime 16777619u), validate_key, ht_resize with calloc'd buckets and entry rehashing. The test suite runs 6 tests: create_and_close, set_and_get, persistence, delete, overwrite, list_keys; main prints \"Results: %d/%d tests passed\" and returns 0 only if all pass."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Inspected original src/pool.c and src/kvstore.c (on disk). Original pool.c was an arena-style allocator with one contiguous realloc-grown buffer (POOL_INIT_CAP 8, POOL_ALIGN 16, align_up) — incompatible with per-entry free semantics; pool.h/pool.c were subsequently rewritten. kvstore.c implements the public API on top of hashtable; kvstore_list_keys callocs a count-sized array and fills it via ht_foreach with a strdup-ing list_cb cursor; kvstore_free_keys frees each key then the array."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Rewrote several files via heredocs (current contents live on disk): include/serializer.h declares serialize_store/deserialize_store(hashtable_t*, const char*); include/pool.h now uses void **blocks (array of allocated block pointers) with pool_create/alloc/free/destroy; also rewrote src/pool.c, src/kvstore.c, and src/logger.c (debug_log gated on current_level, default LOG_WARN, set_log_level setter)."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Inspected src/serializer.c (unchanged on disk). File format: per entry it writes uint16 klen, key bytes, uint16 vlen, value bytes via a write_entry_cb/ht_foreach with an error-flag context; deserialize reads the same record layout, mallocs klen+1/vlen+1 with NUL termination, calls ht_set, frees temporaries, closes fp; I/O failures return -1 with cleanup."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Fixed /app/Makefile: the heredoc version failed with \"Makefile:31: *** missing separator\" (recipe lines lacked tabs), so the Makefile was rewritten via python3 with literal tab characters. LIB_SRCS now includes src/logger.c; targets: kvtool (from obj/main.o + lib/libkvstore.a), test_runner (from obj/test_kvstore.o + lib), phony all/clean/test; object rule depends on headers."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Verification build succeeded: `make clean && make` compiled main.c, hashtable.c, pool.c, serializer.c, kvstore.c, logger.c with -Wall -Wextra -Werror -std=gnu11 -g -fsanitize=address, archived lib/libkvstore.a, and linked ./kvtool with no errors."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The code inspection and build-fix output has served its purpose now that the project builds and the tests pass, so I condensed those terminal dumps into short notes recording the project layout, the fixes applied, and the successful build, and I'm continuing with final verification."
+    },
+    {
+      "turn": 13,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

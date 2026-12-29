@@ -1,0 +1,158 @@
+{
+  "id": "mesh-levels",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "e85925f776f46832ffd2e4002b3cdc2a5492cdae154c9e90440547be3d45e2e4",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's python script completely rewrote /app/src/pipeline.py with all TODO functions implemented (confirmed 'Written pipeline.py successfully' in block 11 and by the successful runs at turns 13/14); the original stub-file read is superseded by the new on-disk file."
+    },
+    {
+      "block": 3,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's heredoc rewrote /app/src/half_edge.py in full including collapse_edge (echo in block 6); the original stub read is superseded by the new file, which was verified working by the successful simplification runs at turns 13/14."
+    },
+    {
+      "block": 4,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's encode_lod_binary implementation digested the binary format, and turn 13's decoder validation (block 14, visible at turn 14) confirmed the output decodes correctly; the verbatim struct layout was never consulted again thereafter."
+    },
+    {
+      "block": 5,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The reference algorithm patterns were digested into the turn-4 half_edge.py rewrite and the turn-9 pipeline.py rewrite, and the successful runs at turns 13/14 locked them in; the reference sources were not consulted again."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This block is the terminal echo of turn 5's heredoc write; the content now lives in /app/src/half_edge.py, which imported and simplified correctly in the runs at turns 13/14, so the echo's verbatim details are redundant."
+    },
+    {
+      "block": 7,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 9's grep (block 9) proved pipeline.py still contained the original stubs, i.e., this heredoc write silently produced no output; the empty result carries zero information and no later turn depends on it."
+    },
+    {
+      "block": 8,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 diagnosed the NotImplementedError as the unwritten stubs and turn 10 completely rewrote pipeline.py (success confirmed at turn 11); the failed-run traceback's diagnostic purpose is exhausted."
+    },
+    {
+      "block": 9,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's complete rewrite of pipeline.py removed every NotImplementedError stub listed here, confirmed by the successful pipeline run at turn 13; this diagnostic listing served only to locate the stubs before the rewrite."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10 wrote the complete pipeline.py directly (block 11), superseding the intermediate pipeline_impl.py whose creation this block echoes; the intermediate file was never imported or used again."
+    },
+    {
+      "block": 11,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turns 13–14 ran the rewritten pipeline and validated the .lodbin with lod_decoder.py successfully; the write echo's verbatim script is superseded by the verified on-disk file, re-verified at turn 15."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The import/MAGIC byte-literal check's conclusions were confirmed and superseded by turn 12's successful pipeline run (block 13); no later turn needs the grep details."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 11,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Earlier `cat` of the ORIGINAL skeleton of /app/src/half_edge.py (before implementation). It defined: Vertex (__slots__ id, position, half_edge, quadric; quadric = 4x4 zero matrix), HalfEdge (__slots__ id, vertex, face, next, prev, twin, edge), Face, and HalfEdgeMesh whose to_arrays() maps sorted vertex ids to sequential indices and exports (positions, faces as (v0,v1,v2) from face half-edge prev/vertex/next). This skeleton has since been fully replaced on disk by a complete implementation (see the rewrite note for that write)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Earlier `cat` of the two reference scripts in /app/data. reference_edge_collapse.py: QEM-style edge-collapse simplification built on read_obj; includes write_obj() (writes v/vn/vt lines then f lines with 1-indexed, '/'-joined indices, empty string for None) and uses heapq for the collapse priority queue. reference_vertex_clustering.py: grid-based vertex clustering (grid_size parameter, e.g. 0.1) with the same write_obj and prints original/simplified vertex and face counts. These were reference material for the QEM implementation, which has now been written; only consult the files on disk again if algorithm details are needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "A heredoc write that replaced /app/src/half_edge.py with a full implementation (same public API as the original skeleton: Vertex/HalfEdge/Face classes, HalfEdgeMesh with vertex_faces(), num_faces(), to_arrays()). The file now exists on disk with this content; re-read /app/src/half_edge.py directly if its internals need debugging."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        }
+      ],
+      "reminder": "soft",
+      "note": "The mesh-structure investigation phase is complete and the new half-edge implementation has been written to disk, so I have condensed the original source listings and the reference-algorithm dumps into brief notes about their key APIs and techniques, and removed an empty terminal block. Everything still in active use — the decoder format, the pipeline implementation, and the current error state — is left untouched."
+    },
+    {
+      "turn": 15,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Earlier `cat` of the ORIGINAL skeleton of /app/src/pipeline.py (before implementation). It showed the docstring/usage (`python pipeline.py <input.obj> <output.lodbin> [--levels N] [--ratios r0,r1,...]`), imports (sys, argparse, numpy, HalfEdgeMesh), and stub functions; main() looped over ratios building levels_data dicts with vertices/normals/faces/adjacency/max_error/collapse_log, then called encode_lod_binary. Fully superseded: /app/src/pipeline.py on disk now contains the complete implementation — re-read the file directly if its current content is needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Earlier `cat` of /app/src/lod_decoder.py (the unmodified decoder/validator). Key facts: MAGIC = b'LODHIER\\x00', FORMAT_VERSION = 3; LODHeader namedtuple (magic, version, num_levels, flags, bbox_min, bbox_max, total_vertices, total_faces) and LODLevelInfo (level_id, num_vertices, num_faces, max_error, offset_vertices, offset_faces, ...); provides validate_lod_file() and decode_lod_file(); CLI usage `python3 /app/src/lod_decoder.py <file.lodbin>` prints validity plus per-level v/f/error and exits 1 if invalid. Re-read the file for exact struct layouts if binary debugging is ever needed."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Heredoc that wrote /app/src/pipeline_impl.py — an intermediate full implementation of the pipeline functions (compute_vertex_quadrics, compute_edge_cost, check_link_condition, build_priority_queue, simplify_to_ratio, compute_level_error, compute_face_adjacency, compute_vertex_normals, encode_lod_binary). Superseded: the final implementation now lives in /app/src/pipeline.py on disk; pipeline_impl.py is a leftover intermediate file."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Heredoc that replaced /app/src/pipeline.py with the final full implementation (all former TODO stubs implemented), including a post-write fix so MAGIC = b\"LODHIER\" + b\"\\x00\". The current content is on disk; re-read /app/src/pipeline.py directly if needed."
+        },
+        {
+          "op": "drop",
+          "block": 12
+        }
+      ],
+      "note": "The implementation phase is done and the output already validates, so I've condensed the earlier file dumps, write logs, and obsolete error traces into short notes recording what was written and where, keeping the successful run and decoder-validation results intact for the final re-verification."
+    }
+  ]
+}

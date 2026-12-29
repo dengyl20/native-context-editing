@@ -1,0 +1,177 @@
+{
+  "id": "search",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "1b79587bda9e65f0dc634fa3c1b3dd25854b523a1a5424f1273f3409109e4d72",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Death event: turn 10 completes the bug analysis that digested the test-suite structure and the commit list; commit hashes (3ea8609, 8a1dd36) were last needed as literal tool-call arguments in turn 9's `git show 3ea8609:...` and referenced in turn 10's analysis, and the wrong-base HEAD~4..HEAD~3 diff-stat was superseded by the full 3ea8609..HEAD diffs from turn 4; later turns (11-17) only cite conclusions ('determinism test rebuilds with different worker counts', 'stemmer changed in 8a1dd36') that survive in a summary, and the final fix report (Turn 17) transcribes no verbatim content from this block."
+    },
+    {
+      "block": 4,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The git log here is an exact repeat of block 3's full 8-commit log, and the empty diff was a pager artifact fully superseded by the no-pager diffs retrieved in blocks 5 and 6 at turn 6; deleting it affects nothing later."
+    },
+    {
+      "block": 6,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 (Turn 11) applied every fix identified from these diffs by writing corrected indexer/searcher/ranker files (confirmed executed in block 12), so the verbatim diff details are digested; only 'the bugs were located here' needs to remain."
+    },
+    {
+      "block": 7,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 rewrote indexer/ranker and checked out the original tokenizer, replacing the broken current-state snapshot of these files; their old verbatim contents are no longer needed."
+    },
+    {
+      "block": 8,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 10, which at turn 10 shows the complete original indexer.py and searcher.py without pager truncation."
+    },
+    {
+      "block": 9,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 restored these original files via git checkout 3ea8609 and rewrote ranker.py with the original BM25 formula, so the original ranker/tokenizer texts shown here are digested."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 used these original indexer/searcher texts to check out the originals and write the corrected hybrid versions; the verbatim original file contents are no longer needed once the fixes are on disk."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 (Turn 11) already analyzed this failed restore-the-original experiment (34 query failures) and pivoted to the hybrid fix; only the conclusion that the original commit alone fails needs to remain."
+    },
+    {
+      "block": 12,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 17's final test run at turn 17 shows all tests passing, conclusively superseding this intermediate report (2 query failures) and the heredoc echo of files now on disk."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure poll output repeating the same pending '[Test 2] Determinism check' line already shown in block 12; zero information increment."
+    },
+    {
+      "block": 14,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 17's final test run at turn 17 shows all three tests passing, superseding this intermediate determinism-failure report; only the conclusion that the shared-dict race was the cause needs to remain."
+    },
+    {
+      "block": 15,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's investigation concluded and the gcc rebuild in block 16 (turn 16) rebuilt _stemmer.so from this exact source, which remains on disk; the verbatim C source and empty diff no longer need their details."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16 at turn 16 already digested these results (which commits touched the stemmer, rebuild succeeded, tokenizer unchanged) into its reasoning and proceeded to the final indexer rewrite; the log listings and bare gcc acknowledgement are no longer needed in detail."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 12,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "run_tests.py behavior (read-only, must not be modified): Test 1 purges engine.* modules from sys.modules, inserts /app in sys.path, imports engine.indexer.build_index and engine.searcher.SearchEngine, builds the index at /app/index.bin plus metadata db with 4 workers, then runs the 20 queries from queries.txt against expected_results.json, reporting per-position mismatches and missing docs. Test 2 is a determinism check across 5 rebuilds. Other protected files: /app/corpus/, /app/expected_results.json, /app/queries.txt. Also noted: `git diff HEAD~4..HEAD~3 --stat` (b371a52→b476686) touched only engine/ranker.py, 24 insertions / 4 deletions."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "HEAD (834f29c) code details: searcher._get_postings loop was changed from `for _ in range(count)` to `for _ in range(count - 1)` — an off-by-one that drops the last posting per term; each posting is decoded as dlen = struct.unpack('>H', self.posting_data[pos:pos+2])[0], pos += 2, doc_id = self.posting_data[pos:pos+dlen].decode('utf-8'). HEAD ranker uses the numerically-'stabilized' BM25 variant (idf = math.log(1.0 + (N - doc_freq + 0.5)/(doc_freq + 0.5)), clamped avgdl/dl). `git diff 3ea8609..HEAD -- engine/tokenizer.py` = docstring only; `-- engine/config.py` = empty."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "engine/config.py (unchanged since 3ea8609): STEMMER_LIB_PATH = '/app/engine/_stemmer.so', DEFAULT_WORKERS = 4, BM25_K1 = 1.2, BM25_B = 0.75. engine/tokenizer.py: tokenize() lowercases text, re.findall(r'[a-z]+', text), skips STOP_WORDS and words with len <= 1, then stems each word via the ctypes stemmer: _lib.c_stem(w.encode('utf-8')).decode('utf-8'). The HEAD indexer.py previously dumped here has since been superseded by the turn-10 hybrid indexer rewrite now on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "git show 3ea8609:engine/indexer.py: original indexer uses the same _process_doc / Manager-dict + Pool(num_workers) structure (per-term accumulation of (doc_id, count), doc_paths sorted from corpus_dir, sqlite3 metadata table 'documents (doc_id TEXT PRIMARY KEY, length INTEGER, title TEXT)'); its distinguishing format fact is that it wrote the per-term offset header with struct.pack('>I', term_offsets[term]) (HEAD widened this to '>Q'). This original file was restored via checkout in a later step and then superseded by the turn-10 hybrid indexer rewrite now on disk."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "3ea8609 originals (git show): indexer.py as summarized for the original-format note (superseded by the turn-10 hybrid rewrite). searcher.py — this is the version now live on disk (restored by checkout, untouched by the turn-10 fix): search(query, top_k=5) tokenizes the query, returns [] if no terms; for each term in set(terms) it fetches postings via _get_postings, sets df = len(postings), and for each (doc_id, tf) computes bm25_score(tf, df, self.num_docs, self.doc_lengths.get(doc_id, 0), self.avg_dl), accumulating doc_scores[doc_id]; final ranking is sorted(doc_scores.items(), key=lambda x: (-x[1], x[0])) returning the top_k doc_ids — ties broken by ascending doc_id. _get_postings builds a list of (doc_id, tf) tuples from posting_data."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Experiment: `git checkout 3ea8609 -- engine/indexer.py engine/searcher.py engine/ranker.py engine/tokenizer.py engine/_stemmer.so engine/_stemmer.c` (full revert) then `python3 /app/run_tests.py` still produced 34 query failures — e.g. 'information retrieval ranking': expected doc_0294/doc_0082/doc_0081/doc_0054 but got doc_0001/doc_0294/doc_0082; 'neural network optimization' missing doc_0047; 'sentiment analysis classification' expected doc_0186/doc_0085/doc_0062 but got doc_0004/doc_0186/doc_0085; 'clustering unsupervised learning' position 3 expected doc_0058 got doc_0146. Conclusion: a plain full revert is NOT the fix (the prebuilt artifacts / expected results are not consistent with the pure original). This led to the turn-10 hybrid fix, which reduced failures to 2."
+        }
+      ],
+      "note": "The diagnosis phase is complete, so I have condensed the git diffs, the original-version file dumps, and the failed-revert test output into short summaries — keeping the commit hashes, the exact code changes, the test behaviors, and the current failure list — and removed two outputs that were pure duplicates of later ones. I am continuing with the two remaining query failures and the determinism check."
+    },
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Intermediate attempt (superseded): wrote a version of engine/indexer.py that still used a Manager shared dict (shared_index_proxy) with a Pool to accumulate per-term (doc_id, count) postings, and rewrote engine/ranker.py back to the original BM25 — this ranker version is the one now live on disk: idf = math.log((N - df + 0.5) / (df + 0.5)); tf_norm = (tf * (BM25_K1 + 1)) / (tf + BM25_K1 * (1 - BM25_B + BM25_B * dl / avgdl)); returns 0.0 if df == 0 or N == 0 or avgdl == 0. With that indexer, Test 1 had 2 failures: 'caching replication latency' positions 4-5 missing doc_0010; 'generative adversarial training' position 3 expected doc_0063 got doc_0044. That indexer was later replaced by the current on-disk version using deterministic per-worker local results merged in the main process, which passes everything."
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "run_tests.py result for the shared-dict indexer attempt: Test 2 determinism FAILED ('index.bin differs across worker counts'), Test 3 integrity PASSED, overall FAILED (3 issues: the 2 query failures plus determinism). This motivated replacing Manager-dict accumulation with deterministic per-worker local results merged in the main process."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Inspected /app/engine/_stemmer.c: a Porter-stemmer implementation using a static 256-byte buffer and globals (k, k0, j), with steps 1ab/1c/2/3/4/5; c_stem truncates words to 250 chars and returns words of length <= 2 unchanged. `git diff 3ea8609..HEAD -- engine/_stemmer.c` is empty — the C source is unchanged since the initial commit; only the compiled .so binary differed. Full source remains on disk at /app/engine/_stemmer.c."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "git log: engine/_stemmer.so last changed at 8a1dd36 ('Add native C stemmer'), engine/_stemmer.c only at 3ea8609; `git diff 8a1dd36..9a25ede -- engine/tokenizer.py` is empty. Recompiled the stemmer with `gcc -shared -fPIC -o /app/engine/_stemmer.so /app/engine/_stemmer.c`. After this recompile and the subsequent final deterministic indexer rewrite, the full test suite passes."
+        }
+      ],
+      "note": "The full test suite now passes, so I've condensed the intermediate terminal dumps from this debugging phase — the failed shared-dict indexer attempt, its test output, and the stemmer source dump — into short conclusions, keeping the commands, formulas, and failure details that document how the fix was reached. The final passing indexer and test results remain untouched."
+    }
+  ]
+}

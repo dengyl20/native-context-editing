@@ -1,0 +1,152 @@
+{
+  "id": "swift-colors",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "f5f603591c2470c2e65c6e8078d4bae3caebc27905a1be4926c237f465efdf28",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The source-file listing was superseded by the full file reads in blocks 3-5, and the original Package.swift content was superseded in full when turn 13 (Turn 13) rewrote Package.swift with the exclude clause; only 'these are the project files and the manifest was here' retains navigational value."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (Turn 7) rewrote CameraService.swift and PixelSampler.swift in full with corrected content, superseding their original verbatim reads; ColorConverter.swift and ColorData.swift were read, confirmed unchanged/bug-free, and never referenced again afterward."
+    },
+    {
+      "block": 5,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "PixelSampler.swift's original content was superseded by the turn-6 rewrite, and CoreGraphicsCompat.swift's content was only needed until turn 13 (Turn 13) excluded it from compilation after block 13 confirmed it defines only CG types; neither file's verbatim text is needed after that decision."
+    },
+    {
+      "block": 6,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "All diagnosed errors (CGPoint ambiguity, missing isHighResolutionCaptureSupported) were fixed across turns 7-10 and turn 11's build completed successfully (block 11); the error listing's conclusions were already transcribed into Turn 5/Turn 6's analyses."
+    },
+    {
+      "block": 7,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This head -20 preview of Tests/CameraServiceTests.swift was last actually used at turn 12 (Turn 12's reasoning about the test's `@testable import AVFoundationMock` + XCTest/Foundation CGPoint ambiguity); the decision it fed was finalized at turns 13-14 when CoreGraphicsCompat.swift was excluded in Package.swift, the test file itself was never modified (confirmed by Turn 18), no later turn quotes or cross-checks its verbatim lines, and the full test file already exists in the fuller turn 4-5 re-reads, so only the 'imports caused the ambiguity' conclusion needs to survive."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 (Turn 8) replaced the private typealiases with internal ones, directly resolving every error in this failed-attempt output; only the lesson 'private typealiases cannot appear in public signatures' needs to remain."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 (Turn 9) moved the typealiases into a shared TypeAliases.swift file, resolving the cross-file redeclaration errors; the verbatim error text is no longer needed."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10 (Turn 10) made the typealiases public, resolving the internal-type-in-public-API errors, confirmed by the successful build in block 11 at turn 11."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This was a pure build-success acknowledgement superseded first by the later build error at turn 15 and then in full by block 16's successful rebuild and block 17's all-tests-pass result; deleting it loses nothing."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The diagnosis (test-side CGPoint init ambiguity from XCTest/Foundation vs the mock) was transcribed into Turn 12's analysis and its root cause was eliminated by turn 13's exclusion of CoreGraphicsCompat.swift; the verbatim compiler error list is no longer needed."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The grep conclusion — that kCVPixelFormatType constants and CaptureError live in CaptureTypes.swift, not CoreGraphicsCompat.swift — was transcribed into Turn 13's analysis and locked in by the turn-12 exclusion decision; the raw grep output is no longer needed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 14,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Package layout: files are Package.swift, Tests/CameraServiceTests.swift, Sources/AVFoundationMock/{CaptureTypes.swift, CoreGraphicsCompat.swift}, Sources/Models/ColorData.swift, Sources/Services/{CameraService.swift, ColorConverter.swift, PixelSampler.swift}. Targets (original Package.swift): AVFoundationMock (path Sources/AVFoundationMock), ColorDropServices (deps AVFoundationMock + ColorDropModels, path Sources/Services), ColorDropModels (path Sources/Models), ColorDropTests (deps all three, path Tests). The current Package.swift adds `exclude: [\"CoreGraphicsCompat.swift\"]` to the AVFoundationMock target."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Sources/Services/CameraService.swift defines public protocol CameraServiceProtocol { setupSession() throws; startSession(); stopSession(); captureColor(at point: CGPoint) throws -> ColorData; setFlashMode(_ mode: AVCaptureFlashMode) } and public enum CameraError: sessionNotRunning, captureFailed, invalidPixelData, configurationFailed(String). Sources/Models/ColorData.swift defines ColorData (red/green/blue/alpha, hex init with format \"#%02X%02X%02X\", == comparing r/g/b/a, timestamp) and ColorPalette (Codable, name + colors, mutating addColor)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Sources/Services/PixelSampler.swift: public class PixelSampler with a public sampling method taking (imageData: Data, ..., at point: CGPoint, ...) around line 21 and `public static func sampleAverageColor(from imageData: Data, ...)` around line 24. Sources/AVFoundationMock/CoreGraphicsCompat.swift (now excluded from compilation in Package.swift but still present on disk) defines its own CGPoint/CGFloat/CGSize/CGRect under #if os(Linux), including `public init(x: Double, y: Double)` for CGPoint at line 37; on other platforms it imports CoreGraphics."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Initial `swift build` failed with: 'CGPoint'/'CGSize' ambiguous for type lookup between Foundation and Sources/AVFoundationMock/CoreGraphicsCompat.swift:28 (in CameraService.swift:10 and :46, PixelSampler.swift:21); and 'AVCapturePhotoOutput' has no member 'isHighResolutionCaptureSupported' in CameraService.swift (this was subsequently resolved — later builds succeeded)."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Tests/CameraServiceTests.swift starts with `import XCTest` plus @testable imports of AVFoundationMock, ColorDropServices and ColorDropModels; first tests are testSetupSessionSucceeds and testStartSessionAfterSetup."
+        },
+        {
+          "op": "append",
+          "text": "Abandoned approach — typealias-based disambiguation (superseded by the Package.swift exclusion fix): (1) private typealiases (`private typealias CGPoint = AVFoundationMock.CGPoint`, similarly CGSize/CGFloat) in CameraService.swift and PixelSampler.swift failed: \"method cannot be declared public because its parameter uses a private type\" (CameraService.swift:93, PixelSampler.swift:24 and sampleAverageColor). (2) Making them internal failed with \"invalid redeclaration of 'CGPoint'\" across the two files. (3) Moving public typealiases CGPoint/CGFloat/CGSize into Sources/Services/TypeAliases.swift made `swift build` succeed, but `swift test` failed with \"ambiguous use of 'init(x:y:)'\" in the tests (e.g. CameraServiceTests.swift:32, 42, 200) between CoreGraphicsCompat.swift:37 and Foundation.CGPoint. This approach was abandoned: TypeAliases.swift was deleted and the typealias lines removed from CameraService.swift and PixelSampler.swift (both files now start with plain imports of Foundation, AVFoundationMock, ColorDropModels). The decisive fix — excluding CoreGraphicsCompat.swift from the AVFoundationMock target in Package.swift — is already applied; `swift test` has NOT yet been re-run after this fix."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        }
+      ],
+      "note": "The typealias experiments are finished and superseded by the Package.swift exclusion fix, so I've condensed the earlier file dumps and the failed disambiguation attempts into their key conclusions, and I'm continuing on to verify the tests."
+    },
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

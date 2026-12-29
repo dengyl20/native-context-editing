@@ -26,7 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
-from ..render import DEFAULT_FORMAT, ChatFormat, Counter, approx_tokens, render_text
+from ..render import DEFAULT_FORMAT, ChatFormat, Counter, approx_tokens
 from ..runtime import REMINDER_TEXT
 from .release import Context, ReleaseAnalysis
 from .replay import Op, Replayer, compose_output
@@ -112,7 +112,7 @@ def select_budget(ctx: Context, ra: ReleaseAnalysis, tiers: Sequence[int] = BUDG
     for ref, address in rp.live_refs():
         if ref.startswith("b") and ra.r_hat(int(ref[1:]), ctx.T) < ctx.T:
             floor_state.drop(address)
-    floor = counter(render_text(floor_state, fmt))
+    floor = rp.snapshot_tokens(floor_state)
     ok = [w for w in tiers if peak >= SOFT_LINE * w and floor <= w]
     return max(ok) if ok else None
 
@@ -182,6 +182,8 @@ def build_view(rp: Replayer, ra: ReleaseAnalysis, t: int, trigger: str,
             editable = not blk.locked and t > ra.r_hat(rec.index, ctx.T)
         else:
             source, editable = "note", True
+        if ref in rp.rewritten or blk.role == "note":
+            editable = editable and rp.counter(blk.text) >= 400
         blocks.append(ViewBlock(address, source, editable, blk.text, ref in rp.rewritten))
     reminder = REMINDER_TEXT.get(trigger)
     return DecisionView(t, trigger, reminder, milestone, blocks)
@@ -224,6 +226,12 @@ def generate_edits(ctx: Context, ra: ReleaseAnalysis, teacher: OnlineTeacher,
                 decision = teacher.decide(view)
                 dp.note, dp.reason = decision.note, decision.reason
                 if not decision.no_op:
+                    allowed = {b.address for b in view.blocks if b.editable}
+                    for edit in decision.edits:
+                        if edit.op != "append":
+                            if edit.block not in allowed:
+                                raise ValueError(f"Ineligible target at turn {t}")
+                            allowed.remove(edit.block)
                     cand = to_ops(rp, decision)
                     envelopes, cand = rp.compile(cand)
                     before, after = rp.measure(envelopes)

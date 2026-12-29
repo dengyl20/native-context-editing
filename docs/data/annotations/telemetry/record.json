@@ -1,0 +1,106 @@
+{
+  "id": "telemetry",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "6cfc5c9d6fd7d4d2dacc57599f527f9a9328f727607d2c9e13e301b3d19cd81e",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (Turn 7) wrote /app/solve.py embedding the full packet structure, flag bits, and checksum rules from this spec, and turn 8's run (block 8) confirmed the parser works; the verbatim spec text is no longer consulted afterward."
+    },
+    {
+      "block": 3,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This locating scan (file size, first-bytes hex, 200 magic positions) was fully superseded by the complete parse in turn 7's solve.py, whose run in block 8 confirmed all 200 packets; only 'the stream was located and contains 200 packets' retains navigational value."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The per-packet exploration here (header layout, Latin-1 vs UTF-8 metadata, gap analysis) was digested into turn 7's solve.py, which re-parses all packets from the binary directly; the sample packet dumps are no longer needed once block 8 confirmed the full parse."
+    },
+    {
+      "block": 5,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The key conclusion (checksum is CRC16-CCITT-FALSE, init 0xFFFF, poly 0x1021; packet at offset 388 is a CRC mismatch) was locked in by turn 7's solve.py and confirmed by block 8's counts (169 valid / 31 invalid); the algorithm trial details are no longer needed."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This block is only a SyntaxError from a typo'd command; turn 6 (Turn 6) diagnosed the typo and re-ran the corrected script, whose successful output appears in block 7, so this block carries zero information increment."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The big-endian exploration (sample BE packets, 65 BE total) was digested into turn 7's solve.py and its conclusion re-confirmed independently by block 8's run output; the individual sample packet details are no longer needed."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The complete solution solve.py was written and executed at turn 8 itself, producing all three output files and the run statistics; from turn 9 onward every action (head/wc spot-checks, turn 10-11 verification) operates on the output files on disk, not on the script's verbatim text, and the final turns 11-12 only restate its conclusions (CRC16-CCITT-FALSE, zlib decompression, Latin-1 fallback) at summary level without quoting code, so the verbatim script dies at turn 8 with the conclusion preserved as a gist."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 11,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Protocol spec (/app/data/protocol_spec.txt, TelemetryStream v1.3, partial/outdated doc): magic bytes FE ED DA 7A; version 1 or 2; flags byte with bit0=has_metadata, bit1=byte_order (1=big-endian, 0=little-endian) — byte order may vary due to a firmware issue. Checksum is always stored big-endian regardless of the packet's byte-order flag; the algorithm was redacted in the doc (identified empirically as CRC16-CCITT-FALSE). Known issues: some packets corrupted/invalid checksums, garbage bytes may appear between valid packets (skip gracefully), packets may arrive out of order. Sensor mapping 101-108 (101/102 temperature, 103/104 pressure, 105/106 humidity, 107/108 multi-parameter). Expected total packets: 200."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Initial scan of /app/data/telemetry_stream.bin: 25527 bytes total, exactly 200 occurrences of the magic bytes FE ED DA 7A (first positions 0, 206, 388, 424, 611, 795, 831, 1007, 1193, 1374; last five 25053, 25238, 25274, 25310, 25491) — one magic hit per expected packet. File begins with feedda7a 01 05 20 00 00 00 99 81 ... (version 1, flags 0x05)."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Established packet layout from parsing the first packets: Magic(4) + Version(1) + Flags(1) + Seq(4) + Timestamp(8, ms) + SensorID(2) + Temperature(4, float) + Pressure(4, float) + Humidity(4, float) + MetaLen(2) = 34-byte header; multi-byte fields follow the packet's endianness flag. After the header comes MetaLen bytes of JSON metadata (can contain Latin-1 characters, e.g. location 'Contrôle Qualité Étage 2', operator \"O'Brien, Seán\"), then a 2-byte checksum. Layout verified against multiple packets (e.g. offset 611: seq 70, sensor 107, temp 51.43, pressure 998.27, humidity 26.79, meta len 148, checksum 0x4879 matched)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Checksum algorithm identified: computed over bytes from packet start through the end of the metadata (header + metadata, excluding the checksum field itself), stored as a 2-byte big-endian value after the metadata. Algorithm is CRC16-CCITT-FALSE (init 0xFFFF, poly 0x1021, no reflection, no xorout) — it matched stored checksums on test packets (offset 0: 0x1bf7 MATCH, 206: 0x791d MATCH, 424: 0xd5fc MATCH, 611: 0x4879 MATCH); packet at offset 388 mismatched (computed 0xe9e8 vs stored 0xee49 — genuinely corrupt). Alternatives tested and rejected: CRC16-XMODEM, MODBUS, USB, IBM, DNP, KERMIT, simple-sum16, Fletcher16, Internet checksum."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Big-endian packet verification: packets with flags bit1 set parse correctly using '>' struct endianness for all header fields (seq, timestamp, sensor_id, floats, meta_len); the checksum is still read as big-endian. Spot-checked BE packets (idx 15 @ offset 2200 seq 34 sensor 103; idx 17 @ offset 2568 seq 183 sensor 101; idx 20 @ offset 2967 seq 182 sensor 104) all had matching CRCs. Total big-endian packets in the stream: 65."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Created and ran /app/solve.py (kept on disk for any re-runs or fixes). It implements: CRC16-CCITT-FALSE validation (init 0xFFFF, poly 0x1021), endian-aware 34-byte header parsing, metadata decoding with UTF-8 → Latin-1 fallback, and writers for /app/output/readings.csv, /app/output/metadata.jsonl, and /app/output/anomaly_report.json (including per-sensor stats). Run results: parsed 200 packets, seq 1-200 all unique, CRC valid 169 / invalid 31, big-endian 65 / little-endian 135, packets with metadata 124, alert packets 6. All three output files written successfully."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The parsing work is finished and the outputs are written and verified, so I've condensed the protocol notes and intermediate parsing experiments down to their key conclusions (packet layout, checksum algorithm, run statistics). The solver script itself remains on disk at /app/solve.py, and all verified output details are kept intact."
+    }
+  ]
+}

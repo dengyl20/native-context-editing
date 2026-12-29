@@ -1,0 +1,296 @@
+{
+  "decisions": [
+    {
+      "turn": 8,
+      "context": 19274,
+      "before_blocks": 9,
+      "after_blocks": 5,
+      "text_saved": 4093,
+      "changes": [
+        {
+          "address": 2,
+          "before": 3068,
+          "after": 122
+        },
+        {
+          "address": 9,
+          "before": 0,
+          "after": 398
+        },
+        {
+          "address": 3,
+          "before": 191,
+          "after": 0
+        },
+        {
+          "address": 4,
+          "before": 348,
+          "after": 0
+        },
+        {
+          "address": 5,
+          "before": 165,
+          "after": 0
+        },
+        {
+          "address": 6,
+          "before": 570,
+          "after": 0
+        },
+        {
+          "address": 7,
+          "before": 271,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "turn": 18,
+      "context": 29774,
+      "before_blocks": 15,
+      "after_blocks": 15,
+      "text_saved": 6414,
+      "changes": [
+        {
+          "address": 8,
+          "before": 3231,
+          "after": 134
+        },
+        {
+          "address": 10,
+          "before": 336,
+          "after": 114
+        },
+        {
+          "address": 11,
+          "before": 791,
+          "after": 105
+        },
+        {
+          "address": 12,
+          "before": 633,
+          "after": 155
+        },
+        {
+          "address": 13,
+          "before": 1031,
+          "after": 150
+        },
+        {
+          "address": 14,
+          "before": 142,
+          "after": 92
+        },
+        {
+          "address": 16,
+          "before": 582,
+          "after": 161
+        },
+        {
+          "address": 17,
+          "before": 327,
+          "after": 135
+        },
+        {
+          "address": 18,
+          "before": 522,
+          "after": 135
+        }
+      ]
+    },
+    {
+      "turn": 22,
+      "context": 26478,
+      "before_blocks": 19,
+      "after_blocks": 19,
+      "text_saved": 4809,
+      "changes": [
+        {
+          "address": 15,
+          "before": 3324,
+          "after": 127
+        },
+        {
+          "address": 19,
+          "before": 421,
+          "after": 145
+        },
+        {
+          "address": 20,
+          "before": 580,
+          "after": 157
+        },
+        {
+          "address": 21,
+          "before": 726,
+          "after": 159
+        },
+        {
+          "address": 22,
+          "before": 471,
+          "after": 125
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        8
+      ],
+      "tokens": 20137,
+      "supervised": 11235
+    },
+    {
+      "turns": [
+        9,
+        18
+      ],
+      "tokens": 31509,
+      "supervised": 7753
+    },
+    {
+      "turns": [
+        19,
+        22
+      ],
+      "tokens": 27308,
+      "supervised": 1667
+    },
+    {
+      "turns": [
+        23,
+        31
+      ],
+      "tokens": 25795,
+      "supervised": 765
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      3068,
+      3068
+    ],
+    [
+      3259,
+      3259
+    ],
+    [
+      3607,
+      3607
+    ],
+    [
+      3772,
+      3772
+    ],
+    [
+      4342,
+      4342
+    ],
+    [
+      4613,
+      4613
+    ],
+    [
+      7844,
+      3751
+    ],
+    [
+      4087,
+      4087
+    ],
+    [
+      4878,
+      4878
+    ],
+    [
+      5511,
+      5511
+    ],
+    [
+      6542,
+      6542
+    ],
+    [
+      6684,
+      6684
+    ],
+    [
+      10008,
+      10008
+    ],
+    [
+      10590,
+      10590
+    ],
+    [
+      10917,
+      10917
+    ],
+    [
+      11439,
+      11439
+    ],
+    [
+      11860,
+      5446
+    ],
+    [
+      6026,
+      6026
+    ],
+    [
+      6752,
+      6752
+    ],
+    [
+      7223,
+      7223
+    ],
+    [
+      7284,
+      2475
+    ],
+    [
+      3175,
+      3175
+    ],
+    [
+      3697,
+      3697
+    ],
+    [
+      4056,
+      4056
+    ],
+    [
+      4419,
+      4419
+    ],
+    [
+      4901,
+      4901
+    ],
+    [
+      5369,
+      5369
+    ],
+    [
+      5430,
+      5430
+    ],
+    [
+      5588,
+      5588
+    ],
+    [
+      5649,
+      5649
+    ]
+  ]
+}

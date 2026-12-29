@@ -1,0 +1,255 @@
+{
+  "id": "plotting",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "5bbbcc47fae735df57e1a299a2daf8e4547a56451194516572f2d4573096a35d",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The turn-1 file listing and figure_spec.json dump was orientation/spec material consumed when identifying the bugs (Turn 3/Turn 4) and when the corrected pipeline.py/custom_stats.py were written in turn 5; from turn 6 onward the trajectory works only against the written files, the reference figure, and runtime outputs, and no later tool call uses offsets, paths, or exact values from this block — the config file remains on disk and is read by the pipeline at runtime, so only a summary of 'spec requires 6 panels A-F with these types' needs to survive, not the verbatim dump."
+    },
+    {
+      "block": 3,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4's heredocs (executed in block 5, turn 5) fully rewrote pipeline.py and implemented custom_stats.py, superseding the original buggy sources read here; all later work references the new on-disk files, never the originals."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The data-structure conclusion (parquet already contains derived columns) was locked into the rewritten pipeline at turn 4, and block 7 (turn 7) re-derived all reference axes properties fresh from the pickles, superseding this initial inspection."
+    },
+    {
+      "block": 5,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This is the terminal echo of turn 4's heredocs (duplicated verbatim in Turn 4); custom_stats.py was fully rewritten at turns 10 and 13 (blocks 10, 15) and pipeline.py's Panel C was edited at turn 18 (block 19), so this first version's verbatim text is superseded by the final on-disk files."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure success acknowledgement of the turn-4 pipeline run (warning + 'Figure saved'); later runs at turns 10, 14, and 18 supersede it and no later text references its content."
+    },
+    {
+      "block": 7,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 11 (turn 11) re-ran the full output-vs-reference axes comparison after the RNG fix, re-deriving every limit and bar value, superseding this initial comparison."
+    },
+    {
+      "block": 8,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The Panel B reference bar values were re-derived in blocks 11 and 16, and the RandomState finding they prompted was locked into custom_stats.py at turn 10; this intermediate diff output no longer needs verbatim detail."
+    },
+    {
+      "block": 9,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 (turn 10) rewrote custom_stats.py to use np.random.RandomState and return the bootstrap mean, locking in this block's finding that RandomState(42) reproduces the reference value 0.5149927500000001."
+    },
+    {
+      "block": 10,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This intermediate custom_stats.py version (RandomState everywhere) was fully superseded by the turn-13 rewrite executed in block 15 (turn 15), which switched bootstrap_regression_band to default_rng; the pipeline-run line is a pure success echo."
+    },
+    {
+      "block": 11,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 16 (turn 16) re-ran the comprehensive comparison after the final RNG fixes, superseding this intermediate mismatch report; final verification at turn 20 (block 20) confirms all axes."
+    },
+    {
+      "block": 12,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The band-discrepancy investigation this block fed was resolved by the turn-13 default_rng fix executed in block 15 (turn 15), and block 16 re-checked the band values; the choice-vs-randint equivalence test produced no adopted detail beyond that fix."
+    },
+    {
+      "block": 13,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 14 (turn 14) superseded this test by showing default_rng reproduces the reference band, and Turn 14 (turn 14) consumed that conclusion to rewrite bootstrap_regression_band."
+    },
+    {
+      "block": 14,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 14 (turn 14) rewrote bootstrap_regression_band to use default_rng based on this finding, and the rewrite executed successfully in block 15 (turn 15), locking the conclusion into the final file."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This is the terminal echo of Turn 14's heredoc (duplicated verbatim there); its only increment is confirmation that the final custom_stats.py was written and the pipeline ran, and all later verification reads the pickles rather than this echo."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16 (turn 16) digested this comparison's conclusion (all axes pass, only the Panel C legend remains), and block 20 (turn 20) re-verified all axes, legends, and line counts definitively; the bar-height and band values are not referenced again."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 18 (turn 18) re-inspected the same reference legends with fuller detail (titles and location codes), superseding this initial legend check."
+    },
+    {
+      "block": 18,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The Panel C legend fix derived from these legend details was applied at turn 18 (executed in block 19) and verified matching in block 20 (turn 20); the raw legend metadata is not needed thereafter."
+    },
+    {
+      "block": 19,
+      "after_turn": 19,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure operation acknowledgement: the echo of turn 18's pipeline.py edit plus a successful warning-free pipeline run; block 20 (turn 20) independently verifies the result, so deleting this affects no later text."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial file survey of /app: files found are /app/reference/target_figure.png, /app/reference/target_figure.pkl, /app/src/pipeline.py, /app/src/custom_stats.py, /app/src/README.md, /app/data/winequality-white.csv, /app/data/winequality-red.csv, /app/data/wine_combined.parquet, /app/config/figure_spec.json.\n\nKey facts from /app/config/figure_spec.json (full JSON remains on disk and can be re-read with `cat /app/config/figure_spec.json` when per-panel detail is needed): figure size [18, 14], grid 3x2, spacing hspace 0.35 / wspace 0.3, margins left 0.07, right 0.95, top 0.93, bottom 0.06, suptitle \"Wine Quality Composite Analysis\". Data source: wine_combined.parquet. Derived columns: acidity_ratio = fixed acidity / (volatile acidity + 0.01); so2_ratio = free sulfur dioxide / (total sulfur dioxide + 0.01); quality_tier = bins [0, 4, 6, 10] with labels [\"low\", \"mid\", \"high\"]. One panel spec seen in detail: variable so2_ratio, hue wine_type, KDE bw_adjust 1.2, quantiles [0.25, 0.5, 0.75], xlim [0, 1], clip [0, 1]. Six panel specs total define each panel's type/variables/params."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Pre-repair source inspection (superseded — both files have since been rewritten in place; the current implementation is what was written in the later full rewrite). The original pipeline.py contained several panel-rendering bugs and custom_stats.py had `bootstrap_ci` and `bootstrap_regression_band` raising NotImplementedError(\"... not yet implemented\"); both were replaced during the repair.\n\nREADME facts still valid: run with `cd /app/src && python3 pipeline.py`; data in /app/data/, config in /app/config/figure_spec.json, reference output in /app/reference/ (pickled figure — inspect with pickle.load()), output goes to /app/output/."
+        }
+      ],
+      "note": "The repair phase just converged and the pipeline now runs end-to-end, so I've condensed the stale material from that phase: the original buggy source listing and the raw config dump are now short summaries, with the key spec values and file paths kept. The current source files and reference-inspection results stay untouched, and I'm moving on to comparing the generated output against the reference."
+    },
+    {
+      "turn": 15,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Dataset inspection: /app/data/wine_combined.parquet has 6497 rows × 16 columns: fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, free sulfur dioxide, total sulfur dioxide, density, pH, sulphates, alcohol, quality, wine_type, acidity_ratio, so2_ratio, quality_tier. An early output-vs-reference axes dump (pre-final fixes) confirmed both figures have 7 axes with the expected panel labels: ax1 Quality Score vs Volatile Acidity, ax2 Acidity Ratio vs Alcohol, ax3 Density vs Alcohol, ax4 (empty, xlim 0–7, ylim 7–0), ax5 ylabel 'Spearman ρ', ax6 Free/Total SO₂ Ratio vs Density."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "First detailed output-vs-reference comparison (after initial rewrite): both pickled figures (/app/output/composite_figure.pkl vs /app/reference/target_figure.pkl) have 7 axes; all axis labels, x-limits and y-limits matched at that point except Panel D (ax3) ylim, and line counts matched (ax1: 2, ax3: 1, ax6: 6; ax4/ax5: 0). Panel D ylim mismatch was later re-measured after code changes and is tracked in the more recent comparison."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "RNG identification for bootstrap_ci: for quality-3 volatile acidity (sample mean 0.517, n=30, 2000 resamples, seed 42), np.random.RandomState(42) with rs.choice reproduces the reference Panel B bar height 0.5149927500000001 exactly; np.random.default_rng(42) gives 0.5166660000000001. Conclusion: the reference used RandomState-style sampling, and bootstrap_ci was accordingly implemented with np.random.RandomState."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Environment and Panel D regression bootstrap test: NumPy 1.26.4; density/alcohol finite pair count n=6497. Direct quadratic bootstrap (500 resamples, RandomState(42) via rs.choice, 200-point smooth, 2.5/97.5 percentiles) gives hi max 51.46843931274043, lo min 7.838716049085269, versus reference hi max 52.534147982851024, lo min 7.879010281700539 — RandomState alone does not reproduce the reference band."
+        }
+      ],
+      "reminder": "soft",
+      "note": "I have condensed the earlier data-inspection and figure-comparison outputs, keeping only the concrete findings (dataset shape, RNG behavior, axis-match results) since the detailed printouts are no longer needed; the source files and the latest comparison outputs remain untouched."
+    },
+    {
+      "turn": 18,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Early comparison (before the RandomState fix): Panel D regression line matched the reference exactly (first 5 y-values identical: 13.16100286, 13.04723456, 12.93481762, 12.82375204, 12.71403782). Panel B bars mismatched, e.g. quality-3 bar out 0.517 vs ref 0.5149927500000001 — this prompted the RNG investigation that identified np.random.RandomState(42) as the reference sampler for bootstrap_ci."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Rewrote /app/src/custom_stats.py so bootstrap_ci uses np.random.RandomState for resampling, then ran `python3 pipeline.py` — figure saved with one benign warning ('No artists with labels found to put in legend...'). This RandomState version of custom_stats.py was later superseded by the default_rng-based rewrite (current on-disk implementation)."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Comparison after the RandomState-based bootstrap_ci: Panel B bars still mismatched, max diff 0.0011160000000000059; Panel D ylim out=(5.657229885902511, 53.64992547592319) vs ref=(5.646253396643015, 54.76690486790855); all other axes (0, 1, 2, 4, 5, 6) had matching xlim/ylim. Superseded by the later default_rng comparison."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Panel D fill_between comparison on the pre-default_rng output: collections were compared between output and reference and a diff of 1.0657086701105953 was printed (band still wrong at that stage). Also verified that np.random.RandomState(42) with .choice(100, size=100, replace=True) produces exactly the same draws as .randint variants — choice and randint share the same RandomState stream."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Panel D bootstrap RNG test (density/alcohol, n=6497 finite pairs, quadratic fit, 500 resamples, 200-point smooth): np.random.default_rng(42) gives hi max 52.53831118646039, lo min 7.837109869273172; global seed / RandomState gives hi max 51.46843931274043, lo min 7.838716049085269; reference values are hi max 52.534148, lo min 7.879010. default_rng is by far the closest, so the implementation was switched to default_rng."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Current on-disk /app/src/custom_stats.py: bootstrap_regression_band uses np.random.default_rng(seed) with rng.choice(n, size=n, replace=True), fitting degree-degree polynomials per resample and evaluating on a 200-point smooth curve, returning x_smooth, y_smooth, lo_band, hi_band, coeffs with 2.5/97.5 percentiles. `python3 pipeline.py` runs successfully ('Figure saved to /app/output/') with only the benign legend warning. Full source is on disk and re-readable."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Latest output-vs-reference comparison (after default_rng rewrite): all axes (Ax 0–6) xlim/ylim now OK. Panel B bars still mismatch: Ref [0.5149927500, 0.4581333565, 0.3895678449, 0.3139230695, 0.2887027132, 0.2908848575, 0.2969550000] vs Out [0.5149927500, 0.4577319792, 0.3895964043, 0.3139616864, 0.2887971362, 0.2913128756, 0.2980710000] — first bar now exact, remaining diffs ≤ ~0.0012. Panel D band: Out hi max 52.538311 vs Ref 52.534148; Out lo min 7.837110 vs Ref 7.879010. Panel D ylim: Out (5.602049803413811, 54.77337125231975) vs Ref (5.646253396643015, 54.76690486790855)."
+        },
+        {
+          "op": "drop",
+          "block": 17
+        }
+      ],
+      "reminder": "soft",
+      "note": "The debugging history has piled up, so I've condensed the repeated figure-comparison outputs and superseded code rewrites into short notes that keep the exact reference values and remaining mismatches, and dropped one legend check that a later, more detailed check fully superseded."
+    },
+    {
+      "turn": 21,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Initial full in-place rewrite of /app/src/custom_stats.py and /app/src/pipeline.py via heredocs: custom_stats.py implemented bootstrap_ci and bootstrap_regression_band (replacing the NotImplementedError stubs); pipeline.py renders the six panels (A–F) from wine_combined.parquet per figure_spec.json and saves /app/output/composite_figure.png (dpi=150, bbox_inches='tight') plus /app/output/composite_figure.pkl via pickle, with panel titles like 'F. SO₂ Ratio Distribution + Quartiles'. This was the first-pass version; both files were subsequently patched (bootstrap RNG and Panel C legend), and the current on-disk source can be re-read directly, so the verbatim heredoc text is no longer needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "Reference-figure legend inspection (/app/reference/target_figure.pkl): Ax 0 legend title 'Type', entries ['red', 'white'], loc code 2; Ax 2 legend title '', entries ['Red', 'White'], loc code 1; Ax 3 legend title '', entries ['Quadratic fit', '95% CI'], loc code 1; Ax 6 legend title 'Type', entries ['red', 'white'], loc code 0. This inspection informed the Panel C legend fix (capitalized 'Red'/'White', upper right); the final verification has since confirmed all output legends match the reference."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "Applied the Panel C legend patch to /app/src/pipeline.py: replaced the per-wine-type auto-labeled KDE legend with explicit legend_handles built from Line2D([0],[0], color=color, linewidth=2, label=wtype.capitalize()), giving entries 'Red'/'White', and called ax2.legend(handles=legend_handles, loc='upper right'); also set xlim/ylim from pcfg and title 'C. Acidity Ratio vs Alcohol (KDE)' (loc='left'). After the patch, `python3 pipeline.py` ran successfully and saved the figure. The fix is already reflected in the on-disk pipeline.py and verified by the final comparison."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The figure pipeline now passes the final output-vs-reference verification, so I have condensed the stale material from the repair phase — the original full-file rewrite heredoc, the reference legend inspection, and the Panel C legend patch log — into short notes of what each established, keeping the key conclusions."
+    }
+  ]
+}

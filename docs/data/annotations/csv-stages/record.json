@@ -1,0 +1,208 @@
+{
+  "id": "csv-stages",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "54175e30ae892512fc00fa134b1440f6feeed3d8205b7b9c4e3efd2e50a36411",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The `find` listing was a locating result superseded in full by the complete reads of every file it pointed to (blocks 5-12, through turn 12), and run_pipeline.sh's stage flow was digested into subsequent analysis; neither was ever needed verbatim afterward."
+    },
+    {
+      "block": 3,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial screen (validate.py tail, lines 128-166) was re-displayed identically in block 9 at turn 9, so it is superseded in full by that later view."
+    },
+    {
+      "block": 4,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Its expected-report tail values (monthly/discount/crosstab) were last used verbatim at turn 18 for diagnosing the shifted cross-tab and low totals; from turn 19 onward the work is source-level bug fixing and the turn-23 run regenerates/confirms all values, so only the conclusion (expected report tail seen) needs to survive; it is a data block so gist, not drop."
+    },
+    {
+      "block": 6,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The rolling-average code analyzed at turns 6-7 was never modified or referenced again; turn 16's grep confirmed the only transform.c fix (month cap, located in block 7) and turn 17's rebuild ran transform successfully, so this tail's verbatim details were no longer needed."
+    },
+    {
+      "block": 7,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's sed fixed the month cap on line 9 and turn 16's grep confirmed the change; turn 17's pipeline run rebuilt and executed transform successfully, and transform.c's original text was never needed again."
+    },
+    {
+      "block": 8,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15 removed the incorrect top-5 sort pipe (confirmed by grep at turn 16), and turn 19's run produced a report exactly matching the expected output, confirming aggregate.sh's queries correct; the verbatim SQL was not needed afterward."
+    },
+    {
+      "block": 9,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This partial tail of validate.py (main(), lines 128-166) was never edited and its check names/usage output were last needed to interpret the turn-18 validation run; turns 20-23 edit only lines 42-110 (verified against blocks 10/20/21/22, not this tail) and turn 24 only consumes PASS/FAIL conclusions, so the verbatim source is dead after turn 19."
+    },
+    {
+      "block": 11,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 11,
+        "kind": "drop"
+      },
+      "guard": "literal",
+      "reused": [
+        "12252306",
+        "12782581",
+        "15568501",
+        "15779979",
+        "34586"
+      ],
+      "visible_reuse": [],
+      "cause": "The entire visible content (expected report lines 15-53) is an exact duplicate of block 4, which is kept, and turn 11's re-read commands produced the fuller outputs in block 12; this block carries zero information increment."
+    },
+    {
+      "block": 12,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The expected-report head values (grand total 372022093.04, region totals), Makefile, and CSV headers were last used at turns 18-19 to quantify the dedup/total mismatch; after the dedup fix at turn 19 and the report-match PASS the exact values are never cross-checked again, and the final answer states only conclusions about the bugs fixed; data block, so gist rather than drop."
+    },
+    {
+      "block": 13,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This baseline failing run (181 invalid rows, wrong totals) was superseded by the post-fix run in block 17 at turn 17; its diagnostic conclusions had already been transcribed into Turn 15's analysis and the applied fixes."
+    },
+    {
+      "block": 14,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This first report.txt snapshot was superseded by the corrected report in block 18 at turn 18 after the three initial fixes; its discrepancies were already digested into the bug analysis."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's analysis digested the awk findings (181 quantity fields with leading spaces matching the 181 invalid count; discount/unit_price formats clean) and turn 15 applied the .strip() fix; the raw awk output was not needed afterward."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The 181-count diagnosis and the three grep confirmations are fully digested by Turn 16 in the same turn; from turn 17 onward all effects are re-verified by full pipeline runs and neither the awk count nor the grep outputs are cited again, so only the state 'all three fixes applied' needs to survive."
+    },
+    {
+      "block": 17,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This second failing run was superseded by the third run in block 19 at turn 19 after the dedup fix; its remaining failures were already digested into Turn 17/Turn 18's analysis."
+    },
+    {
+      "block": 18,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The dedup counts (356 vs 38 duplicates) were consumed by Turn 18's dedup-key fix at turn 18, and this intermediate report snapshot was superseded by the matching report in block 19 at turn 19."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 16,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 20,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "append",
+          "text": "FIXES APPLIED SO FAR (all under src/): (1) ingest.py: quantity_raw = row[\"quantity\"].strip() — 181 CSV rows had leading spaces in quantity and were being rejected as invalid; (2) transform.c: month cap changed from `if (month > 11) month = 11;` to `if (month > 12) month = 12;`; (3) aggregate.sh: removed the redundant `| sort -t'|' -k3 -rn` after the Top-5 query (it re-sorted by revenue instead of quantity); (4) ingest.py dedup: key changed from (date, region, product_id) to (date, region, product_id, salesperson) — investigation showed the old key counted 356 duplicates while including salesperson gives 38, so 318 legitimate rows were being dropped. After these fixes the report matches data/expected_report.txt exactly (Report match: PASS). Remaining failures are inside validate.py's own checks: Monthly totals (sum 372022093.03 vs grand total 372022093.04, diff 0.01) and Cross-tab consistency (East crosstab sum 0.00 vs 86564942.32; North 34137104.83 vs 82515806.31; South 86564942.33 vs 84533608.21; West 82515806.32 vs 84270631.38)."
+        },
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Pipeline layout (from run_pipeline.sh): cd /app; make clean && make; python3 src/ingest.py pipeline.db; ./transform pipeline.db; bash src/aggregate.sh pipeline.db > report.txt; python3 src/validate.py report.txt data/expected_report.txt pipeline.db. Files present: run_pipeline.sh, Makefile, src/{ingest.py, transform.c, aggregate.sh, validate.py}, data/{expected_report.txt, sales_q1.csv, sales_q2.csv}. Only files under src/ may be modified."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "transform.c: extract_month parses date+5 (YYYY-MM-DD) with month cap fixed to >12; extract_quarter = (month-1)/3 + 1. Reads raw_sales, computes revenue per row, INSERTs into computed_sales (with month/quarter), accumulates all_sales entries, qsorts them, then computes rolling averages per region group and inserts into rolling_avg. Prints 'Transform complete.' to stderr. This stage is now correct — the generated report matches expected."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "aggregate.sh: emits report.txt sections via sqlite3 on the DB: Revenue by Region (region|SUM(revenue)), Grand Total, Top 5 Products by Quantity (GROUP BY product_id ORDER BY total_qty DESC LIMIT 5 — the trailing sort pipe was removed as a fix), Monthly Revenue, Avg Discount by Salesperson, and Revenue: Region x Quarter (correlated subqueries per quarter=1..4 over SELECT DISTINCT region), ending with '=== END REPORT ==='. This stage is now correct — report matches expected."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Data files: sales_q1.csv has 2081 lines, sales_q2.csv has 1621 lines (3700 data rows total; both have header date,region,product_id,quantity,unit_price,discount_pct,salesperson). expected_report.txt begins with region totals Central|34137104.83, East|86564942.32, North|82515806.31, South|84533608.21, West|84270631.38 and Grand Total 372022093.04. Makefile: gcc -O2 -Wall -o transform src/transform.c -lsqlite3; clean removes transform, pipeline.db, report.txt."
+        },
+        {
+          "op": "drop",
+          "block": 3
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "drop",
+          "block": 16
+        },
+        {
+          "op": "drop",
+          "block": 17
+        },
+        {
+          "op": "drop",
+          "block": 18
+        }
+      ],
+      "note": "The pipeline is now producing the expected report exactly, so I've condensed the earlier file dumps, intermediate run logs, and fix records into short summaries of the applied fixes and each component's structure, keeping the latest validation output intact since the remaining failures are in validate.py itself."
+    }
+  ]
+}

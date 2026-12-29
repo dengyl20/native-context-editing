@@ -1,0 +1,175 @@
+{
+  "id": "n-body",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "82adcb56d19740f5ad8f8b5797f41b42ab10b5c488a11c48ef9572789169cdaf",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The baseline's physics (constants, leapfrog scheme, Plummer generator) was fully consumed by the final C-extension implementation written at turn 17 (block 18); the file remains importable on disk and no later turn references its verbatim content, so only 'baseline read, defines G/EPS/DT, leapfrog, generate_plummer_sphere' needs to remain."
+    },
+    {
+      "block": 3,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The skeleton's three TODO functions were fully implemented by the final version written at turn 17 (block 18); signatures and requirements now live in the implemented file, so only 'skeleton had compute_accelerations_optimized / simulate_optimized / compute_energy_optimized to fill in' needs to remain."
+    },
+    {
+      "block": 5,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 12 (turn 12), which rewrote nbody_optimized.py as a C-extension wrapper after the NumPy version proved slower than baseline at N=5000; only the fact that a NumPy direct-sum version was written first and abandoned needs to remain."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "review",
+      "cause": "Death event: this is the sanity test of the first NumPy-vectorized implementation, which was digested at turn 6 (Turn 6's analysis) and whose approach was abandoned after the turn-6 benchmark showed it slower than baseline at N=5000, then fully replaced by the C-extension rewrite at turns 11-18; forward scan of turns 7-24 shows no later text cites the 0.373s/3.03e-11 values, no tool call depends on its output, and the final report (turns 23-24) only describes the C-extension solution, so this dead-end test result can be dropped."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) already extracted the key conclusions (machine-epsilon accuracy but only 0.8x speedup at N=5000 due to the huge (n,n,3) intermediate) and decided to switch to a C extension; the verbatim timing table is never referenced again."
+    },
+    {
+      "block": 8,
+      "after_turn": 10,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure terminal-echo artifact: the nproc/which gcc keystrokes shown here never executed because the benchmark was still running, and they were re-issued and answered with real output in block 10 (turn 10); this block carries zero information later text needs."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 11 (turn 11) shows the C library compiled successfully with gcc/OpenMP, confirming the toolchain; the verbatim probe output (paths, versions) is no longer needed, only the conclusion that 64 cores and gcc 14.2 were available."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 13 (turn 13), which rewrote the wrapper to replace the slow per-element Python loops in simulate_optimized with NumPy vector updates; no later turn needs this intermediate version's content."
+    },
+    {
+      "block": 13,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 18 (turn 17), the final rewrite that added the OMP_NUM_THREADS environment default; only 'second C-wrapper draft, replaced by final version' needs to remain."
+    },
+    {
+      "block": 14,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The 64-thread slowdown it exposed was diagnosed via blocks 15 and 17 and fixed in turn 17's final wrapper (OMP_NUM_THREADS default); the raw 14.171s result is not needed afterward, only the conclusion that default 64-thread OpenMP was pathologically slow."
+    },
+    {
+      "block": 15,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 17's full thread-count sweep at turn 17, which subsumes this single 4-thread data point and established the final threading decision."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Its conclusion (1-2 threads optimal, more threads slower) was locked into the final wrapper written at turn 17 (block 18); the verbatim sweep table is not needed afterward."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 8,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 17,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "First implementation attempt (superseded): wrote /app/nbody_optimized.py as a pure-NumPy vectorized O(n^2) direct sum (full (n,n,3) difference arrays, diagonal masked out, plus NumPy leapfrog and energy functions). The file has since been completely rewritten to use a C/OpenMP extension; this block is only a record of the abandoned NumPy approach."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Test of the abandoned NumPy version: N=500, 5 steps → total time 0.373s, initial energy -0.2962972159, final energy -0.2962972158, energy drift 3.03e-11 (physics and energy conservation correct)."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Benchmark of the abandoned NumPy version vs baseline (max rel error ≤ 1.8e-15 at all sizes): N=500: 151.4ms vs 22.0ms (6.9x); N=1000: 453.0ms vs 79.3ms (5.7x); N=2000: 1838.6ms vs 416.6ms (4.4x); N=5000: 11722.3ms vs 15010.3ms (0.8x — slower than baseline). Conclusion: the NumPy direct sum is memory-bound and fails the ≥5x speedup target at N=5000, which motivated the C/OpenMP rewrite."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Environment facts: nproc = 64 cores; gcc 14.2.0-19 available at /usr/bin/gcc; NumPy headers at /usr/local/lib/python3.11/site-packages/numpy/core/include."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Earlier (superseded) copy of the ctypes wrapper for /app/nbody_optimized.py that loads /app/nbody_c.so and binds compute_accelerations, leapfrog_step and compute_energy with ndpointer signatures. The file has since been rewritten; the current version is the one being benchmarked now. Kept only as a record of the first C-wrapper attempt."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The initial NumPy-only attempt has been superseded by the current C/OpenMP implementation, so I've condensed the old file contents and its benchmarks into short conclusions (keeping the timing numbers for comparison), removed a duplicated fragment of benchmark output, and tightened the environment-info note. Everything related to the current C implementation and the ongoing thread-scaling investigation is left untouched."
+    },
+    {
+      "turn": 20,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Full source of /app/nbody_baseline.py (still on disk, can be re-read if needed): direct O(n^2) pairwise softened-gravity baseline. Constants: G=1.0, EPS=0.01, DT=0.001. Force: F_ij = G*m_i*m_j*(r_j-r_i)/(|r_j-r_i|^2+eps^2)^(3/2). Leapfrog integrator: v(t+dt/2) = v(t)+a(t)*dt/2; x(t+dt) = x(t)+v(t+dt/2)*dt; recompute a at new positions; v(t+dt) = v(t+dt/2)+a(t+dt)*dt/2. Exposes generate_plummer_sphere(), compute_accelerations_direct(), compute_energy_direct(), simulate(), benchmark_acceleration(), and the constants G, EPS, DT. Its __main__ prints total time, initial/final energy, energy drift, and acceleration times for N=200/500/1000."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Original skeleton of /app/nbody_optimized.py (fully superseded — the file has since been rewritten twice as a C/OpenMP ctypes wrapper). Requirements it stated: same physics constants G=1.0, EPS=0.01, DT=0.001; same leapfrog scheme; same generate_plummer_sphere() initial conditions; acceleration must match baseline within relative tolerance 1e-3; energy conservation required. Entry point must remain the Python functions in /app/nbody_optimized.py."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "First C-wrapper version of /app/nbody_optimized.py: loads /app/nbody_c.so via ctypes, binds compute_accelerations, leapfrog_step and compute_energy with ndpointer(float64, C_CONTIGUOUS) signatures, implements compute_accelerations_optimized / simulate_optimized / energy via the C library. Superseded by the current version, which additionally sets os.environ.setdefault('OMP_NUM_THREADS', '2') before importing the library (to avoid 64-thread oversubscription); otherwise the wrapper logic is the same."
+        },
+        {
+          "op": "append",
+          "text": "OpenMP thread-count diagnosis (why the current wrapper defaults OMP_NUM_THREADS=2): the first C version ran with the default 64 threads and took 14.171s for N=500, 5 steps (physics already correct: initial energy -0.2962972159, drift 3.03e-11). With OMP_NUM_THREADS=4 the same N=500 acceleration call took only ~0.001s. Thread scaling at N=5000 (single acceleration call, after warm-up): 1 thread 134.4ms, 2 threads 122.7ms, 4 threads 195.9ms, 8 threads 200.7ms, 16 threads 298.5ms, 32 threads 404.1ms, 64 threads 1091.8ms — more threads hurt (oversubscription on the 64-core box), so 2 threads was chosen as the default."
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "drop",
+          "block": 17
+        }
+      ],
+      "reminder": "soft",
+      "note": "The context had accumulated several full file dumps and OpenMP timing experiments that have served their purpose, so I condensed them into short summaries — preserving the key constants, requirements, and timing numbers — and I'm continuing with the task."
+    }
+  ]
+}

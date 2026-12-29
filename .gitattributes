@@ -1,0 +1,4 @@
+# The example catalog pins the byte representation of the published traces.
+docs/data/annotations/**/*.json text eol=lf
+docs/data/annotations/**/*.jsonl text eol=lf
+docs/data/annotations/index.json text eol=lf

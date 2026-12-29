@@ -1,0 +1,173 @@
+{
+  "id": "decisions",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "8781a96802aebe50755fabb5428f6574d5b95b05dbbf7db9e0f757b9e9160c23",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The schema/generation facts were last genuinely needed when Turn 13 (turn 13) issued the trajectory's final schema-dependent SQL; after that only result verification and final summary remained, and the full script persists on disk at /app/setup_db.py for re-reading."
+    },
+    {
+      "block": 3,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The table counts were transcribed into Turn 3's analysis at turn 3 and the sample rows were superseded when turn 3's solve.py loaded the full tables; the schema details were last required for Turn 13's (turn 13) final SQL queries, with no commands issued afterwards."
+    },
+    {
+      "block": 4,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "All result values printed here were re-printed in full from /app/analysis.json in block 11 (turn 11), and the cycle-edge list was last reused by Turn 13's verification command at turn 13; the script itself persists at /app/solve.py."
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5 (turn 5) and Turn 6 (turn 6) analyses already digested these verification results (root-2 children, node-34 edges, disconnected-node parent chains) into their reasoning; all later turns re-query the database directly."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's analysis (turn 6) digested the weakest-path costs, cycle-node scores, and parent checks for nodes 64/16/173; no later turn references this block's details."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's analysis (turn 7) digested the full per-root path enumeration, confirming all five weakest paths are minimal; no later turn references it."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's analysis (turn 8) digested the reachability checks for node 156 and the consistency of the disconnected-nodes list; subsequent verification re-queries the database directly."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's analysis (turn 9) digested the structural validation (all assertions passed; the trailing NameError was a print-formatting issue only), and the final result values are re-printed in full in block 11 (turn 11)."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure boilerplate completion-confirmation prompt with zero information increment; Turn 10 (turn 10) already responded to it and no later text depends on it."
+    },
+    {
+      "block": 11,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This is a turn-10 validation printout of the already-written analysis.json; its details (the null-propagated node list 38/101/120/152/174, cycle counts, anomaly counts) were last used by turn 12's analysis which digested and confirmed them, and turns 13-14 perform fresh, more detailed trace verifications (root-1 computation, node 129/151 checks) that do not reference this block's literal output; the final turns 14-15 cite only conclusions (3 cycles, 28 disconnected, 18 anomalies) which survive in a gist, and the deliverable is the analysis.json file itself, not this intermediate printout."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12's analysis (turn 12) digested the parent/child checks confirming nodes 38, 101, 120, 152, 174 are null-consensus leaves, locking in the conclusion."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure boilerplate completion-confirmation prompt with zero information increment; Turn 13 (turn 13) already responded to it and no later text depends on it."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 5,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 11,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Initial verification of /app/analysis.json: cycles = [[16,62,88,92],[34,41,45,52,159],[117,124,127,156,191]]; disconnected_nodes count 28; rating_anomalies count 18; node_scores has 200 entries; weakest_paths has keys '1'-'5'. Spot-checked root scores, e.g. root 1: raw_consensus 2.29, num_raters 7, propagated_score 2.37, support_ratio 0.62. Sample anomalies: node 4/user 14/count 4, node 10/user 1/count 6, node 15/user 16/count 4."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Spot-checks against the DB: edges from node 62 are 62|16|opposes and 62|192|supports; no edge parents exist outside roots 1-5 and nodes that are also children. Weakest-path cost recomputation from node_scores confirmed the stored paths (e.g. root 1 path [1,130]). Cycle nodes correctly have propagated_score = None while retaining raw consensus values, e.g. node 156: raw 2.62 / 8 raters / support 0.5; node 159: 1.75 / 4 / 1.0; node 191: 3.67 / 6 / 0.5; node 117: 3.11 / 9 / 1.0; node 124: 3.4 / 5 / 1.0; node 127: 3.44 / 9 / 1.0."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Exhaustive leaf-path enumeration (excluding the 14 cycle edges) confirmed the weakest paths are minimal: root 2 → [2,34] cost 2.40 (lowest of 17 leaf paths); root 3 → [3,168,200] cost 6.42 (lowest of 14); root 4 → [4,152] cost 2.00 (lowest of 18); root 5 → [5,19] cost 5.00 (lowest of 17). Root 1's path [1,130] was checked earlier. All stored weakest_paths match the minimum-cost leaf paths."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Verified node 156 is NOT in disconnected_nodes (it is reachable from root 3); disconnected_nodes confirmed as [6,16,40,41,45,52,57,59,64,69,71,88,92,102,110,113,117,120,124,125,127,146,159,164,166,173,177,191]. Root 3's children: 156, 78, 91, 168, 94, 36; node 156's children: 191 (cycle edge) and 100."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Structural validation of /app/analysis.json: all assertions passed — 3 cycles, 200 node_scores entries each containing raw_consensus/num_raters/propagated_score/support_ratio, 5 weakest_paths each starting at its root with length >= 2, and list-typed disconnected_nodes and rating_anomalies. A trailing NameError came only from a print-statement typo ('cycles' instead of d['cycles']) after the assertions had already passed; the file itself is valid JSON per `python3 -m json.tool`."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The analysis output has been written and fully validated, so I have condensed the intermediate verification logs into their key conclusions — cycles, disconnected nodes, anomalies, and weakest-path checks — while keeping the final results and pending completion confirmation intact."
+    },
+    {
+      "turn": 14,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Read /app/setup_db.py (reference generator for /app/decision_graph.db, seed 20250101). Schema: nodes(id, title, content, node_type); edges(id, parent_id, child_id, edge_type); cross_links(id, source_id, target_id); users(id, username, created_at); ratings(id, user_id, node_id, score, timestamp). Data facts: 25 users with IDs 1-25, usernames \"user_{id}\"; ~1500 ratings with scores 1-5 and 2024 timestamps; generator comments mention 14 (node,user) anomaly pairs each getting 4-6 duplicate ratings and 12 nodes reserved with zero ratings. DB is already built; no need to rerun."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Confirmed schema via sqlite3 .schema (matches setup_db.py). Query results: node_type counts — alternative|65, claim|65, evidence|65, root|5 (200 nodes total, roots are 1-5). Ratings rows look like (id, user_id, node_id, score, timestamp), e.g. 1|2|134|4|2024-07-31T22:15:35. Sample edges show parent/child pairs such as 1|62, 1|129, 155|25, 148|116."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Created /app/solve.py (still on disk) which loads all edges, builds children/parents maps, detects cycles, computes node_scores, weakest paths, disconnected nodes, and rating anomalies, and wrote results to /app/analysis.json. Key output: cycles [[16,62,88,92],[34,41,45,52,159],[117,124,127,156,191]]; 14 cycle edges: (16,92),(34,52),(41,159),(45,34),(52,41),(62,16),(88,62),(92,88),(117,127),(124,156),(127,124),(156,191),(159,45),(191,117); weakest paths root1=[1,130], root2=[2,34], root3=[3,168,200], root4=[4,152], root5=[5,19]; 28 disconnected nodes; 18 rating anomalies. Script completed successfully."
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Final verification script on /app/analysis.json — all checks passed. Confirmed 3 cycles, 200 node_scores entries, 28 disconnected nodes (list matches earlier verified list), and 18 rating anomalies. Full anomaly list (node, user, count): (4,14,4), (10,1,6), (15,16,4), (25,24,5), (52,20,6), (69,25,4), (76,3,4), (85,18,5), (92,25,5), (96,9,4), (97,18,4), (123,9,5), (123,14,4), (133,4,4), (134,2,4), (141,2,6), (157,11,5), (185,1,4). Also printed counts/lists of nodes with null raw_consensus and null propagated_score, which were consistent with expectations (cycle nodes have propagated_score None)."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Leaf-node spot check against DB: nodes 38, 101, 120, 152, 174 all have no children. Parents: 38←44, 101←111, 120←92, 152←4, 174←198. Node 120's only parent is cycle node 92, so 120 is correctly unreachable from roots; 152 is reachable from root 4 (matches weakest path [4,152])."
+        },
+        {
+          "op": "drop",
+          "block": 13
+        }
+      ],
+      "reminder": "soft",
+      "note": "The analysis and all verification are done, so I have condensed the database exploration, the solver script output, and the later spot-check logs into short summaries preserving the key results, and removed the empty confirmation prompts. Everything needed to finalize or re-check /app/analysis.json remains in place."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "tracker-schema",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "56f868203d654646f95f6fdc656562c09ca6e440dc45db1d57679910ec7b2b28",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "By turn 11 every v1 file read here had been rewritten on disk (the five smaller files at turn 2, store.py rebuilt at turn 10) and turn 11's basic test suite (block 11) verified the v2 implementation end-to-end, so the verbatim v1 source is fully superseded; only 'the v1 codebase was read and replaced' needs to remain."
+    },
+    {
+      "block": 3,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This was only the shell echo of turn 2's file-writing heredocs; turn 11's test suite (block 11) verified the actual on-disk contents of all modules, superseding the echoed text, and the misleading store.py portion was already corrected by block 4."
+    },
+    {
+      "block": 4,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's commands rebuilt /app/tracker/store.py from the seven generated parts (block 10 confirms 443 lines containing migrate_v1_to_v2), superseding this block's evidence that the original heredoc write failed and store.py was still v1."
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This block was a silent no-output result from a failed python heredoc; turn 6's wc/head/grep commands (block 6) directly re-established store.py's actual state, so this empty output carries zero information increment."
+    },
+    {
+      "block": 6,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's rebuild of store.py (443 lines with migrate_v1_to_v2, confirmed in block 10) superseded this confirmation that store.py was still the 117-line v1 version; only 'the first store.py rewrite failed and was detected here' retains navigational value."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 7's response abandoned the /tmp/gen_store.py script approach after this 'No such file or directory' error and switched strategies; the failed attempt produced no adopted conclusion and was never referenced again."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 8's response abandoned the base64-encoding experiment after this output and switched to building the file via Python line-lists; the encoded test string was never used and yielded no adopted conclusion."
+    },
+    {
+      "block": 9,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's commands concatenated all /tmp/_store_part*.txt files into /app/tracker/store.py (confirmed in block 10), consuming these intermediate part-generation outputs; only 'store.py was assembled from 7 generated parts' needs to remain."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11's full basic test suite (block 11) verified the rewritten store.py end-to-end, superseding this intermediate write confirmation (443 lines, migrate_v1_to_v2 present)."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11's response recorded the conclusion 'All basic store tests pass' and moved on to advanced testing; the per-assertion test output has been digested into that conclusion."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 12,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial inventory: /app/tracker contained models.py, export.py, compare.py, __init__.py, store.py, query.py (v1, __version__ '1.0.0'). v1 __init__.py exported: Experiment, Run, MetricValue, SQLiteStore, search_experiments, search_runs, export_experiment_json, export_runs_csv, compare_runs. The v1 store.py (SQLite, v1 schema with params/metrics JSON, log_param/log_metric/end_run style API) has since been fully replaced by the v2 implementation on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Wrote v2 versions of the tracker modules via heredocs: models.py (Experiment with tags/lifecycle_stage, MetricValue, MetricPoint with step tracking, Run, plus v2 compare helper logic), query.py, export.py, compare.py, and __init__.py now reporting __version__ '2.0.0' and exporting the v1 names plus MetricPoint, SQLiteStore, migrate_v1_to_v2, search_runs_v2, export_experiment_json_v2, compare_runs_v2. All files are written to /app/tracker/."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "First basic-test attempt failed with ImportError: cannot import name 'migrate_v1_to_v2' from 'tracker.store' — at that point store.py was still the v1 file (117 lines, no migrate_v1_to_v2). This failure was superseded: store.py was subsequently rebuilt and the same basic test suite passes."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Successfully rebuilt /app/tracker/store.py by generating it in seven part files (/tmp/_store_part1.txt … /tmp/_store_part7.txt) and concatenating them; final store.py is 443 lines and defines migrate_v1_to_v2(db_path). The v2 schema includes a metrics table with step tracking, run_artifacts (path, md5_hash, artifact_type default 'file', logged_at), and run_lineage (child_run_id/parent_run_id) tables; migration is idempotent, uses a metrics_v1_backup table and drops it when finished."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Basic test suite for the rebuilt store.py passed: import tracker prints 2.0.0. Verified OK: v1 create_experiment, create_run, log_param, log_metric and end_run each emit exactly one DeprecationWarning; experiment tags; create_run_v2; metric history (MetricPoint); params v2; lifecycle (set to archived works, invalid lifecycle stage raises ValueError); get_run returns v2 data (params lr='0.01', epochs='10', 'accuracy' present in metrics). Final output: 'All basic tests passed!'."
+        }
+      ],
+      "note": "The core v2 implementation phase is complete and the basic test suite passes, so I've compressed the intermediate investigation and the failed/repeated file-writing attempts into short notes, keeping the key outcomes: what the v1 package exported, how store.py was rebuilt, and exactly which behaviors the passing tests verified."
+    },
+    {
+      "turn": 15,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

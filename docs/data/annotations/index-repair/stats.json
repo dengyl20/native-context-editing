@@ -1,0 +1,283 @@
+{
+  "decisions": [
+    {
+      "turn": 11,
+      "context": 18964,
+      "before_blocks": 12,
+      "after_blocks": 12,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 12,
+      "context": 19764,
+      "before_blocks": 13,
+      "after_blocks": 13,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 16,
+      "context": 21675,
+      "before_blocks": 17,
+      "after_blocks": 17,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 21,
+      "context": 25342,
+      "before_blocks": 22,
+      "after_blocks": 17,
+      "text_saved": 2415,
+      "changes": [
+        {
+          "address": 22,
+          "before": 0,
+          "after": 283
+        },
+        {
+          "address": 19,
+          "before": 924,
+          "after": 213
+        },
+        {
+          "address": 14,
+          "before": 243,
+          "after": 0
+        },
+        {
+          "address": 15,
+          "before": 276,
+          "after": 0
+        },
+        {
+          "address": 16,
+          "before": 433,
+          "after": 0
+        },
+        {
+          "address": 17,
+          "before": 342,
+          "after": 0
+        },
+        {
+          "address": 18,
+          "before": 500,
+          "after": 0
+        },
+        {
+          "address": 20,
+          "before": 193,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "turn": 23,
+      "context": 25200,
+      "before_blocks": 19,
+      "after_blocks": 19,
+      "text_saved": 17006,
+      "changes": [
+        {
+          "address": 2,
+          "before": 1448,
+          "after": 185
+        },
+        {
+          "address": 3,
+          "before": 3486,
+          "after": 106
+        },
+        {
+          "address": 4,
+          "before": 2102,
+          "after": 76
+        },
+        {
+          "address": 5,
+          "before": 1856,
+          "after": 81
+        },
+        {
+          "address": 6,
+          "before": 1298,
+          "after": 66
+        },
+        {
+          "address": 8,
+          "before": 1835,
+          "after": 90
+        },
+        {
+          "address": 9,
+          "before": 2719,
+          "after": 100
+        },
+        {
+          "address": 10,
+          "before": 999,
+          "after": 89
+        },
+        {
+          "address": 11,
+          "before": 533,
+          "after": 65
+        },
+        {
+          "address": 12,
+          "before": 630,
+          "after": 84
+        },
+        {
+          "address": 13,
+          "before": 287,
+          "after": 80
+        },
+        {
+          "address": 21,
+          "before": 751,
+          "after": 67
+        },
+        {
+          "address": 23,
+          "before": 304,
+          "after": 153
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        21
+      ],
+      "tokens": 26020,
+      "supervised": 3176
+    },
+    {
+      "turns": [
+        22,
+        23
+      ],
+      "tokens": 26631,
+      "supervised": 1526
+    },
+    {
+      "turns": [
+        24,
+        26
+      ],
+      "tokens": 9300,
+      "supervised": 223
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      1448,
+      1448
+    ],
+    [
+      4934,
+      4934
+    ],
+    [
+      7036,
+      7036
+    ],
+    [
+      8892,
+      8892
+    ],
+    [
+      10190,
+      10190
+    ],
+    [
+      10952,
+      10952
+    ],
+    [
+      12787,
+      12787
+    ],
+    [
+      15506,
+      15506
+    ],
+    [
+      16505,
+      16505
+    ],
+    [
+      17038,
+      17038
+    ],
+    [
+      17668,
+      17668
+    ],
+    [
+      17955,
+      17955
+    ],
+    [
+      18198,
+      18198
+    ],
+    [
+      18474,
+      18474
+    ],
+    [
+      18907,
+      18907
+    ],
+    [
+      19249,
+      19249
+    ],
+    [
+      19749,
+      19749
+    ],
+    [
+      20673,
+      20673
+    ],
+    [
+      20866,
+      20866
+    ],
+    [
+      21617,
+      19202
+    ],
+    [
+      19506,
+      19506
+    ],
+    [
+      21579,
+      4573
+    ],
+    [
+      4634,
+      4634
+    ],
+    [
+      5252,
+      5252
+    ],
+    [
+      5313,
+      5313
+    ]
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "decisions": [
+    {
+      "turn": 9,
+      "context": 16462,
+      "before_blocks": 10,
+      "after_blocks": 10,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 14,
+      "context": 18500,
+      "before_blocks": 15,
+      "after_blocks": 13,
+      "text_saved": 2206,
+      "changes": [
+        {
+          "address": 2,
+          "before": 1450,
+          "after": 129
+        },
+        {
+          "address": 5,
+          "before": 29,
+          "after": 0
+        },
+        {
+          "address": 6,
+          "before": 15,
+          "after": 0
+        },
+        {
+          "address": 7,
+          "before": 156,
+          "after": 72
+        },
+        {
+          "address": 10,
+          "before": 85,
+          "after": 66
+        },
+        {
+          "address": 11,
+          "before": 712,
+          "after": 93
+        },
+        {
+          "address": 12,
+          "before": 95,
+          "after": 36
+        },
+        {
+          "address": 13,
+          "before": 123,
+          "after": 63
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        14
+      ],
+      "tokens": 20748,
+      "supervised": 8825
+    },
+    {
+      "turns": [
+        15,
+        16
+      ],
+      "tokens": 19919,
+      "supervised": 129
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      1450,
+      1450
+    ],
+    [
+      4413,
+      4413
+    ],
+    [
+      5088,
+      5088
+    ],
+    [
+      5117,
+      5117
+    ],
+    [
+      5132,
+      5132
+    ],
+    [
+      5288,
+      5288
+    ],
+    [
+      7142,
+      7142
+    ],
+    [
+      10125,
+      10125
+    ],
+    [
+      10210,
+      10210
+    ],
+    [
+      10922,
+      10922
+    ],
+    [
+      11017,
+      11017
+    ],
+    [
+      11140,
+      11140
+    ],
+    [
+      11208,
+      9002
+    ],
+    [
+      10682,
+      10682
+    ],
+    [
+      10855,
+      10855
+    ]
+  ]
+}

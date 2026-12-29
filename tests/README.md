@@ -18,7 +18,11 @@ python3 -m unittest discover -s tests
 | `test_annotate.py` | The annotation pipeline on the toy trajectory: blockization, the literal check, release points, budget selection, triggers, decision points, the audit, and distillation into segments. |
 | `test_conformance.py` | The fixtures in `fixtures/` against `spec/`, driven from JSON so a second implementation can read the same cases. |
 | `test_render.py` | The rendering contract, exact-string tests for blocks, actions, and reminders; the chip palette; the coloured terminal writer and its colour policy. |
-| `test_package.py` | The package surface: `import nce` from a bare interpreter, the declared version, and the absence of third-party imports. |
+| `test_package.py` | The package surface: `import nce` from a bare interpreter, the declared version, and the optional tokenizer adapter. |
+| `test_annotation_workflow.py` | Input validation, causal teacher views, matching records to source traces and reproducing the training segments. |
+| `test_longcat.py` | LongCat template and masks, recorded inference and the two loopback HTTP contracts. |
+| `test_checkpoint.py` | Checkpoint checksums and safetensors structure checks. |
+| `test_viewer.py` | Standalone HTML generation, text escaping and sessions without edits. |
 
 ## Fixtures
 
@@ -44,7 +48,7 @@ fixtures, so the suite runs from any working directory.
 
 ## Determinism
 
-The suite has no network access, no model calls, and no wall-clock dependency.
+The tests run locally. HTTP tests start disposable loopback servers with deterministic responses. Run `python3 -m nce.annotate --all-examples --check` to reconstruct the entire collection.
 The annotation pipeline is exercised through the rule-based teachers in
 `nce.annotate.rules`, so its outputs are reproducible; `test_annotate.py`
 asserts that two runs over the same trajectory agree.

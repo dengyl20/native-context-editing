@@ -1,0 +1,111 @@
+{
+  "id": "event-stream",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "3861df5397728f9ace8e50e33effc8c7af5b5a038d4a66f9b4ed682c65b49a52",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 3,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This find listing and package.json were used only by Turn 2 (turn 2) to locate which files to read; blocks 3-5 then delivered the full contents of every relevant project file, superseding the node_modules-heavy listing and the package.json details, which no later turn referenced."
+    },
+    {
+      "block": 3,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13 (Turn 13) completely rewrote src/utils/sseParser.js, superseding the original buggy source; the RightPanel.vue portion was superseded by block 4's full read and the test-file portions by blocks 5/6/12/13, so no verbatim detail from this block is needed after the fix."
+    },
+    {
+      "block": 7,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial screen of the first failing jest run was superseded in full by block 11 (turn 11), which read the complete captured test output containing all 7 failure details; only the fact that the first run failed 7/26 needs to remain."
+    },
+    {
+      "block": 8,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This re-run screen duplicated the same partial failure information as block 7 and was superseded in full by block 11 (turn 11), which contains the complete failure list; only 'the re-run reproduced the same 7 failures' needs to remain."
+    },
+    {
+      "block": 9,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The partial test-failure screen and the dead-end empty `cat /tmp/test_output.txt` (the redirect sent stderr to the tty) were superseded in full by block 11 (turn 11), which read the complete captured output via tee."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This tee-run screen showed the same partial failure information as blocks 7-9 and was superseded in full by block 11 (turn 11), which read the entire /tmp/test_out.txt file with all 7 failure details."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The edge-case and done-flag test expectations in this sed read were implemented verbatim by turn 13's (Turn 13) rewrite of parseSSEStream, so the test-section details were fully digested and locked into the new implementation."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The complex-stream test expectations in this sed read were consumed immediately by turn 13's (Turn 13) rewrite of sseParser.js, which implemented the required chunk-split buffering behavior; the verbatim test content is no longer needed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 14,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Project layout (from `find`): mock-server/server.js, tests/rightPanel.test.js, tests/sseParser.test.js, src/components/LeftPanel.vue, src/components/RightPanel.vue, src/config/streaming.js, src/utils/{axiosInterceptor,sseParser,streamHelper,websocketChat}.js. package.json (v1.2.0, private) scripts: test=\"jest --config jest.config.js\", test:verbose (adds --verbose), serve, build, mock-server=\"node mock-server/server.js\". Dependencies: vue ^2.7.16, axios ^1.6.2; devDependencies: @vue/cli-service ~5.0.0, @vue/test-utils ^1.3.6, vue-template-compiler ^2.7.16, jest ^29.7.0, @vue/vue2-jest ^29.2.6, babel-jest ^29.7.0, @babel/core ^7.23.0, @babel/preset-env ^7.23.0, jest-environment-jsdom ^29.7.0."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Original (pre-rewrite) src/utils/sseParser.js: exported parseSSEStream(chunk, state) (throws unless state has a `buffer` property) and extractSSEData; doc comment stated SSE events are separated by double newlines with optional fields event/data/id/retry. Diagnosis: it split incoming text on single '\\n' and never buffered incomplete events in state.buffer, so events split across network chunks were emitted prematurely with truncated data or dropped entirely. This source has since been rewritten; the old copy is superseded."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Initial `npx jest --verbose` run: 2 suites failed, 7 tests failed / 19 passed (26 total). Representative sseParser failures: 'empty data after data:' expected 1 event, got 0 (empty-string data should still be emitted); 'event:message arrives split across chunks' — feeding 'sage\\ndata:{\"msg\":null,\"do' returned 1 event (data '{\"msg\":null,\"do') instead of 0, and the final 'ne\":true}\\n\\n' chunk expected 1 event. Also a jest worker teardown warning (force-exited, possible leaked timers). Root cause: parser split on single \\n without buffering incomplete events."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "rightPanel.test.js run before the fix: only 'handles multi-line python code in SSE payload split across network chunks' failed — simulateProcessStreamResponse(networkChunks) returned codeBlocks length 0, expected 1 block containing 'import pandas as pd', 'import numpy as np', and 'save_table(\"MergedTable\"'. All other rightPanel tests passed (simple text streaming, code block fragments, pythonCode dedup, typing timer cleared on done, triple backticks in comments, initial-message code block extraction/dedup)."
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "tests/sseParser.test.js (lines ~160-200) expectations: parseSSEStream('', state) returns 0 events; it throws on null state and on {} lacking a buffer property; 'event:message\\ndata:{\"msg\":null,\"done\":true}\\n\\n' parses to one event with event 'message' and parsed.done === true; split-across-chunks case feeds 'event:mes' (expect 0 events), then 'sage\\ndata:{\"msg\":null,\"do' (expect 0), then 'ne\":true}\\n\\n' (expect 1 event, done true)."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "tests/sseParser.test.js (lines ~105-140) expectations: 'complex stream with code blocks split across chunks' builds `data:<JSON.stringify({pythonCode: \"import pandas as pd\\nimport numpy as np\\n\\ndf = pd.concat([df1, df2])\\nprint(df)\"})>\\n\\n`, splits it into 3 chunks at 1/3 and 2/3 of its length; the combined events must total exactly 1, and parsed.pythonCode must contain 'import pandas', 'import numpy', 'pd.concat'. Edge case: SSE comment lines starting with ':' are ignored — ':this is a comment\\ndata:{\"msg\":\"real\"}\\n\\n' yields 1 event with data '{\"msg\":\"real\"}'."
+        }
+      ],
+      "note": "The diagnosis phase is wrapped up (root cause found and the SSE parser rewritten), so I've condensed the old test-failure logs and the pre-fix parser source into short notes keeping the key facts, and removed the duplicated terminal captures. Continuing with verification of the fix."
+    }
+  ]
+}

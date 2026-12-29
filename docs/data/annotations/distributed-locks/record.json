@@ -1,0 +1,89 @@
+{
+  "id": "distributed-locks",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "a202f15c752cc52fe2c6df3468c4e6bbb9175c755497397670c0b15305ac72be",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turns 3-5 rewrote every source file (protocol.py, lock_store.py, waiter_queue.py, client_session.py, deadlock_detector.py, lock_manager.py) and the successful run_scenario.py execution issued in turn 6 (output block 7) confirmed the rewrites, so the original file contents read here are fully superseded and never consulted again"
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The heredoc writes of protocol.py and lock_store.py succeeded and their content is verbatim on disk; the successful scenario run in turn 6 (block 7) validated the written code, so the write echoes carry no detail needed after that point"
+    },
+    {
+      "block": 5,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The heredoc writes of waiter_queue.py, client_session.py, and deadlock_detector.py succeeded and their content is verbatim on disk; the successful scenario run in turn 6 (block 7) validated the written code, so the write echoes carry no detail needed after that point"
+    },
+    {
+      "block": 6,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The heredoc write of lock_manager.py succeeded and its content is verbatim on disk; the successful scenario run in turn 6 (block 7) validated the written code, so the write echo carries no detail needed after that point"
+    },
+    {
+      "block": 7,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's commands re-displayed every output file individually (block 9) and turn 9's clean re-run (block 10) reproduced the identical summary counts, fully superseding this first run's output"
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "There's little to clean up right now and the gain would be small, so I'll carry on."
+    },
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 11,
+      "trigger": "hard",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Inspected the original codebase. Files: /app/client_session.py, clock.py, config.py, lock_manager.py, lock_store.py, protocol.py, run_scenario.py, waiter_queue.py; /app/output was empty. The original lock_manager.py was a basic exclusive acquire/release manager with waiter queuing and Lamport clock timestamps, importing LockStore/LockEntry, SessionManager, WaiterQueue, protocol classes, LamportClock, and config paths. Key config values observed: DEFAULT_TTL_SECONDS=30, DEFAULT_SESSION_TTL=60, DEFAULT_MAX_WAIT_ROUNDS=5, MIN_PRIORITY=1, MAX_PRIORITY=10, PRIORITY_BOOST=3; output files all under /app/output: lock_state.json, expiry_log.json, token_history.json, deadlock_report.json, zombie_report.json, queue_snapshot.json, promotion_log.json, summary.json."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Wrote /app/protocol.py: MessageType enum with ACQUIRE, RELEASE, ACQUIRE_OK, ACQUIRE_QUEUED, RELEASE_OK, ERROR, SESSION_REGISTER, SESSION_OK, HEARTBEAT, HEARTBEAT_OK, PROMOTION_OK, and other promotion-related values (full source is on disk in /app/protocol.py). The same batch also updated lock_store.py persistence: save() writes to_dict() as pretty JSON (indent=2) to the persistence path; load() returns silently if the file is absent, otherwise rebuilds each LockEntry restoring holder, status (default \"free\"), and acquired_at."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Wrote /app/waiter_queue.py (full source on disk): WaiterEntry takes client_id, lock_name, priority (default 5), mode (default \"WRITE\"), ttl_seconds; records enqueued_at=time.time(), tracks wait_rounds; queue supports priority and starvation prevention via MAX_PRIORITY/PRIORITY_BOOST/DEFAULT_MAX_WAIT_ROUNDS from config. The module also contains the deadlock resolution logic that, per detected cycle, picks a victim, determines the aborted lock from the victim's outgoing edge (falling back to the victim's first awaited lock), and appends a result {cycle: sorted clients, victim, aborted_lock, timestamp: time.time()}."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Rewrote /app/lock_manager.py (full source on disk) implementing all six enhancements: lock lease TTL with automatic expiry, fencing tokens, read-write lock promotion, deadlock detection, priority queuing with starvation prevention, and session lease renewal with zombie detection. It exposes get_lock_state() (store.to_dict()), get_waiter_state() (waiters.get_all_waiters()), save_state() (store.save()), and save_all_logs() which writes the expiry log, token history, deadlock report, zombie report, and promotion log to their configured /app/output paths via a shared pretty-JSON helper."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        }
+      ],
+      "reminder": "hard",
+      "note": "The implementation and verification runs are finished, so I have condensed the earlier file dumps and creation logs into brief notes of what each module now provides, and removed a run output that a later identical run already supersedes. The verified results and final terminal state remain untouched."
+    }
+  ]
+}

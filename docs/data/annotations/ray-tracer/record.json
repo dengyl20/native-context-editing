@@ -1,0 +1,151 @@
+{
+  "id": "ray-tracer",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "9bce25c403c7608a14c629418c6806e9cc8f42973c963eac383520362fb3bdbf",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 (turn 4) digested the scene-format spec and directory listings into its enumerated bug diagnosis; from turn 5 on all work used source files read directly (blocks 3, 4, 6, 8), so the verbatim listing/spec text is no longer needed."
+    },
+    {
+      "block": 3,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 (turn 4) converted this full source review into a concrete 6-bug fix list; turns 5-6 applied the edits and blocks 6 and 8 re-read the current file contents, fully superseding the original (buggy) source dump."
+    },
+    {
+      "block": 4,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 (turn 4) used this shade.c/intersect.c read to finalize the bug list and Turn 6 (turn 6) quoted its shade.c lines in the fix scripts; block 6 re-displayed shade.c and block 8 re-read the post-fix files, superseding this read in full."
+    },
+    {
+      "block": 5,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5 (turn 5) concluded from this eval that all 7 scenes fail massively and moved to fixing; Turn 9 (turn 9) reused only the rough ~76k differing-pixel figure (a gist preserves it), and the later eval runs in blocks 7, 9 and 13 supersede the per-scene details."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 (turn 6) consumed this pre-fix shade.c text to build its exact-string replacement scripts; block 8 then re-read the post-fix files, superseding this copy, and the sed acknowledgements carry no further detail."
+    },
+    {
+      "block": 7,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) concluded from this eval that the first round of fixes was insufficient and suspected the failed sed; Turn 9 (turn 9) reused only the rough ~76k count (preserved in a gist), and blocks 9 and 13 supersede these per-scene failure results."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 (turn 8) used this read to spot the still-wrong vec3_cross y-component and the vertically flipped ascii output; block 9 applied the cross-product fix and re-ran eval, and block 11 re-verified the cross product, superseding these file dumps and comparisons."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 (turn 9) used this eval only to note improvement (~76k to ~40k differing pixels, preserved in a gist); block 13's 7/7 passing eval supersedes these intermediate failure counts."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10 (turn 10) concluded from this ascii comparison that geometry was nearly correct and only subtle shading/FOV differences remained; block 13's passing eval supersedes the diagnostic detail."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 (turn 11) confirmed the cross-product fix from this grep and used the scene-file contents to analyze the remaining shading/FOV issues; no later turn referenced the scene contents again, and block 13's pass supersedes the diagnostics."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12 (turn 12) used these ascii comparisons to decide to revert the camera FOV change; once block 13's eval passed 7/7 the diagnostic comparison detail was no longer needed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 5,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration of /app. Directory listing: /app contains .checksums, SCENE_FORMAT.md, eval.sh, and directories output/, reference/, scenes/, src/, tools/. /app/src contains the raytracer C sources. Key rules gathered from /app/SCENE_FORMAT.md: triangles are double-sided (normal computed from cross(v1-v0, v2-v0), flipped to face the camera ray when necessary); camera is configurable; shading is Phong (ambient + diffuse + specular); hard shadows via shadow rays to each light; single-bounce reflections (recursion depth 3); per-object materials with ambient, diffuse, specular, shininess, reflectivity. Full format details remain readable in /app/SCENE_FORMAT.md if needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Source and build layout dump. /app/src/types.h defines: Ray {origin, dir}, Hit {t, point, normal, hit, obj_index}, Material {ambient, diffuse, specular, shininess, reflectivity}, Light {pos, color, intensity}, ObjType enum {OBJ_SPHERE, OBJ_PLANE, OBJ_TRIANGLE}, and Object with a union over sphere {center, radius}, plane, and triangle fields. /app/src/Makefile: gcc, CFLAGS = -O2 -Wall -Wno-unused-result, LDFLAGS = -lm, OBJS = main.o camera.o intersect.o shade.o scene_parser.o vec3.o, target 'raytracer'. /app/src/render.sh: set -euo pipefail, cd /app/src, make -s, mkdir -p /app/output, renders every /app/scenes/*.scene to /app/output/<base>.ppm. All source files are on disk and can be re-read while applying fixes."
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    },
+    {
+      "turn": 14,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "append",
+          "text": "Debugging history (all fixes now verified by the final 7/7 pass): The initial eval run failed all 7 scenes (0/7), with roughly 73k–76k differing pixels out of 76800 per scene. Fixes applied to /app/src: (1) vec3.c vec3_cross y-component corrected to 'a.z * b.x - a.x * b.z' (applied first via sed, then re-applied via a python3 string replace after inspecting the file — the grep after the fix confirms the corrected cross product); (2) intersect.c determinant test changed from 'if (det < EPSILON)' to 'if (fabsf(det) < EPSILON)'; (3) shade.c fixed via a python script: shadow_dist is now computed as vec3_length(light_dir) before light_dir is normalized, and the swapped reflection-direction arguments were corrected; (4) camera.c reverted to 'float hw = tanf(fov_rad / 2.0f); float hh = hw / aspect;' (the earlier hh-first variant was wrong). Intermediate evals after fixes (1)–(3) were still 0/7, though differing-pixel counts dropped (e.g. 07_camera_angles went from ~74k to ~40k); the camera revert is what produced the 7/7 pass. During debugging, ASCII renderings of scenes 01_single_sphere and 02_shadows were inspected with /app/tools/ppm_to_ascii.py, and the scene files 01 and 07 were read for camera/light/material parameters (camera FOV 60 and 55 degrees respectively). eval.sh behavior: it compiles the code, renders each /app/scenes/*.scene to /app/output/<base>.ppm, compares against /app/reference/<base>.ppm with /app/tools/ppm_diff (tolerance 2), and writes 'PASSED: <n>/7' to /app/result.txt."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        }
+      ],
+      "note": "The bug-fixing phase is finished and eval.sh passes 7/7, so I've consolidated the debugging history — the source fixes applied and the intermediate eval results — into a single summary note and cleared the stale terminal dumps, keeping the final verification output intact."
+    }
+  ]
+}

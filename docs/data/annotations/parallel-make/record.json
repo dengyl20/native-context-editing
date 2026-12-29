@@ -1,0 +1,128 @@
+{
+  "id": "parallel-make",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "bd5675a7ccdc14d563102222b9fa8939391090bf6211ffa8aef61452d2dfaf18",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The raw CSV contents were aggregated into the verified report and the original buggy sequential-build output was superseded: turn 12 (block 12) confirmed the corrected report, .pp and .obj outputs (including SENS-201 negative values), locking in this block's data; no later turn referenced the raw CSV lines or the old build log again."
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 (turn 4) fully transcribed this block's diagnostic findings (U+2212 UTF-8 bytes confirming the Unicode minus, the 0.00 aggregation bug, stale .d files and schema.def surviving clean) into its analysis; the fixes were then applied in turns 5–10 and verified at turns 11–13, so the verbatim diagnostic output is no longer needed."
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5 (turn 5) consumed this race reproduction (schema not ready before .pp jobs under -j4) to design the $(SCHEMA)-prerequisite fix, which was verified with repeated successful clean+parallel builds in blocks 11/13/16; only the fact that the race was reproduced here retains navigational value."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) already digested this cat -A preview (recipe lines had no tab characters), and block 10 (turn 10) wrote the corrected Makefile with real ^I tabs, superseding this diagnostic output entirely."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 (turn 8) recognized this heredoc attempt failed (leading tabs stripped, tab-completion noise corrupting the session); the approach was abandoned and superseded by block 10's successful Python-based Makefile write at turn 10, so only 'the <<-heredoc approach failed here' remains useful."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 (turn 9) saw this python3 -c SyntaxError failure and switched to writing /tmp/write_makefile.py, which succeeded in block 10; this failed inline-python attempt produced no adopted output and is fully superseded."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The complete Makefile was written to /app/Makefile and its tab indentation verified via cat -A within turn 10 itself; forward scan shows turns 11-16 only run make/build.sh against the on-disk file (no further Edit/Write to the Makefile), and the final report (Turn 16/16) cites only the conclusions (schema prerequisite, .SECONDARY, clean target) which survive in a summary, so the verbatim script text is dead after turn 10."
+    },
+    {
+      "block": 11,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 13 (turn 13) re-verified 'make clean && make -j4' successfully three consecutive times, superseding this first single-cycle verification; the conclusion (parallel build fixed, Makefile tabs correct) was already transcribed into Turn 11's analysis."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 10,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Pre-fix inspection of /app/build/report.csv (header: '# Sensor Aggregation Report', 'Generated: 2026-03-31 03:26:24 UTC', '# Sources: 3'; columns sensor_id,location,unit,min,max,mean,count). Alpha/beta rows looked correct: SENS-001 celsius 22.50/23.10/22.77/3; SENS-002 percent 44.80/46.00/45.33/3; SENS-003 celsius 31.40/32.00/31.70/2; SENS-004 percent 63.20/63.50/63.35/2; SENS-101 celsius 19.60/19.80/19.70/2; SENS-102 percent 38.40/39.10/38.75/2; SENS-103 celsius 8.00/8.20/8.10/2; SENS-104 percent 71.00/72.30/71.65/2; SENS-105 celsius 24.00/24.00/24.00 (count cut off in capture). Gamma rows (SENS-201+) were truncated from the capture. The same output block also showed a successful parallel make -j4 rebuild (SCHEMA, 3x PP, 3x CC, LD -> build/report.csv)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Race condition confirmed: after `rm -rf /app/build/* /app/include/schema.def && make -C /app -j4`, all three [PP] jobs (alpha/beta/gamma) started before the schema target completed and each failed with 'ERROR: Schema file not found: include/schema.def' (Makefile:27), while 'Schema generated: include/schema.def' only appeared afterward. Conclusion: the .pp rule lacked a dependency on the schema target, so parallel builds break; the rewritten Makefile must (and does) list $(SCHEMA) as a prerequisite of the .pp rule."
+        },
+        {
+          "op": "append",
+          "text": "Makefile write attempts (historical): two shell-heredoc approaches (plain heredoc and <<-'MAKEFILE_EOF') produced recipe lines with no leading tabs (cat -A showed no ^I), and a multiline python3 -c heredoc attempt failed with 'SyntaxError: unterminated triple-quoted string literal', leaving the shell in a continuation state until Ctrl-C. The working method: /tmp/write_makefile.py, a Python script building the Makefile from a list of lines with explicit '\\t' for recipes; it was run successfully and the on-disk Makefile verified via cat -A (^I prefixes present). If the Makefile needs further edits, reuse/edit /tmp/write_makefile.py rather than shell heredocs."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        }
+      ],
+      "reminder": "soft",
+      "note": "The Makefile rewrite is done and verified, so I've cleared out the failed intermediate write attempts and condensed the pre-fix build/report diagnostics into their key conclusions. The current Makefile and the source-data details remain untouched, and I'm continuing with build verification."
+    },
+    {
+      "turn": 14,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Inspection of sensors_gamma.csv (note: xxd is not installed; cat was used): 10 data lines, sensors SENS-201..SENS-206, locations Cold Storage Unit #4 / Café & Break Room / Loading Dock North. SENS-201 readings '−2.3' and '−2.1' use Unicode minus U+2212, so preprocessing must normalize to ASCII '-' (this is now handled — the gamma .obj shows -2.30/-2.10). This block also contained a pre-fix successful make build log, superseded by the later verified clean+parallel rebuilds."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Response-format warnings to avoid repeating: (1) no extra text before the JSON object; (2) each command's keystrokes must end with a newline when another command follows, otherwise they concatenate. The successful Makefile write used /tmp/write_makefile.py (Python list of lines with explicit '\\t' for recipes) — reuse/edit that script for any further Makefile changes rather than shell heredocs. cat -A confirmed recipe lines on disk start with ^I."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Verified tail of the current on-disk Makefile (recipe lines tab-prefixed): $(BUILDDIR)/%.obj rule runs compile.sh; $(REPORT): $(OBJ_FILES) runs link.sh $@ $^; '-include $(DEP_FILES)'; clean runs 'rm -rf $(BUILDDIR)/*.pp $(BUILDDIR)/*.obj $(BUILDDIR)/*.d $(BUILDDIR)/build.log $(REPORT) $(SCHEMA)'; report target cats the report. After 'rm -rf /app/build/* /app/include/schema.def', a parallel 'make -j4' rebuild completed successfully end to end (SCHEMA, 3x PP, 3x CC, LD)."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The investigation and build-verification phases are largely done, so I've condensed the early file listings, the pre-fix Makefile contents, and the superseded build logs into short notes. I kept the facts that still matter — the source file inventory, the Unicode-minus quirk in the gamma data, the verified current Makefile structure, and the response-format warnings — and I'm continuing with the remaining checks."
+    }
+  ]
+}

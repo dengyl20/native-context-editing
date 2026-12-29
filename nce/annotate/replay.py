@@ -50,13 +50,20 @@ class Replayer:
     def __init__(self, ctx: Context, fmt: ChatFormat = DEFAULT_FORMAT,
                  counter: Counter = approx_tokens):
         self.ctx, self.fmt, self.counter = ctx, fmt, counter
-        self.state = State()
+        self.session = fmt.open_session(ctx.traj) if hasattr(fmt, "open_session") else None
+        self.pending = None
+        self.state = self.session.state if self.session else State()
         self.addr_of: Dict[str, int] = {}
         self.ref_of: Dict[int, str] = {}
         self.rewritten: set = set()
         self.notes = 0
         self._next_block = 0
-        self._add_blocks_entering(1)
+        if self.session:
+            self._bind("b0", 0)
+            self._bind("b1", 1)
+            self._next_block = 2
+        else:
+            self._add_blocks_entering(1)
 
     # -- growth ------------------------------------------------------------
 
@@ -74,7 +81,10 @@ class Replayer:
             self._next_block += 1
 
     def add_reminder(self, level: str) -> None:
-        self.state.add_reminder(level, REMINDER_TEXT[level])
+        if self.session:
+            self.pending = level
+        else:
+            self.state.add_reminder(level, REMINDER_TEXT[level])
 
     def new_note_ref(self) -> str:
         ref = f"n{self.notes}"
@@ -83,6 +93,17 @@ class Replayer:
 
     def finish_turn(self, t: int, output: str, ops: List[Op]) -> StepResult:
         """Execute the turn's output, then let the observations of turn ``t`` enter."""
+        if self.session:
+            step = self.session.step(self.fmt.render_output(output), self.pending)
+            self.pending = None
+            self._bind_new_notes(step, ops)
+            obs = self.ctx.traj.turns[t - 1].observations
+            first = self.state.pool.next_address
+            self.session.observe(obs)
+            for address in range(first, first + len(obs)):
+                self._bind(f"b{self._next_block}", address)
+                self._next_block += 1
+            return step
         step = apply_output(self.state, output)
         self._bind_new_notes(step, ops)
         self._add_blocks_entering(t + 1)
@@ -107,7 +128,17 @@ class Replayer:
     # -- views -------------------------------------------------------------
 
     def tokens(self) -> int:
+        if self.session:
+            return self.counter(self.session.context(self.pending))
         return self.counter(render_text(self.state, self.fmt))
+
+    def snapshot_tokens(self, state: State) -> int:
+        if self.session:
+            for address, block in state.blocks.items():
+                if address in self.state.blocks:
+                    block.meta = self.state.blocks[address].meta.copy()
+            return self.counter(self.session.snapshot(state))
+        return self.counter(render_text(state, self.fmt))
 
     def block_tokens(self, address: int) -> int:
         return self.counter(render_item(self.state.blocks[address], self.fmt))
@@ -151,4 +182,5 @@ class Replayer:
         parsed = parse_output("".join(envelopes))
         if any(r.executed for r in execute(trial, parsed.edits, parsed.raws)):
             trial.clear_reminders()
-        return before, self.counter(render_text(trial, self.fmt))
+            return before, self.snapshot_tokens(trial)
+        return before, before

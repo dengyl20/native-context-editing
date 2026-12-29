@@ -1,0 +1,171 @@
+{
+  "id": "font-subset",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "5ad1edf9f5388867abed8f27c6b7dcd58dd2af921ea59287d1ce09f5a52e69fc",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 2,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 2's analysis digested the diagnostic log and overturned its false-positive claim (identifying stale GSUB/GPOS glyph IDs as the real bug); the file listing and log details were never consulted again."
+    },
+    {
+      "block": 3,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's analysis completed the diagnosis of the original pipeline (verbatim layout-table copy plus stale checksum) and the agent abandoned the original implementation in favor of a fonttools rewrite from turn 6 onward; the script was fully replaced at turns 16/17."
+    },
+    {
+      "block": 4,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These middle sections of the original pipeline were only needed to complete the bug diagnosis, which turn 5's analysis finished; the original code was never consulted again and was fully replaced by the rewrite at turns 16/17."
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's analysis finished diagnosing the original script sections shown here, and every later use of charset.json (turns 9, 11, 15, 19, 22) re-reads the file directly from disk, so neither the code excerpts nor the verbatim ranges are needed."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's analysis digested the validator's checks, the test-string list, and the available tool versions; later turns only execute validate_subset.py or re-read test_strings.txt directly."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's analysis locked in the retain_gids=True strategy based on this block's conclusions; every later shaping comparison re-reads reference_shaping.json directly in commands."
+    },
+    {
+      "block": 9,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12 created test_retain2.ttf with all layout features (block 12), superseding the test_retain.ttf artifact whose size/numGlyphs result this block reported."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 11 (turn 11), which ran the comprehensive shaping comparison over all reference strings, making this single-string check redundant."
+    },
+    {
+      "block": 11,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Its failure conclusion (missing layout features) was consumed by turn 11's plan, and block 13 (turn 13) reran the full shaping test on the improved font, superseding this partial pass/fail result."
+    },
+    {
+      "block": 14,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Blocks 15–16 (turns 15–16) pinned the root cause to U+01A0/U+01AF being absent from the charset, superseding this intermediate decomposition-vs-precomposed debugging output."
+    },
+    {
+      "block": 15,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 16 (turn 16) confirmed exactly which codepoints were missing and turn 16's rewrite implemented the decomposition/case closure fix, locking in this cmap finding."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The diagnostic finding (only U+01A0 Ơ and U+01AF Ư missing from the target set) was fully digested by Turn 16 on the very turn it appeared and the fix was implemented in turns 16-19; from turn 17 onward only the conclusion is cited (Turn 24's mention of adding Ơ/Ư via decomposition closure survives in a summary), and no later tool call reuses this output's script structure or values — the abandoned-branch clue is wrong for this block, but the read-turn death event still holds."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app contains pipeline/subset_pipeline.py, pipeline/validate_subset.py, data/Inter-Regular.ttf, data/charset.json, data/pipeline_diagnostic.log, data/reference_shaping.json, data/test_strings.txt. Diagnostic log (2026-04-28): source Inter-Regular.ttf 310252 bytes / 2547 glyphs; charset latin-vietnamese-web, 809 target codepoints; PASS cmap format 4 subtable (platform 3, encoding 1); 701 direct cmap mappings; GSUB closure added 407 glyphs; output /app/output/subset.ttf 165924 bytes, compression ratio 53.5%. OTS validation: WARNING bad glyph index 1466 in GSUB lookup, bad glyph index 2103 in GSUB lookup, bad glyph index 1891 in GPOS lookup; ERROR head checksum adjustment mismatch. The log's own conclusion was that only checksumAdjustment is the primary issue and the GSUB/GPOS warnings are OTS false positives. subset_pipeline.py is 699 lines."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Full listing of /app/pipeline/subset_pipeline.py (699 lines), pure Python, no external dependencies. Docstring architecture: (1) parse charset.json for target Unicode codepoints, (2) map codepoints to glyph IDs via cmap, (3) compute glyph closure (GSUB reachability), (4) build new font with only retained glyphs, (5) remap glyph IDs in glyf composites, (6) rebuild loca, cmap, hmtx, maxp, hhea tables, (7) recalculate table checksums and write output. Writing stage: patches checksumAdjustment into the head table with struct.pack_into('>I', font_data, head_offset + 8, checksum_adjustment), creates the output directory, writes bytes. main() requires exactly 3 argv args (<source.ttf> <charset.json> <output.ttf>), constructs SubsetPipeline(source, charset, output) and calls run()."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "sed 100,200 excerpt of subset_pipeline.py: charset parsing builds target_codepoints from unicode_ranges entries (start/end parsed as hex ints, inclusive); layout_features read from spec. _read_font reads the source binary, parses the SFNT header (num_tables = struct.unpack('>H', data[4:6])) and iterates the table directory starting at offset 12. Also shown: the composite-glyph component remap loop — flags and old_gid unpacked per component, new_gid = self.glyph_remap.get(old_gid, 0) packed at offset+2; offset advances 4 or 2 bytes depending on ARG_1_AND_2_ARE_WORDS, plus 2/4/8 for WE_HAVE_A_SCALE / WE_HAVE_AN_X_AND_Y_SCALE / WE_HAVE_A_TWO_BY_TWO."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "sed 350,500 excerpt of subset_pipeline.py: GSUB parsing — lookup type 1 (single substitution); sub_format and coverage offset read at sub_off, covered glyphs obtained via self._parse_coverage(gsub_data, sub_off + coverage_off); sub_format 1 reads a '>h' delta at sub_off+4. Also the tail of /app/data/charset.json: unicode_ranges end with Combining Diacritical Marks, Vietnamese (1EA0–1EF9), General Punctuation (2000–206F), Superscripts and Subscripts (2070–209F), Currency Symbols (20A0–20CF), Letterlike Symbols (2100–214F); layout_features = [liga, calt, ccmp, locl, frac, numr, dnom, sups, subs, case]; target_format: ttf."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "/app/pipeline/validate_subset.py: pure-Python (struct/json/sys) validator, usage <font.ttf> <charset.json>; rebuilds target_codepoints from spec['unicode_ranges'], checks basic structural integrity and cmap coverage, and verifies head checksumAdjustment (prints '[PASS] checksumAdjustment is correct' or '[FAIL] expected 0x%08X'). /app/data/test_strings.txt (16 lines) includes: Việt Nam, Hà Nội, Đà Nẵng, Thành phố Hồ Chí Minh, Café résumé naïve, über straße größe, Ångström, ½ ¼ ¾, fi fl ffi ffl, A–Z, a–z, 0–9, plus Vietnamese diacritic rows Ăắằẳẵặ / Ơớờởỡợ / Ưứừửữự. fontTools is installed: version 4.55.3."
+        },
+        {
+          "op": "append",
+          "text": "DIAGNOSIS PHASE COMPLETE: the original pipeline's OTS failures are real bugs — GSUB/GPOS tables retain stale pre-remap glyph IDs (cause of the 'bad glyph index' warnings; the diagnostic log's 'OTS false positive' conclusion is wrong) and head.checksumAdjustment is miscomputed. Decision: rewrite /app/pipeline/subset_pipeline.py around the fontTools subsetter (fontTools 4.55.3, subset module available; uharfbuzz 0.43.0 also present for shaping checks), preserving the 3-argument CLI <source.ttf> <charset.json> <output.ttf>."
+        }
+      ],
+      "note": "The diagnosis phase just finished, so I've condensed the earlier file listings, the diagnostic log, and the old pipeline's source excerpts into short summaries, and recorded the confirmed root cause (stale glyph IDs left in GSUB/GPOS after remapping, plus a bad checksumAdjustment) together with the decision to rebuild the pipeline on the fontTools subsetter. Now continuing with the rewrite."
+    },
+    {
+      "turn": 17,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "TTFont inspection of source /app/data/Inter-Regular.ttf: maxp.numGlyphs = 2547; getBestCmap maps codepoints to names of the form uniXXXX (e.g. 'V' -> uni0056, 'i' -> uni0069, U+0020 -> uni0020). Reference shaping for 'Việt Nam' confirmed as 8 glyphs: gids 453, 679, 638, 884, 1681, 299, 504, 752."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "First fontTools subsetter experiment: /app/output/test_retain.ttf (115308 bytes), options.retain_gids=True, numGlyphs 2536, layout_features taken from the charset spec's layout_features list. This produced incorrect shaping for 'Café résumé naïve' — conclusion: the charset's layout_features list is insufficient; keeping ALL features (layout_features=['*']) is required."
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Full uharfbuzz shaping check of /app/output/test_retain.ttf (subset with spec layout_features): PASS for 'Việt Nam', 'Hà Nội', 'Đà Nẵng', 'fi fl ffi ffl', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'Ăắằẳẵặ'; FAIL 'Café résumé naïve' at pos 2 (got gid=645, x_advance=1016; expected gid=645, x_advance=952); FAIL 'Ơớờởỡợ' and 'Ưứừửữự' (7 glyphs vs 6 expected). The check compares gid, cluster, x_advance, x_offset, y_offset per glyph against /app/data/reference_shaping.json using buf.add_str + guess_segment_properties + hb.shape."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Detailed comparison for 'Ơớờởỡợ': the test_retain2.ttf subset shapes it starting with gid=320 (wrong first glyph, hence 7 glyphs) while both the reference and the original Inter-Regular.ttf shape gid=324 (cluster=0, x_advance=2180) followed by gids 806–810 (x_advance=1684 each, offsets 0). The original font shapes correctly, so the subset's cmap coverage is the problem."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Root cause evidence: original Inter-Regular.ttf getBestCmap maps U+01A0 -> uni01A0 (glyph index 324) and U+01AF -> uni01AF (glyph index 422); in /app/output/test_retain2.ttf getBestCmap returns None for both. With retain_gids=True the glyph uni01A0 still exists at index 324 in the subset's glyf table (numberOfContours=3) but is unmapped, so HarfBuzz cannot reach it and produces the wrong glyph sequence."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Charset audit: the 809 target codepoints built from /app/data/charset.json unicode_ranges miss exactly 2 codepoints used in /app/data/test_strings.txt: U+01A0 (Ơ) and U+01AF (Ư). Both must be included in the target set passed to the subsetter for the remaining shaping failures to resolve."
+        }
+      ],
+      "note": "The investigation phase is complete, so I have compressed the exploratory terminal output from that phase into concise findings — the environment checks, the failed and successful subsetter experiments, and the U+01A0/U+01AF root-cause evidence — while keeping every concrete detail (paths, glyph IDs, sizes, test outcomes) needed for the final run and validation."
+    }
+  ]
+}

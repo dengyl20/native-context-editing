@@ -1,32 +1,7 @@
 #!/usr/bin/env bash
-# Publish the NCE release: create the public GitHub repo and turn on Pages.
-#
-# ---------------------------------------------------------------------------
-# THIS SCRIPT DOES NOT RUN ITSELF. It is staged and ready, and is deliberately
-# NOT executed: the paper is inside the ARR October double-blind review window
-# (submitted 2026-10-12 AoE; reviews open 2026-11-16), and the user asked that
-# everything be prepared but nothing published until they say go.
-#
-# When the user is ready, run exactly this:
-#
-#     ./publish.sh
-#
-# Environment expected on the machine that runs it:
-#   * GH_TOKEN, a token for the GitHub account below (repo scope)
-#   * `gh`, the GitHub CLI, on PATH
-#
-# What it does, in order:
-#   1. sanity-checks the token belongs to the expected account
-#   2. refuses to run if the target repo already exists (no accidental clobber)
-#   3. runs the leak scan and aborts on any finding
-#   4. creates a PUBLIC repo from this working tree only
-#   5. pushes and enables GitHub Pages on docs/, so the site lands at
-#      https://<account>.github.io/<repo>/
-#
-# The repo name below must match the one the README badge, the site footer,
-# CITATION.cff and the film's title card all print. Change it in one place and
-# change those too.
-# ---------------------------------------------------------------------------
+# One-time repository bootstrap for a maintainer with gh and the local leak scanner.
+# The public repository and Pages site are already configured.
+# Existing repositories stop at the name check before any write.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

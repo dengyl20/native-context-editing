@@ -1,0 +1,118 @@
+{
+  "id": "camera-rules",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "202b7802affcae32de0649f02d499a305055cd54c60c15c8c397f2104300aaf1",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 3,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The first `cat RULES.md` returned an empty screen; block 3 at turn 3 re-ran the command and captured the full RULES.md content, so this empty output carries zero information."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 rewrote rules.py in full with all bug fixes (write confirmed by the echo in block 7 at turn 7), so the original buggy source read is superseded; only the note that the original bugs were identified (movie/hfr ranges, missing R9, missing SweepPanorama in R10, inverted R11, missing R14 range check) retains value."
+    },
+    {
+      "block": 5,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 wrote correct.py, which reads configs.json and applies the already-understood rules programmatically from disk (write confirmed at turn 10); the verbatim dumps of validate.py and configs.json are no longer needed, only the conclusion that validate.py is correct and configs.json holds 40 configs."
+    },
+    {
+      "block": 6,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial dump of configs 11–25 served only to confirm the bug hypotheses before the turn-5 rewrite; from turn 9 onward correct.py processes configs.json directly from disk, so the per-config details are superseded."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The full results.json listing was digested on turn 9 when creating correct.py, and every later use (turn 24's consistency check, turn 26's regeneration) reads results.json from disk rather than this block; later text cites only the 10-valid/30-invalid conclusion, so the verbatim listing dies at turn 9 (kept as gist, not drop, because it is a data block)."
+    },
+    {
+      "block": 10,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17 rewrote correct.py entirely (echo in block 18 at turn 18) to add the auto→manual strategy, superseding this v1 source in full; only the fact that a first version was written and later replaced needs to remain."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure run acknowledgement ('Corrected 30 configurations'); turn 19 re-ran the rewritten correct.py (block 19) producing the authoritative final confirmation, superseding this one."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Bare acknowledgement that the v1 corrected configs were all valid; turn 20 (block 20) re-verified the regenerated corrected.json with the same 'all valid' result, so this stale acknowledgement is fully superseded."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 9,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 2
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Earlier `cat rules.py` showing the original (pre-fix) rule engine: helpers _check_iso_range_still (64–12800), _check_iso_range_movie, _check_forced_auto_modes, _check_auto_iso_constraints, and validate() returning {\"valid\": bool, \"violations\": sorted unique rule codes}. Superseded — rules.py has since been rewritten with bug fixes; the current authoritative source is the file /app/rules.py on disk."
+        }
+      ],
+      "note": "The validation phase is complete, so I have tidied up the old rule-engine source dumps and the redundant command echo from that phase; the rules, the validation results, and the task spec remain in place for building the correction script."
+    },
+    {
+      "turn": 19,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Earlier `cat validate.py` and `cat configs.json`: validate.py is a batch script that reads /app/configs.json, validates each config via rules.validate, and writes /app/results.json. configs.json contains 40 configs (ids 1–40), each with fields: id, mode, media_type, iso_mode, iso_value, iso_auto_min, iso_auto_max, quality, flash, d_range_opt, auto_hdr, picture_profile, picture_effect (e.g. id 39: A/still/multi_frame_nr/200 with quality raw_jpeg, flash/d_range_opt/auto_hdr true, profile Vivid, effect Toy; id 40: SweepPanorama/movie/manual/80 otherwise all-Off). Both files are on disk and re-readable; verbatim contents no longer needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Earlier dump of configs with ids 11–25 from /app/configs.json (visible examples: id 11 P/still/multi_frame_nr/400 with d_range_opt=true; id 12 P/still/multi_frame_nr/400 with auto_hdr=true; id 24 A/movie/manual/iso_value=64; id 25 S/movie/manual/iso_value=99). Full data for all ids remains in /app/configs.json on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "results.json summary: 40 configs processed — 10 valid (ids 1–8, 19, 20) and 30 invalid (ids 9–18 and 21–40). Notable violation codes: id 9 → R4; id 35 → R10, R14, R4, R5, R6, R7, R8, R9; id 36 → R2; id 37 → R11, R16; id 38 → R1, R10, R15; id 39 → R4–R9; id 40 → R10, R2. Full per-id violation lists are in /app/results.json on disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Heredoc that wrote v1 of /app/correct.py: a brute-force minimality approach with helpers get_iso_range (still 64–12800, movie/hfr 100–12800), nearest_iso, generate_candidate_fixes, and pick_best_fix choosing the candidate with fewest changed fields. Superseded: after the minimality check showed config 37 could be fixed with a single change (iso_mode=manual) rather than the 2 changes v1 produced, correct.py was rewritten with an auto→manual strategy; the current authoritative source is /app/correct.py on disk."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Validity check of the v1 /app/corrected.json: all 30 corrected configs passed rules.validate after stripping the 'changes' field. Superseded — corrected.json has since been regenerated by the rewritten correct.py, and final verification of the new output is the current pending step."
+        }
+      ],
+      "note": "The first correction attempt is finished and superseded, so I have condensed the old script dump, config listings, and validation output into short notes keeping the key conclusions (valid/invalid id sets, why the v1 approach was abandoned), and removed the stale run acknowledgement. The current correct.py and corrected.json on disk are untouched, and I'm continuing with final verification."
+    }
+  ]
+}

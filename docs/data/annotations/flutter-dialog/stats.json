@@ -1,0 +1,143 @@
+{
+  "decisions": [
+    {
+      "turn": 8,
+      "context": 13135,
+      "before_blocks": 9,
+      "after_blocks": 9,
+      "text_saved": 2375,
+      "changes": [
+        {
+          "address": 5,
+          "before": 2405,
+          "after": 225
+        },
+        {
+          "address": 6,
+          "before": 315,
+          "after": 120
+        }
+      ]
+    },
+    {
+      "turn": 14,
+      "context": 17066,
+      "before_blocks": 15,
+      "after_blocks": 14,
+      "text_saved": 9255,
+      "changes": [
+        {
+          "address": 2,
+          "before": 1553,
+          "after": 179
+        },
+        {
+          "address": 3,
+          "before": 1938,
+          "after": 127
+        },
+        {
+          "address": 4,
+          "before": 1073,
+          "after": 137
+        },
+        {
+          "address": 8,
+          "before": 1880,
+          "after": 104
+        },
+        {
+          "address": 9,
+          "before": 152,
+          "after": 0
+        },
+        {
+          "address": 10,
+          "before": 1614,
+          "after": 116
+        },
+        {
+          "address": 11,
+          "before": 1869,
+          "after": 161
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        8
+      ],
+      "tokens": 13571,
+      "supervised": 3284
+    },
+    {
+      "turns": [
+        9,
+        14
+      ],
+      "tokens": 18015,
+      "supervised": 3217
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      1553,
+      1553
+    ],
+    [
+      3491,
+      3491
+    ],
+    [
+      4564,
+      4564
+    ],
+    [
+      6969,
+      6969
+    ],
+    [
+      7284,
+      7284
+    ],
+    [
+      8019,
+      8019
+    ],
+    [
+      9899,
+      7524
+    ],
+    [
+      7676,
+      7676
+    ],
+    [
+      9290,
+      9290
+    ],
+    [
+      11159,
+      11159
+    ],
+    [
+      11311,
+      11311
+    ],
+    [
+      11356,
+      11356
+    ],
+    [
+      11417,
+      2162
+    ]
+  ]
+}

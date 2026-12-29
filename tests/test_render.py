@@ -293,6 +293,11 @@ class ColorPolicy(unittest.TestCase):
         def isatty(self):
             return self.tty
 
+    def setUp(self):
+        previous = os.environ.pop("NO_COLOR", None)
+        if previous is not None:
+            self.addCleanup(os.environ.__setitem__, "NO_COLOR", previous)
+
     def test_a_terminal_gets_colour(self):
         self.assertTrue(wants_color(self.Stream(True)))
 

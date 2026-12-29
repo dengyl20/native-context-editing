@@ -1,0 +1,394 @@
+{
+  "id": "parallel-dataflow",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "d5f353d767b71169fddfeafc15ff59cc0abd1ab53cc1a3993991263a71cbe25f",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 23's post-fix comparison run (block 23) superseded this baseline mismatch report in full; only the fact that the initial run failed with 856 mismatches needs to remain."
+    },
+    {
+      "block": 3,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Fixes derived from the sequential reference semantics were applied in turns 20-22 and turn 35's comparison verified all three plans match, so the verbatim sequential_engine.py source is no longer needed."
+    },
+    {
+      "block": 4,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Engine.py was rewritten in turns 20-22 and deduplicated in turn 34, and turn 35 verified the final file; this truncated read of the original buggy engine is superseded by the fixed file on disk."
+    },
+    {
+      "block": 5,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This section read of pre-fix engine.py was fully consumed for bug identification by turn 19 and is superseded by the rewritten, deduplicated file verified at turn 35."
+    },
+    {
+      "block": 6,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This section read of pre-fix engine.py was fully consumed for bug identification by turn 19 and is superseded by the rewritten, deduplicated file verified at turn 35."
+    },
+    {
+      "block": 7,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This section read of pre-fix engine.py (group_by and merge logic) was fully consumed for bug identification by turn 19 and is superseded by the final fixed file verified at turn 35."
+    },
+    {
+      "block": 8,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This section read of pre-fix engine.py was fully consumed for bug identification and is superseded by the rewritten, deduplicated file verified at turn 35."
+    },
+    {
+      "block": 9,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This re-read of the hash_partition/exec_filter region was fully consumed for bug identification by turn 19 and is superseded by the final fixed file verified at turn 35."
+    },
+    {
+      "block": 10,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 29's fresh grep (block 29) superseded this function index for locating definitions, and turn 34's dedup changed all line numbers, making the original index obsolete."
+    },
+    {
+      "block": 11,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This read of the original hash_partition/exec_scan/exec_filter code was fully consumed for bug identification by turn 19 and is superseded by the fixed file verified at turn 35."
+    },
+    {
+      "block": 12,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This read of the original execution methods was fully consumed for bug identification and rewriting in turns 11-22; the final file verified at turn 35 supersedes it."
+    },
+    {
+      "block": 13,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This read of the original _execute_groupby_plan was superseded when turn 21 rewrote the method, and turn 35 verified the final file."
+    },
+    {
+      "block": 14,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This read of the original execute()/_execute_simple_plan dispatch was fully consumed for understanding the execution flow and is superseded by the final file verified at turn 35."
+    },
+    {
+      "block": 15,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This read of the original _execute_join_plan was superseded when turn 21 rewrote the method, and turn 35 verified the final file."
+    },
+    {
+      "block": 16,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This read of the original _execute_join_plan partitioning phase was superseded by the turn 21 rewrite and turn 35's verification of the final file."
+    },
+    {
+      "block": 17,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by blocks 18-19 (turns 18-19), which extracted every plan's complete operator structure and all filter/group-by parameters."
+    },
+    {
+      "block": 20,
+      "after_turn": 20,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 24's sed inspection (block 24) confirmed both fixes are actually present in engine.py; this bare 'Fixes 1 and 2 applied' acknowledgement carries zero remaining information."
+    },
+    {
+      "block": 21,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21's rewrite script consumed these method line ranges (536-577, 578-706) to replace both methods; the boundaries became stale once the file was rewritten."
+    },
+    {
+      "block": 22,
+      "after_turn": 22,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure acknowledgement that the rewrite script ran; the rewritten code was inspected directly at turns 25 and 26, so the acknowledgement itself has no information increment."
+    },
+    {
+      "block": 23,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 35 (turn 35's comparison showing all three plans match within tolerance); only the fact that an intermediate run still had avg mismatches remains relevant."
+    },
+    {
+      "block": 24,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 26's end-to-end manual run (block 26) proved the collected data reproduces sequential results exactly, superseding these intermediate fix checks and row counts."
+    },
+    {
+      "block": 25,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 26's manual group-by run (block 26) superseded this intermediate diagnostic (worker row counts 137/140/134, total 411) by showing the full pipeline matches sequential output."
+    },
+    {
+      "block": 26,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The anomaly it exposed (manual run correct, engine wrong) was explained by turn 29's duplicate-definition discovery and fixed by turn 34's dedup; the verbatim side-by-side output is no longer needed."
+    },
+    {
+      "block": 27,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This inspection of the rewritten _execute_groupby_plan was consumed during debugging and is superseded by turn 35's verification of the final file."
+    },
+    {
+      "block": 28,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The wrong-engine-output anomaly was explained by the duplicate definitions found at turn 29 and removed at turn 34; turn 35's passing comparison supersedes this failing output."
+    },
+    {
+      "block": 29,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 34's dedup script removed the duplicate definitions this grep revealed, so the duplicate map is obsolete once the file has a single copy."
+    },
+    {
+      "block": 30,
+      "after_turn": 33,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Consumed by turn 33's dedup script, which used this duplicate layout map to remove lines 688-1394; the line map is stale after the rewrite."
+    },
+    {
+      "block": 31,
+      "after_turn": 33,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Consumed by turn 33's dedup script to locate the duplicate block boundary; stale after the file was rewritten."
+    },
+    {
+      "block": 32,
+      "after_turn": 33,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Consumed by turn 33's dedup script to confirm the boundary between the fixed copy and the duplicate; stale after the rewrite."
+    },
+    {
+      "block": 33,
+      "after_turn": 33,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 33's dedup script used this boundary finding (duplicate docstring starts at line 688) to remove the duplicated copy of the file."
+    },
+    {
+      "block": 36,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This is the successful exact-command-format run completing at turn 36; turns 37-39 (Turn 36-39) cite only its conclusion that all three plans executed and matched, with no verbatim output, command line, or path from this block being re-used, and no locating or cross-checking dependency exists after the run itself."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 20,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 26,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration (before any fixes): ls of /app showed engine.py, sequential_engine.py, run_comparison.py, plans/ and data/; plans/ contains plan_groupby.json, plan_join.json and a third plan (multi-key). The first `python3 /app/run_comparison.py` (3 workers) failed with large numbers of value mismatches across the plans; the tail shown was for the multi-key group-by plan (columns customer_id, region_id, total_spent, avg_qty, max_purchase) with 856 value mismatches, e.g. row 203 sequential region_id=5 vs parallel=2, total_spent=368.14 vs 246.49. This pre-fix comparison is superseded by the later post-fix run showing only 48 mismatches remaining."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Tail of plan_multikey.json: operator sort_cust has params keys=[{col: customer_id, direction: asc}, {col: total_spent, direction: desc}], inputs [group_cust_region], schema {customer_id: int64, region_id: int64, total_spent: float64, avg_qty: float64, max_purchase: float64}; sink3 takes inputs [sort_cust] with the same schema."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "Fix batch 1 applied to engine.py (script printed 'Fixes 1 and 2 applied'): (1) hash_partition changed from `part_id = h % (num_partitions + 1)` to `part_id = h % num_partitions`; (2) exec_filter 'gte' case changed from `mask = col.data > value` to `mask = col.data >= value`."
+        },
+        {
+          "op": "drop",
+          "block": 21
+        },
+        {
+          "op": "rewrite",
+          "block": 22,
+          "text": "Fix 3 applied to engine.py: rewrote `_execute_groupby_plan` and `_execute_join_plan` wholesale (script printed 'Fix 3 applied: rewrote _execute_groupby_plan and _execute_join_plan'). New join execution path: pre-join scan/filter per worker, both sides hash-partitioned by join key, each worker collects its left/right partitions from all source workers and runs exec_hash_join, non-empty join results appended into all_join_results, then post-join operators (group_by/sort/sink) are applied once over the merged join results, and the first sink's batch is returned as dict list."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The initial exploration output and the intermediate fix-application logs have served their purpose, so I've condensed them into a short record of the fixes applied so far and a compact summary of the three plans' parameters; the current debugging findings and code are left as they are."
+    },
+    {
+      "turn": 30,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 34,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Nothing much in context has outlived its purpose yet; continuing with the task."
+    },
+    {
+      "turn": 39,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Read /app/sequential_engine.py in full: single-threaded reference engine (ground truth) using Column/DataBatch with numpy dtypes ('int64', 'float64', 'str') and operators for scan, filter, hash_join, group_by, sort, sink; run_sequential(plan, data_dir, output) walks the topological order and writes the sink result as a JSON dict list. CLI takes --plan, --data-dir, --output. No changes were made to this file."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Read the original (pre-fix) /app/engine.py in full: parallel two-phase engine (per-worker scan/filter/local aggregation, shuffle/merge) with the same operator set as the reference, plus hash_partition and merge helpers. It contained the bugs later fixed (hash_partition used h % (num_partitions + 1); exec_filter 'gte' used >; join/group-by execution produced wrong merges) and a stale duplicated copy of all definitions later in the file. This pre-fix listing is fully superseded by the fixed, deduplicated current file."
+        },
+        {
+          "op": "rewrite",
+          "block": 23,
+          "text": "Intermediate comparison run after the first three fixes: all three plans had matching row counts (5, 5, 210) and sums/counts, but 48 value mismatches remained, all in average aggregates (avg_price in plan_groupby, avg_qty in plan_multikey). Root cause found afterwards: a duplicated stale second copy of all classes/functions in engine.py was shadowing the fixed first copy. Superseded by the final passing comparison run."
+        },
+        {
+          "op": "rewrite",
+          "block": 24,
+          "text": "Verification of fix batch 1 in the file: exec_filter 'gte' now uses col.data >= value; hash_partition now uses part_id = h % num_partitions. Data counts: 600 total orders rows; quantity >= 5 gives 448 rows; quantity > 5 gives 411 rows. Worker shard filter counts were 137/140/134, summing to 411, confirming the filter and sharding were correct."
+        },
+        {
+          "op": "rewrite",
+          "block": 27,
+          "text": "Inspected the fixed _execute_groupby_plan in engine.py (lines ~536-580): Phase 1 collects each worker's filtered shard into all_filtered; Phase 2 runs a single global exec_group_by over the merged data; Phase 3 applies exec_sort (if any) and returns merged.to_dict_list(). ast.parse confirmed 'Syntax OK'. This is the implementation now in the final file."
+        },
+        {
+          "op": "rewrite",
+          "block": 36,
+          "text": "Final confirmation run of the exact required commands, all exiting successfully: python3 /app/engine.py --plan /app/plans/plan_groupby.json --data-dir /app/data --workers 3 --output /app/output_plan_groupby.json; same for plan_join.json → /app/output_plan_join.json and plan_multikey.json → /app/output_plan_multikey.json. Outputs written to /app as specified."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "drop",
+          "block": 16
+        },
+        {
+          "op": "drop",
+          "block": 25
+        },
+        {
+          "op": "drop",
+          "block": 26
+        },
+        {
+          "op": "drop",
+          "block": 28
+        },
+        {
+          "op": "drop",
+          "block": 29
+        },
+        {
+          "op": "drop",
+          "block": 30
+        },
+        {
+          "op": "drop",
+          "block": 31
+        },
+        {
+          "op": "drop",
+          "block": 32
+        },
+        {
+          "op": "drop",
+          "block": 33
+        }
+      ],
+      "reminder": "soft",
+      "note": "The engine fix and verification are done, so I have condensed the earlier file dumps, grep/sed inspection output, and intermediate debugging runs into brief summaries of what they established, keeping the key findings and the final per-plan run confirmations. Nothing about the verified solution has been discarded."
+    }
+  ]
+}

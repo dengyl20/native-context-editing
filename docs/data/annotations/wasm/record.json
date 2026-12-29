@@ -1,0 +1,153 @@
+{
+  "id": "wasm",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "2294c1d8c25044aca24a0bd44f8a75fb54d582adf153d31548b9999daec2b623",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 4, which hex-dumped the complete contents of all 8 test WASM files; the directory listing's pointing role is exhausted"
+    },
+    {
+      "block": 3,
+      "after_turn": 3,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Dead-end result: xxd was unavailable and Turn 3 immediately switched to a Python hex dump; the failed command outputs carry no information used later"
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The heredoc write silently produced nothing (block 6 confirmed the file did not exist) and the file was subsequently created by other means; this empty acknowledgement has zero information increment"
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "These 'No such file' errors only confirmed the failed write and were immediately superseded by the successful Python-based file creation in block 7; no later turn needs them"
+    },
+    {
+      "block": 7,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The 605-byte partial file written here was fully overwritten by the complete interpreter written in block 9 (turn 8); the ls error and 'wrote 605 bytes' acknowledgement are superseded"
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "'Part 1 written' was a bare acknowledgement immediately superseded in the same turn when Turn 8 wrote the complete interpreter to the same file (block 9)"
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This 800-char preview only served to confirm the file was written; Turn 10 consumed it and moved on to the assert check, and later successful test runs supersede it entirely"
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "The grep only confirmed the escape sequences were correct, letting Turn 11 proceed to testing; the passing test runs in block 12 supersede this verification snippet"
+    },
+    {
+      "block": 14,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The collatz discrepancy these runs exposed was diagnosed (block 16 trace) and fixed in turn 16, with correct results confirmed in block 17; only the fact that this bug was detected here needs to remain"
+    },
+    {
+      "block": 15,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The re-dumped collatz hex was fully consumed by Turn 15's manual decoding, the bug was fixed and verified in blocks 16-17; the verbatim hex duplicate of block 4's collatz section is no longer needed"
+    },
+    {
+      "block": 16,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The debug trace located the else-handler control-stack bug, which turn 16 fixed and block 17 verified (collatz 2→1, 7→16); the step-by-step trace details are no longer needed, only its conclusion"
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 5,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 17,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "There's little to clean up right now and the gain would be small, so I'll carry on."
+    },
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial listing: /app/tests/ contains 8 .wasm test modules — advanced.wasm, collatz.wasm, factorial.wasm, fibonacci.wasm, gcd.wasm, memory.wasm, memsort.wasm, power.wasm. All have since been run successfully against the interpreter."
+        },
+        {
+          "op": "drop",
+          "block": 3
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Pre-fix collatz_steps outputs were wrong: input 1→0, 2→2, 3→12, 6→14, 27→181 (the 27 result of 181 was clearly incorrect). This exposed the else-handler control-stack bug, which has since been fixed; post-fix verification shows correct values (e.g. collatz_steps 27 → 111)."
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Diagnostic session for the collatz bug: manual LEB128 decoding of collatz.wasm plus a step-by-step interpreter trace (logging step, pc, opcode, stack, locals, and control-stack depth) for collatz_steps(2), including BR_IF label resolution, was used to pinpoint the control-stack mishandling around the else opcode (0x05). Superseded — the fix has been applied and all test modules now pass."
+        }
+      ],
+      "note": "The interpreter is finished and all test modules pass, so I've tidied up the working context: the intermediate file-construction steps, hex dumps, and debug traces are condensed to short notes of what they established, and superseded scratch output (failed xxd attempts, pre-creation run errors, partial file writes and readbacks) has been removed. The final fix and the passing test results are kept intact."
+    }
+  ]
+}

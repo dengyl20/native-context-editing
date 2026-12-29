@@ -1,0 +1,148 @@
+{
+  "decisions": [
+    {
+      "turn": 6,
+      "context": 9097,
+      "before_blocks": 7,
+      "after_blocks": 7,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 13,
+      "context": 19423,
+      "before_blocks": 14,
+      "after_blocks": 14,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 14,
+      "context": 19931,
+      "before_blocks": 15,
+      "after_blocks": 12,
+      "text_saved": 4418,
+      "changes": [
+        {
+          "address": 2,
+          "before": 2172,
+          "after": 164
+        },
+        {
+          "address": 5,
+          "before": 598,
+          "after": 123
+        },
+        {
+          "address": 8,
+          "before": 26,
+          "after": 0
+        },
+        {
+          "address": 9,
+          "before": 26,
+          "after": 0
+        },
+        {
+          "address": 10,
+          "before": 26,
+          "after": 0
+        },
+        {
+          "address": 11,
+          "before": 71,
+          "after": 68
+        },
+        {
+          "address": 12,
+          "before": 1979,
+          "after": 125
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        14
+      ],
+      "tokens": 22442,
+      "supervised": 8713
+    },
+    {
+      "turns": [
+        15,
+        16
+      ],
+      "tokens": 19660,
+      "supervised": 76
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      2172,
+      2172
+    ],
+    [
+      4381,
+      4381
+    ],
+    [
+      6745,
+      6745
+    ],
+    [
+      7343,
+      7343
+    ],
+    [
+      7580,
+      7580
+    ],
+    [
+      10067,
+      10067
+    ],
+    [
+      10093,
+      10093
+    ],
+    [
+      10119,
+      10119
+    ],
+    [
+      10145,
+      10145
+    ],
+    [
+      10216,
+      10216
+    ],
+    [
+      12195,
+      12195
+    ],
+    [
+      12663,
+      12663
+    ],
+    [
+      13072,
+      8654
+    ],
+    [
+      10783,
+      10783
+    ],
+    [
+      10844,
+      10844
+    ]
+  ]
+}

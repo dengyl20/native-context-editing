@@ -1,0 +1,312 @@
+{
+  "decisions": [
+    {
+      "turn": 24,
+      "context": 19789,
+      "before_blocks": 25,
+      "after_blocks": 21,
+      "text_saved": 10891,
+      "changes": [
+        {
+          "address": 2,
+          "before": 646,
+          "after": 144
+        },
+        {
+          "address": 3,
+          "before": 351,
+          "after": 90
+        },
+        {
+          "address": 4,
+          "before": 1880,
+          "after": 63
+        },
+        {
+          "address": 5,
+          "before": 550,
+          "after": 139
+        },
+        {
+          "address": 6,
+          "before": 534,
+          "after": 76
+        },
+        {
+          "address": 8,
+          "before": 483,
+          "after": 85
+        },
+        {
+          "address": 9,
+          "before": 555,
+          "after": 130
+        },
+        {
+          "address": 13,
+          "before": 555,
+          "after": 0
+        },
+        {
+          "address": 10,
+          "before": 563,
+          "after": 90
+        },
+        {
+          "address": 11,
+          "before": 493,
+          "after": 100
+        },
+        {
+          "address": 14,
+          "before": 456,
+          "after": 0
+        },
+        {
+          "address": 15,
+          "before": 286,
+          "after": 0
+        },
+        {
+          "address": 16,
+          "before": 454,
+          "after": 0
+        },
+        {
+          "address": 17,
+          "before": 629,
+          "after": 149
+        },
+        {
+          "address": 18,
+          "before": 1039,
+          "after": 109
+        },
+        {
+          "address": 19,
+          "before": 502,
+          "after": 120
+        },
+        {
+          "address": 20,
+          "before": 558,
+          "after": 96
+        },
+        {
+          "address": 21,
+          "before": 466,
+          "after": 90
+        },
+        {
+          "address": 22,
+          "before": 569,
+          "after": 80
+        },
+        {
+          "address": 23,
+          "before": 950,
+          "after": 67
+        }
+      ]
+    },
+    {
+      "turn": 29,
+      "context": 13770,
+      "before_blocks": 26,
+      "after_blocks": 26,
+      "text_saved": 3386,
+      "changes": [
+        {
+          "address": 7,
+          "before": 1215,
+          "after": 105
+        },
+        {
+          "address": 24,
+          "before": 424,
+          "after": 114
+        },
+        {
+          "address": 25,
+          "before": 798,
+          "after": 123
+        },
+        {
+          "address": 26,
+          "before": 536,
+          "after": 155
+        },
+        {
+          "address": 27,
+          "before": 722,
+          "after": 109
+        },
+        {
+          "address": 28,
+          "before": 457,
+          "after": 160
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        24
+      ],
+      "tokens": 21820,
+      "supervised": 5820
+    },
+    {
+      "turns": [
+        25,
+        29
+      ],
+      "tokens": 15182,
+      "supervised": 2969
+    },
+    {
+      "turns": [
+        30,
+        33
+      ],
+      "tokens": 12513,
+      "supervised": 260
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      646,
+      646
+    ],
+    [
+      997,
+      997
+    ],
+    [
+      2877,
+      2877
+    ],
+    [
+      3427,
+      3427
+    ],
+    [
+      3961,
+      3961
+    ],
+    [
+      5176,
+      5176
+    ],
+    [
+      5659,
+      5659
+    ],
+    [
+      6214,
+      6214
+    ],
+    [
+      6777,
+      6777
+    ],
+    [
+      7270,
+      7270
+    ],
+    [
+      7994,
+      7994
+    ],
+    [
+      8549,
+      8549
+    ],
+    [
+      9005,
+      9005
+    ],
+    [
+      9291,
+      9291
+    ],
+    [
+      9745,
+      9745
+    ],
+    [
+      10374,
+      10374
+    ],
+    [
+      11413,
+      11413
+    ],
+    [
+      11915,
+      11915
+    ],
+    [
+      12473,
+      12473
+    ],
+    [
+      12939,
+      12939
+    ],
+    [
+      13508,
+      13508
+    ],
+    [
+      14458,
+      14458
+    ],
+    [
+      14882,
+      3991
+    ],
+    [
+      4789,
+      4789
+    ],
+    [
+      5325,
+      5325
+    ],
+    [
+      6047,
+      6047
+    ],
+    [
+      6504,
+      6504
+    ],
+    [
+      7099,
+      3713
+    ],
+    [
+      4350,
+      4350
+    ],
+    [
+      4413,
+      4413
+    ],
+    [
+      4865,
+      4865
+    ],
+    [
+      4928,
+      4928
+    ]
+  ]
+}

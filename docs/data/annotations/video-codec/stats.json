@@ -1,0 +1,141 @@
+{
+  "decisions": [
+    {
+      "turn": 7,
+      "context": 15026,
+      "before_blocks": 8,
+      "after_blocks": 7,
+      "text_saved": 2595,
+      "changes": [
+        {
+          "address": 3,
+          "before": 476,
+          "after": 0
+        },
+        {
+          "address": 4,
+          "before": 832,
+          "after": 187
+        },
+        {
+          "address": 5,
+          "before": 1388,
+          "after": 211
+        },
+        {
+          "address": 6,
+          "before": 506,
+          "after": 209
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "context": 20626,
+      "before_blocks": 9,
+      "after_blocks": 9,
+      "text_saved": 8865,
+      "changes": [
+        {
+          "address": 2,
+          "before": 3006,
+          "after": 192
+        },
+        {
+          "address": 7,
+          "before": 3445,
+          "after": 175
+        },
+        {
+          "address": 8,
+          "before": 2971,
+          "after": 190
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "context": 12955,
+      "before_blocks": 12,
+      "after_blocks": 12,
+      "text_saved": 0,
+      "changes": []
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        7
+      ],
+      "tokens": 19642,
+      "supervised": 9281
+    },
+    {
+      "turns": [
+        8,
+        9
+      ],
+      "tokens": 21499,
+      "supervised": 1268
+    },
+    {
+      "turns": [
+        10,
+        12
+      ],
+      "tokens": 12987,
+      "supervised": 125
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      3006,
+      3006
+    ],
+    [
+      3482,
+      3482
+    ],
+    [
+      4314,
+      4314
+    ],
+    [
+      5702,
+      5702
+    ],
+    [
+      6208,
+      6208
+    ],
+    [
+      9653,
+      7058
+    ],
+    [
+      10029,
+      10029
+    ],
+    [
+      10761,
+      1896
+    ],
+    [
+      2307,
+      2307
+    ],
+    [
+      2705,
+      2705
+    ],
+    [
+      2766,
+      2766
+    ]
+  ]
+}

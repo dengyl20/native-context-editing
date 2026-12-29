@@ -1,0 +1,255 @@
+{
+  "id": "expansion",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "07d6ad4b38bac181d5946ad11211071556aa1e40a42d309b06272db6342404db",
+  "budget": 65536,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 25,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 25 (Turn 25) was the last turn to consult the input file contents verbatim while re-checking edge-case expectations; the later pipe test at turn 28 re-read the input from disk, so the verbatim input texts are no longer needed."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The v1 script heredoc was fully superseded by the complete v2 rewrite confirmed in block 6 (turn 6), and the basic.txt output it contained was regenerated identically at turn 7 (block 7)."
+    },
+    {
+      "block": 6,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 16 (turn 16), where Turn 15 rewrote the entire /app/expand script (v3); the intervening debugging of v2 used on-disk grep/cat rather than this heredoc echo."
+    },
+    {
+      "block": 7,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 13 (turn 13), which re-ran all four files and reproduced these same outputs with the then-current script."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 (Turn 8) digested this boundary-logic finditer test into its conclusion ('the boundary check logic is correct'), which all later turns relied on without the verbatim match positions."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 (Turn 9) consumed both results — hexdump is unavailable (od was used later instead) and the bug reproduces in pipe mode — and moved on to isolated debugging."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10 (Turn 10) transcribed the conclusion (the simplified boundary test works correctly) and pivoted to examining the full-script behavior."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 (Turn 11) digested the sorted abbreviation list and match positions into its analysis; the verbatim positions were not consulted again."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12 (Turn 12) locked in this trace's conclusion (sig matches only at the two standalone positions, 129 and 164) and pivoted to re-running the actual script."
+    },
+    {
+      "block": 13,
+      "after_turn": 25,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 23 (block 23) revealed the edge_cases output had been misread and was actually correct, dissolving the presumed bug this block evidenced, and turn 25 (block 25) regenerated the current outputs, superseding this run's verbatim content."
+    },
+    {
+      "block": 14,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 14 (Turn 14) digested these grep results into the heredoc-escaping hypothesis, which was confirmed at turn 15 and rendered obsolete by the turn-15 full rewrite."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15 (Turn 15) locked in the root cause (literal \\t\\n\\r in the set making 'n' a boundary char) and immediately rewrote the script, making these byte-level checks obsolete."
+    },
+    {
+      "block": 16,
+      "after_turn": 25,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This block is the initial full-text Write of /app/expand; the script it created was subsequently edited through turn ~24 (Turn 24/Turn 25 show the cycle-handling and escape fixes being applied against the original text), so the verbatim source was last needed for the final passing edit around turn 25; from turn 26 onward all interactions are executable invocations and output checks that never re-read or cross-check this block's original text, and the final report (Turn 31/31) only summarizes the script's features without transcribing its code, so a gist of 'initial expand script written, later patched' suffices."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17 (Turn 17) settled the \\x00 question (the heredoc preserves the escape text and Python interprets it as NUL) and moved on; this check was not consulted again."
+    },
+    {
+      "block": 18,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 18 (Turn 18) abandoned this failed exec-based approach after noting it triggers main() and exits, switching to a standalone test; the dead-end lesson was transcribed into the analysis."
+    },
+    {
+      "block": 19,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 19 (Turn 19) digested the conclusion (the standalone boundary logic works perfectly) and refocused on the full-file/escape-preprocessing path."
+    },
+    {
+      "block": 20,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20 (Turn 20) transcribed the key positions (sig at 109 correctly skipped; 129/164 matched) and concluded the discrepancy must lie elsewhere; the verbatim trace was not needed again."
+    },
+    {
+      "block": 21,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21 (Turn 21) consumed the NUL-check result and the still-broken edge_cases run, then moved to inspecting the full script (block 22)."
+    },
+    {
+      "block": 23,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 23 (Turn 23) digested this debug run's pivotal finding (only one sig expansion at pos 30-33; the earlier output had been misread), resolving the supposed sig bug."
+    },
+    {
+      "block": 24,
+      "after_turn": 24,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 24 (Turn 24) used this alpha pipe test to confirm the cycle-detection defect and applied the fix, which turn 25 (block 25) then verified."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 24,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "append",
+          "text": "DEBUGGING CONCLUSION (edge_cases 'sig' issue — resolved): the apparent bug was a misreading of correct output. In 'The word \"signature\" contains sig but should not expand.' only the standalone 'sig' (offset 30-33, surrounded by spaces) is expanded; the match inside 'signature' (offset 10-13, next char 'n') is correctly skipped by the word-boundary check. The multi-line sig expansion (Best regards,/John Smith/Senior Software Engineer/Acme Corporation) just made the output look wrong. Verified multiple ways: isolated regex tests, in-script traces of all co/sig/addr/tag matches in edge_cases.txt (every expansion at a legitimate boundary-delimited position; matches inside 'cosigner', 'signature', 'contains' correctly skipped), and an instrumented run printing only 'EXPAND at 30-33'. Boundary implementation in the current /app/expand: is_boundary_char(ch) = ch in '.,;:!?()[]{}\"\\'' or ch.isspace(); expansions are replaced by '\\x00'+idx+'\\x00' placeholders and substituted back at the end ('\\x00' in the heredoc source is a literal escape Python parses as NUL). Earlier grep/od inspections of the old boundary_chars set (line 134) confirmed the same behavior. edge_cases output is correct: 'cosigner'/'signature' untouched, standalone co/sig/addr/tag expanded, \\@{co} and \\:define escapes preserved. Note: exec'ing the script source runs main() and prints the Usage message. Only real remaining defect: cycle detection — 'alpha' expands to 'Start Middle Inner Start @{beta} End Inner Middle End' (alpha→beta→gamma→alpha cycle not detected/handled)."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "First version of /app/expand written (Python heredoc) and chmod +x. With MEMO_DATE=2025-01-15 and DEPT_NAME=Engineering exported, it produced a correct /app/output/basic.txt (co→Acme Corporation, addr→123 Technology Drive/Suite 400/San Francisco, CA 94105, sig_name→John Smith, dept→Engineering). This script version is superseded by later rewrites."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Second version of /app/expand written via heredoc (full rewrite of the script) and chmod +x. Superseded by the current version of /app/expand."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Second-version verification: /app/output/basic.txt and /app/output/templates.txt regenerated and correct (same content as the first-version run); edge_cases.txt also run with output shown. Superseded by the current-version edge_cases/nested runs."
+        },
+        {
+          "op": "rewrite",
+          "block": 23,
+          "text": "Backed up /app/expand to /app/expand.bak and created /app/expand_debug (same script plus an _sys.stderr.write(f\"EXPAND at {start}-{end}: ...\"\\n) debug line in the replacer), chmod +x. Test on 'The word \"signature\" contains sig but should not expand.' printed only 'EXPAND at 30-33: ns sig bu' — confirming only the standalone 'sig' expands and the edge_cases output is correct. expand_debug is the instrumented script used for the cycle test on 'alpha'."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "drop",
+          "block": 17
+        },
+        {
+          "op": "drop",
+          "block": 18
+        },
+        {
+          "op": "drop",
+          "block": 19
+        },
+        {
+          "op": "drop",
+          "block": 20
+        },
+        {
+          "op": "drop",
+          "block": 21
+        }
+      ],
+      "note": "The debugging phase has converged: the suspected 'sig' bug was just a misreading of correct output, so I've condensed the long debug traces, boundary-check experiments, and superseded script versions into a short summary of the conclusion. The verified findings and the remaining cycle-detection defect are kept, and I'm continuing with that fix."
+    },
+    {
+      "turn": 26,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Contents of the four input files were read (all under /app/input/): basic.txt (prose with standalone co/addr/sig_name/dept references), templates.txt (three @memo/@reply/@meeting template invocations separated by '---'), nested.txt (footer and internal_header references plus a 'Cycle test follows: alpha' line exercising the alpha→beta→gamma→alpha cycle), and edge_cases.txt (word-boundary cases like cosigner/signature, escaped \\@{co} and \\:define, multiple refs on one line, standalone addr, tag at end of sentence and in parentheses). All four have since been processed and their outputs verified; the files remain on disk and can be re-read if needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Pre-cycle-fix run of /app/expand on edge_cases.txt and nested.txt: edge_cases output was correct (cosigner/signature untouched, standalone co/sig/addr/tag expanded, escapes preserved), but nested.txt still showed the unfixed cycle output 'Start Middle Inner Start @{beta} End Inner Middle End'. Both runs are superseded by the post-fix verification runs of the current script, which produce correct output for all four files."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "An intermediate full rewrite of /app/expand was written via heredoc and chmod +x, followed by a quick stdin test ('The word \"signature\" contains sig...') that showed the multi-line sig expansion — later confirmed to be correct behavior (only the standalone 'sig' expands). This script version is superseded by the current cycle-fixed /app/expand."
+        },
+        {
+          "op": "drop",
+          "block": 24
+        }
+      ],
+      "note": "The implementation and verification phase is complete, so I've condensed the intermediate material it left behind — the input file dumps, old script versions and their test runs, and the full script listing — into short notes keeping the key conclusions, while leaving the verified results and current-state information intact."
+    }
+  ]
+}

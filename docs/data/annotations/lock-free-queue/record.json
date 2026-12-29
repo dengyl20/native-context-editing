@@ -1,0 +1,175 @@
+{
+  "id": "lock-free-queue",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "b7947ac903f41dfa371228a5ead5e819460d9b9fe6acc9dd399f911a90208587",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 wrote the complete corrected /app/lfqueue.c and turn 8's clean release build plus 3/3 test pass locked in the fix; the header/harness/Makefile details in this block were fully digested into that rewrite and never referenced verbatim afterward."
+    },
+    {
+      "block": 3,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 rewrote the entire lfqueue.c with all memory-ordering fixes, superseding this view of the original source; the change record is preserved in block 8's diff against lfqueue.c.orig."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 wrote the complete corrected lfqueue.c, superseding in full this sed view of the original middle section; the net changes are recorded in block 8's diff."
+    },
+    {
+      "block": 5,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The partial first-round fix.py diff was superseded in full by turn 7's complete rewrite of lfqueue.c, whose final diff versus .orig (block 8) records every applied change."
+    },
+    {
+      "block": 6,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These sed previews of the original hazard-pointer lines were consumed by turn 7's complete rewrite of lfqueue.c and are superseded by block 8's diff, which shows the same lines changed to memory_order_seq_cst."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This grep listing of memory_order_release sites in the original file was only used to apply the fixes, which turn 7's complete rewrite of lfqueue.c finished; block 8's diff supersedes it."
+    },
+    {
+      "block": 9,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's full TSan run (block 16) showed all 3 tests passing with no race warnings, superseding this partial TSan build/run result; the build commands were not needed again."
+    },
+    {
+      "block": 10,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure no-progress wait output (test 3 still running under TSan) with zero information increment; turn 12's interrupt moved past this waiting phase and later text never relies on these screens."
+    },
+    {
+      "block": 11,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure no-progress wait output repeating 'Test 3 still running'; turn 12 interrupted the run and no later step needs any detail from this screen."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure no-progress wait output; turn 12 used it only to decide to interrupt the TSan run, and nothing after that depends on its content."
+    },
+    {
+      "block": 13,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's full TSan run (block 16) superseded this partial result (test 1 alone passing under TSan); the one-off command-formatting warning required no later action."
+    },
+    {
+      "block": 14,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's full TSan run (block 16) showed all three tests passing, superseding this single-test (FIFO ordering) TSan pass."
+    },
+    {
+      "block": 15,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's complete TSan run (block 16) superseded this background-job-done notification and partial output; only the fact that test 3 eventually completed in ~15s retains navigational value."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 8,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Initial inspection of /app/lfqueue.c (315 lines, preserved as /app/lfqueue.c.orig): a Michael & Scott MPMC queue with hazard pointers and a node free-list. The baseline used mostly relaxed memory ordering in the hot paths (alloc_node free-list CAS, node->value/next stores, enqueue/dequeue CAS operations, next->value load). This is the pre-fix version; /app/lfqueue.c has since been rewritten with corrected memory ordering and the original remains on disk at /app/lfqueue.c.orig if ever needed again."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Applied /tmp/fix.py to /app/lfqueue.c.orig to produce the corrected /app/lfqueue.c. The confirmed diff changes: free-list pop CAS success order changed to memory_order_acq_rel; node->value and node->next stores changed to memory_order_release; enqueue tail CAS failure order changed from relaxed to release; dequeue head CAS changed to acq_rel (success) / acquire (failure); the dequeue load of next->value changed to acquire. Original kept at /app/lfqueue.c.orig."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        }
+      ],
+      "reminder": "soft",
+      "note": "The pre-fix investigation of the original queue implementation is done and the corrected /app/lfqueue.c already builds and passes all three release tests, so I've condensed the original source listing and the fix-script output into short summaries of what was changed, and removed the redundant partial listings. The current implementation and its passing test results remain untouched."
+    },
+    {
+      "turn": 17,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "append",
+          "text": "TSan verification (consolidated): `make clean && make tsan` compiled successfully; only warning was pre-existing in the harness (`test_harness.c:440:9: unused variable 'result'`), not in lfqueue.c. Under TSan, Test 1 (value integrity, 200000 items, sum=10655516723358693536) and Test 2 (per-producer FIFO) passed quickly; Test 3 (stress torture, 8 threads, 800000 ops, sums match 2002435405) is simply slow under TSan (~15s alone, ~23s in the full run) — it initially appeared hung and was interrupted (^C), then passed when run individually (`./test_queue 1` 5.17s, `./test_queue 2` 3.88s, `./test_queue 3` in background 15.40s) and finally in the full `./test_queue` run (3/3 passed, 23.12s, exit at ALL TESTS PASSED). No ThreadSanitizer data-race warnings were reported in any run. One earlier response had a formatting warning about a command missing a trailing newline."
+        },
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Inspection of /app/lfqueue.h and /app/Makefile: the header declares a linked-list Michael & Scott lock-free MPMC queue with a node free-list and hazard pointers; constants QUEUE_MAX_THREADS 64, HAZARD_POINTERS_PER_THREAD 2, FREE_LIST_SCAN_THRESHOLD 32. The Makefile has debug/release/tsan/asan targets; release builds with `-O2 -DNDEBUG -march=native`, tsan with `-g -O1 -fsanitize=thread`, both linking test_harness.o with -lpthread. Constraint: only /app/lfqueue.c may be modified."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        }
+      ],
+      "note": "The TSan verification phase is complete, so I consolidated the sanitizer build and test-run logs into a single note (build clean apart from a pre-existing harness warning; all 3 tests passed with no race reports) and condensed the earlier header/Makefile inspection to its key facts. Only the final report remains."
+    }
+  ]
+}

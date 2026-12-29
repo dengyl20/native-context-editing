@@ -1,0 +1,117 @@
+{
+  "id": "shell-jobs",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "8605859d0c421a88cd45118d7b98e8d63a19ae0facbd6ec9aca37c2d5e810bed",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Locating/preview result superseded in full by blocks 3 and 4, which fetched the complete contents of every shell source file and every test script listed; after turn 4 no turn referenced the directory listing's filenames again."
+    },
+    {
+      "block": 3,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 (Turn 4) digested the original shell sources by rewriting them into the new job-control implementation (jobs.h/jobs.c plus rewritten kell.c and other sources, echoed in block 5); no turn after 3 referenced the original file contents, and the sources remain on disk if ever needed."
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 (Turn 4) transcribed the test scripts' expected behavior into its 12-point requirements analysis and wrote the implementation to match; the verbatim test scripts were never consulted again, and block 10's final 12/12 pass confirmed the spec was satisfied."
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5 (Turn 5) consumed the 'Makefile:13: missing separator' error by rewriting the Makefile with real tabs, and block 6 (turn 6) confirmed a clean compile; the echoed heredoc contents and the failed-make output were not needed afterward since the files live on disk."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The Makefile was written and the full build completed successfully within this same turn (turn 6, `make clean && make` linking the kell binary with no errors), so the verbatim Makefile text and compile log are no longer needed from then on; turns 7-10 only run tests against the built binary and report pass/fail results (no further Makefile edits, no line-number/locating dependencies, no cross-checking against its exact contents), while the surviving gist 'build succeeded at turn 6' still conveys the state needed for the final report."
+    },
+    {
+      "block": 7,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 10's final 'Results: 12/12 passed, 0 failed' and Turn 10's consolidated per-test pass list; this partial progress output (tests 1-3 passing, test 4 running) was last drawn on at turn 10 and is not needed after that."
+    },
+    {
+      "block": 8,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 10's final 12/12 result and Turn 10's consolidated pass enumeration; the intermediate progress (tests 4-7 passing, test 8 running) was last used at turn 10 to compile the full pass list."
+    },
+    {
+      "block": 9,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 10's final 12/12 result and Turn 10's consolidated pass enumeration; the intermediate progress (tests 8-10 passing, test 11 running) was last used at turn 10 and is not needed afterward."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 5,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Inventory of /app taken before implementing job control. /app/shell sources: kell.c/kell.h, lexer.c/lexer.h, parser.c/parser.h, execute_pipeline.c/.h, execute_redirected_command.c/.h, handle_builtins.c/.h, get_input.c/.h, resize.c/resize.h, Makefile (no jobs.* files existed yet at listing time). /app/tests contains the 12 test scripts: test_01_background.sh, test_02_jobs.sh, test_03_fg.sh, test_04_ctrlz.sh, test_05_bg.sh, test_06_reap.sh, test_07_disown.sh, test_08_wait.sh, test_09_job_numbers.sh, test_10_fg_bg_default.sh, test_11_pipeline_suspend.sh, test_12_multiple_jobs.sh."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Pre-modification copy of /app/shell sources, read before the job-control rewrite (these files have since been rewritten on disk; kept only as reference for the original interfaces):\n- kell.c: globals shell_is_interactive, shell_pgid, shell_tmodes, shell_terminal; shell_init() grabs the terminal, checks tcgetpgrp, and when interactive ignores SIGINT/SIGQUIT/SIGTSTP/SIGTTIN (job-control signal setup); main loop reads input, lexes, parses, dispatches builtins, and runs pipelines via execute_pipeline.\n- resize.h: declares `char **resize_ptr_array(char **arr, int new_cap);`.\n- Original Makefile: CC=gcc, CFLAGS='-Wall -Wextra -g -std=c11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE', SRCS = kell.c lexer.c parser.c execute_pipeline.c execute_redirected_command.c handle_builtins.c get_input.c resize.c (no jobs.c), target 'kell'.\nThe current tree now includes jobs.c/jobs.h and an updated Makefile; this listing is superseded."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Spec material read from /app/tests: helpers.sh and test_12_multiple_jobs.sh.\nhelpers.sh API used by all tests: TIMEOUT_DEFAULT=10; wait_for_prompt <session> [timeout] polls `tmux capture-pane -p` for a line matching 'kell> $'; send_command <session> <cmd> does `tmux send-keys '<cmd>' Enter`; send_keys <session> <keys> sends raw keys (e.g. C-z); get_output <session> captures the pane text; assert_output_matches <session> <regex> greps captured output; wait_for_regex <session> <regex> <timeout> polls until the regex appears.\ntest_12_multiple_jobs.sh expectations: start `sleep 30 &` then `sleep 31 &`; `jobs` must show lines matching '\\[1\\].*Running.*sleep 30' and '\\[2\\].*Running.*sleep 31'; after `fg %1` and C-z, output must match '\\[1\\].*Stopped.*sleep 30'; a following `jobs` must still show [1] Stopped and [2] Running; script ends by echoing 'Test 12 passed'."
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    },
+    {
+      "turn": 11,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Created /app/shell/jobs.h and /app/shell/jobs.c via heredocs and rewrote /app/shell/Makefile to add jobs.c. jobs.h defines MAX_JOBS 256, JobStatus {JOB_RUNNING, JOB_STOPPED, JOB_DONE}, and a Job struct with job_num, pgid, pids array, num_pids, pid_done flags, status, cmdline, and notified fields. The initial heredoc-written Makefile failed to build with \"Makefile:13: *** missing separator.  Stop.\" because the recipe tabs were lost in the heredoc."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Fixed /app/shell/Makefile by writing it with printf using real tab characters (verified with cat -A). Final Makefile: CC=gcc, CFLAGS='-Wall -Wextra -g -std=c11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE', SRCS = kell.c lexer.c parser.c execute_pipeline.c execute_redirected_command.c handle_builtins.c get_input.c resize.c jobs.c, target 'kell'. `make clean && make` then succeeded: every object compiled cleanly (including jobs.o) and kell linked without errors."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        }
+      ],
+      "note": "The implementation and verification phase is complete with all 12 tests passing, so I've condensed the file-creation and build logs down to their key outcomes and removed the incremental test progress output, keeping the final 12/12 result intact."
+    }
+  ]
+}

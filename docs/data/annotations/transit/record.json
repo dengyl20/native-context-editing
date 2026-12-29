@@ -1,0 +1,125 @@
+{
+  "id": "transit",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "00481ed5f671a13462567001ace084374a567b776390121000f6d5ce6d7dabd5",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 2,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure TodoWrite acknowledgement with no content; later turns only need the todo state held by the model"
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The bare table list is superseded in full by block 3's complete schema dump (which names every table with full column definitions)"
+    },
+    {
+      "block": 5,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Station sample rows were exploratory only; turn 17 concluded the exploration phase and no query hardcodes any sampled station data (queries join the stations table directly)"
+    },
+    {
+      "block": 7,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Segment sample is superseded in full by block 16's complete segment listing with line and station names, fetched at turn 16"
+    },
+    {
+      "block": 10,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Transfers table was explored but ruled out — no query uses transfers; turn 17 closed the exploration phase, leaving only navigational value that transfers were inspected and not needed"
+    },
+    {
+      "block": 11,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Row-count overview was consumed during exploration, which concluded at turn 17; no later turn references these counts"
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Verification merely confirmed station 1=Central/zone 1 and 47=Outer/zone 5, facts already stated verbatim in the task (block 1); zero information increment"
+    },
+    {
+      "block": 13,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Segments-from-station-1 lookup is superseded in full by block 16's complete segment listing fetched at turn 16"
+    },
+    {
+      "block": 14,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Segments-to-station-47 lookup is superseded in full by block 16's complete segment listing fetched at turn 16"
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "append",
+          "text": "Exploration findings (consolidated): DB tables: stations, lines, segments, transfers, schedules, fare_rules, ridership. Sample row formats — stations: station_id|name|zone|latitude|longitude|is_hub|opened_date (e.g. 1|Central Station|1|51.518274|-0.127674|1|2012-03-17; ids 1-10 sampled span zones 1-2); segments: segment_id|line_id|from_station_id|to_station_id|distance|travel_time_min (e.g. 1|1|1|2|0.86|2); transfers: transfer_id|from_station_id|to_station_id|from_line_id|to_line_id|walk_time_min|transfer_fare_pct (walk times 2-7 min seen; transfer_fare_pct values 0.0, 0.5, 0.75). Row counts returned during exploration: 60, 84, 98040, 100, 53. Endpoints confirmed: station_id 1 = Central Station (zone 1), station_id 47 = Outer Station (zone 5). Segments touching endpoints: from station 1 — Red Line 1→2 (2 min), Orange Express 1→7 (4 min); at station 47 — Red Line 33→47 (9 min) and 47→48 (5 min), Orange Express 31→47 (6 min)."
+        },
+        {
+          "op": "drop",
+          "block": 2
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "drop",
+          "block": 14
+        }
+      ],
+      "note": "Database exploration is finished, so I've consolidated the schema samples and lookup results from that phase into one compact summary of the key facts (row formats, counts, endpoint segments), and I'm proceeding to write the three query files."
+    },
+    {
+      "turn": 29,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

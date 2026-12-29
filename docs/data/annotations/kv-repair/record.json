@@ -1,0 +1,178 @@
+{
+  "id": "kv-repair",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "1877390c86391b309cd6db1d041720db8c7f1f8b0376ba1178fb4a2d7d290976",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4's programmatic per-replica statistics (block 4) superseded this truncated cat dump of the replica file tails, and the solve script written in turn 4 reads the replica JSON files directly, so the verbatim tail entries are never needed again."
+    },
+    {
+      "block": 4,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's spot-check analysis (Turn 6) was the last use of the per-node tombstone counts, and the key totals were locked into the generated outputs (conflict_report/node divergence shown in block 6), so the verbatim statistics are digested."
+    },
+    {
+      "block": 5,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 replaced solve.py with the winner_node fix and turn 10's re-run (block 10) reproduced identical statistics, superseding this original script text and first run output."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's analysis (Turn 7) digested these spot checks (tombstone tiebreaker example and concurrent conflict winner), and turn 8's commands re-fetched the 02bf6ae06bf8 details directly from the replica files (block 9), so the verbatim listings are no longer needed."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 8's corrected JSON response (Turn 8) resolved the parsing error; this transient error feedback carries no information beyond that point."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's analysis digested the winner_node/origin_node mismatch findings (1272 mismatched keys) and rewrote solve.py to use origin_node, locking in this block's conclusion."
+    },
+    {
+      "block": 10,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's final rewrite of solve.py (conflict_nodes origin-node fix) and turn 17's re-run (block 17) reproduced the identical statistics, superseding this intermediate script version and its run output."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11's analysis digested the unique-version-count findings (max 4 versions), and turn 12's commands re-derived the max-version cases directly from the replica files (block 13), so the verbatim key listings are superseded."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This capture produced no output for the 4-version query; turn 13's re-run of the same query (block 13) produced the actual 4-version listings, fully superseding this empty result."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13's analysis verified that the 4-version cases (389dcfd7dcdf, 5c750d2b2ffa, bb3e7acf9d84) resolve correctly with the sequential algorithm, digesting these listings; the keys are not examined again."
+    },
+    {
+      "block": 14,
+      "after_turn": 14,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 14's corrected JSON response (Turn 14) resolved the parsing error; this transient error feedback carries no information beyond that point."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's analysis fully digested the 027909c29c9e version listing into its dominance/concurrency breakdown, which drove the conflict_nodes fix decided in that same turn."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's rewrite of solve.py to use origin_nodes for conflict_nodes consumed and locked in this block's diagnostic output (current db values and the ambiguity reasoning)."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 5,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 18,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Tail of a full replica JSON dump. Confirms the per-entry schema used in all replica files: is_tombstone (bool), origin_node (str), timestamp (unix int), value (string, or null for tombstones), vector_clock (dict node->counter). Only sample live entries were shown (e.g. /store/data/fe5a897a75de, /store/data/febe7b129118, /store/data/ff990cb551b3, /store/data/ffce190f6185); no aggregate information beyond the schema."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Replica file key counts: alpha=1737, beta=1751, gamma=1754, delta=1765, epsilon=1765 keys (epsilon had 9 tombstones; other per-node tombstone counts were printed but are recoverable from the data). Union of keys across all five replicas = 2000 unique keys. Common keys appear on multiple nodes (e.g. /store/data/002a4c2900d0, /store/data/002c14024686, /store/data/0042474448aa)."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Verification probes of conflict resolution: (1) A key where gamma had vc={epsilon:1,gamma:1} sum=2 (val val_6a8c42332c1b4e66_5, ts=1700008195) and delta/epsilon had vc={delta:1,epsilon:1} sum=2 (val val_31a33279244a1379_6, ts=1700008690) — merged winner was gamma's version. (2) Alpha has 23 extra tombstones; example /store/data/10173c1b6101: alpha tombstone vc={alpha:2}, beta/gamma live vc={alpha:1}, delta/epsilon live vc={alpha:1,delta:1}; merged chose the live version {'is_tombstone': False, 'value': 'val_60884b5cf417b193_3', 'vector_clock': {'alpha': 1, 'delta': 1}} (tombstone did not win as it was concurrent, not dominating)."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Exploratory query results: key /store/data/02bf6ae06bf8 — alpha: vc={epsilon:1} origin=epsilon; beta & gamma: vc={epsilon:1,gamma:1} origin=gamma; delta/epsilon entries truncated. Also queried resolution.db: 1272 keys where conflicts.winner_node != merged origin_node (examples: /store/data/002c14024686, /store/data/009d30980aa4, /store/data/02bf6ae06bf8). This large count motivated re-examining what conflict_nodes should contain."
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Unique-version analysis (a 'unique version' = a distinct full vector clock across the replicas holding the key; many keys have 3 unique versions). Max unique versions for any key = 4, for /store/data/389dcfd7dcdf: alpha vc={gamma:1} sum=1 ts=1699994248, beta vc={gamma:2} sum=2 ts=1700008101, gamma vc={gamma:3} sum=3 ts=1700011867, delta & epsilon vc={epsilon:1,gamma:1} sum=2 origin=epsilon ts=1700008549. Merged winner: {'is_tombstone': False, 'value': 'val_d15cdf9698673580_8', 'vector_clock': {'gamma': 3}} — gamma's vc={gamma:3} dominates. Another 4-version key: /store/data/5c750d2b2ffa (alpha {alpha:1,beta:1}, beta {beta:1}, others truncated)."
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Key /store/data/027909c29c9e replica versions: alpha & beta: vc={alpha:1,beta:2} sum=3, origin=alpha; gamma: vc={beta:2} sum=2, origin=beta; delta & epsilon: vc={beta:1,delta:1} sum=2, origin=delta. Three distinct origin nodes: alpha, beta, delta."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "PENDING DECISION on conflict_nodes semantics (not yet implemented): examined the conflicts table row for /store/data/027909c29c9e. Reasoning: the conflict is between VERSIONS, each written by an origin_node; alpha's version dominates beta's, alpha is concurrent with delta, beta is concurrent with delta. Conclusion reached: 'nodes involved in the conflict' should be the origin_nodes that produced the concurrent unique versions — for this key: alpha, beta, delta. Stated intent: update the code (solve.py) so conflict_nodes uses origin_nodes of the concurrent versions. This update has NOT yet been applied or re-verified."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The outputs are generated and consistency-checked, so I condensed the exploratory terminal dumps (replica samples, per-key version listings, verification probes) into short notes keeping the key facts and figures, and removed duplicated run output and stale parser-error notices. The pending decision on conflict_nodes semantics is preserved in full."
+    },
+    {
+      "turn": 22,
+      "trigger": "soft",
+      "edits": []
+    }
+  ]
+}

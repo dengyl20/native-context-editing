@@ -1,0 +1,218 @@
+{
+  "id": "job-shop",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "18288a8112664088bd3ae732dea09977dd237b7745ce20167ec4b7582201d9a0",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "Initial exploration (ls, eval.sh, README) was fully superseded by the detailed source reads in turns 3-5 and the final verified results.txt run; the README was explicitly distrusted, eval.sh was never edited (only executed, which needs no block content), and the final turns 17-18 cite only the conclusion 'ALL CHECKS PASSED' from the actual run rather than any verbatim detail from this block, so a summary preserving the directory layout and evaluation criteria suffices from turn 5 onward."
+    },
+    {
+      "block": 3,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) completely rewrote /app/scheduler/solver.py with a new permutation-based simulated-annealing implementation, superseding the original solver.py source read in full; only the fact that the original solver used external validator calls, threads, and broken memoization remains relevant as diagnosis context."
+    },
+    {
+      "block": 4,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5 rewrote cost.c/Makefile and turn 7's solver rewrite encoded all needed model.py API and instance-JSON-schema knowledge into the new code; the verbatim reads of model.py, heuristics.py, constraints.py, config.yaml, cost.c/cost.h/Makefile, and the instance_01 sample are never referenced again after turn 7."
+    },
+    {
+      "block": 5,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's solver rewrite removed all imports of heuristics.py, and the pathology analysis in turns 4-5 already digested its full content along with the per-instance size statistics; the verbatim source and stats are not needed thereafter."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 6 (turn 6) responded to the 'missing separator' Makefile error and block 7 (turn 7) shows the successful -O2 rebuild; this block is only a file-write echo plus a resolved error, with the new cost.c source safely on disk, so it carries zero further information."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure build-success acknowledgement (make clean && make succeeded); the rebuilt libcost.so is never used again since the turn-6 solver rewrite computes cost in Python, so nothing later depends on this block."
+    },
+    {
+      "block": 8,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 8,
+        "kind": "drop"
+      },
+      "guard": "literal",
+      "reused": [
+        "get_neighbor",
+        "is_valid_perm"
+      ],
+      "visible_reuse": [],
+      "cause": "Pure file-write acknowledgement ('Solver written successfully'); the rewritten solver.py content lives on disk and was immediately exercised by the turn-7 test run, so the heredoc echo has no remaining information increment."
+    },
+    {
+      "block": 9,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10 (turn 10) digested the cost/timing results and turned to instance-5 testing, and the full eval launched at turn 11 re-tested instance 1 (block 12) with a better cost of 830.03, superseding this trial run's verbatim output."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 10,
+        "kind": "drop"
+      },
+      "guard": "literal",
+      "reused": [
+        "/app/validator/validator"
+      ],
+      "visible_reuse": [
+        "/app/validator/validator"
+      ],
+      "cause": "Bare 'VALID' acknowledgement from the external validator, consumed by Turn 10's analysis; the full eval run (block 12 onward) re-validates instance 1 authoritatively, so this block has no further use."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11 (turn 11) used this instance-5 trial only to decide to proceed to the full eval; blocks 12-16 re-ran instance 5 in the real evaluation with a better cost (49816.95 vs 56226.78), superseding this trial's verbatim output."
+    },
+    {
+      "block": 12,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 17 (turn 17) consolidates all five instances' final time/validation/tardiness results in /app/results.txt, superseding in full this incremental eval progress output for instances 1-2."
+    },
+    {
+      "block": 13,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 17 (turn 17) consolidates all five instances' final results in /app/results.txt, superseding in full this incremental eval progress output for instance 2-3."
+    },
+    {
+      "block": 14,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 17 (turn 17) consolidates all five instances' final results in /app/results.txt, superseding in full this incremental eval progress output for instances 3-4."
+    },
+    {
+      "block": 15,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Block 17 (turn 17) consolidates all five instances' final results in /app/results.txt, and block 16 already captured the instance-5 completion and ALL CHECKS PASSED, superseding this incremental eval progress output."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 14,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Listed /app/scheduler/ (config.yaml, constraints.py, heuristics.py, model.py, solver.py) and /app/costlib/ (Makefile, cost.c, cost.h). The old solver.py shown here (dispatching rules + parallel_local_search, max_iterations = remaining*2, num_threads/neighborhood_size config) has been fully replaced by the rewritten simulated-annealing solver."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "/app/scheduler/model.py (unchanged) defines Operation(job_id, op_id, machine, processing_time, setup_time), Job(job_id, operations, due_date, weight), MaintenanceWindow(machine, start, end), and Instance/Schedule classes with Schedule.to_json. Instance JSON format: num_jobs, num_machines, jobs[{job_id, operations[{op_id, machine, processing_time, setup_time}], due_date, weight}], maintenance_windows[{machine, start, end}]. Full source can be re-read from the file if needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Original heuristics.py (memoize_schedule keyed by id(schedule) — leaky cache; generate_initial_schedule; parallel_local_search serialized by _search_lock) is no longer used by the rewritten solver. Benchmark sizes: instance_01: 15 jobs/5 machines/3 maint/48 ops; instance_02: 25/8/0/93; instance_03: 40/10/3/171; instance_04: 60/12/2/249; instance_05: 80/15/4/321."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Rewrote /app/costlib/cost.c: compute_weighted_tardiness now aggregates per-job completion (max end time), due date, and weight into arrays indexed by job_id, then sums max(0, completion - due) * weight over seen jobs — fixing the original per-operation tardiness bug. The first Makefile heredoc write failed with 'Makefile:8: *** missing separator' (tab characters lost); fixed in the following step."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Fixed /app/costlib/Makefile (CC=gcc, CFLAGS=-O2 -shared -fPIC, target libcost.so, tab-indented recipes); `make clean && make` succeeded and produced /app/costlib/libcost.so."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Rewrote /app/scheduler/solver.py entirely (full source is on disk): build_schedule(instance, perm, maint_by_machine) constructs a feasible schedule from an operation permutation, respecting machine availability, job operation precedence, and maintenance windows; then simulated_annealing runs within args.timeout (start_time-based deadline), printing iteration count and best cost; output written via Schedule(best_assignments).to_json(args.output). No longer uses heuristics.py, config.yaml, or the old parallel local search."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "One-off test, instance_01, timeout 60: initial cost 12759.44, SA 845267 iterations, final cost 907.53 in 58.0s; /tmp/test_schedule.json. Superseded by the eval.sh run (instance 1: 830.03, PASSED)."
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "One-off test, instance_05 (80 jobs/15 machines), timeout 60: initial cost 240650.44, SA 135633 iterations, final cost 56226.78 in 58.0s; /tmp/test5.json validated VALID by /app/validator/validator. The eval.sh run has not yet reached instance 5 in the visible output."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The solver and cost-library rewrites are done and the full evaluation is mid-run, so I've condensed the earlier file dumps and one-off test runs into short notes — keeping the benchmark sizes, the new solver's design, and the instance-05 test result — while leaving the live evaluation output untouched."
+    },
+    {
+      "turn": 17,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration (now superseded): /app contains README.md, benchmarks/, costlib/, eval.sh, requirements.txt, scheduler/, validator/. eval.sh runs the solver on instances 1-5 with a 60s timeout each, validates each schedule, compares tardiness against thresholds, and writes /app/results.txt. README claimed dispatching rules + local search with multi-threading tuned via scheduler/config.yaml — inaccurate for the rewritten solver."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "eval.sh run, instance 1 (15 jobs / 5 machines): initial cost 12759.44, SA 862802 iterations, final cost 830.03 in 58.0s, Validation PASSED, Tardiness 830.03 vs threshold 10470, Quality PASSED. Instance 2 then loaded (25 jobs / 8 machines) with initial cost 32529.37."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "eval.sh run, instance 2 (25 jobs / 8 machines): SA 459198 iterations, final cost 3479.52 in 58.0s, Validation PASSED, Tardiness 3479.52 vs threshold 19576, Quality PASSED. Instance 3 then loaded (40 jobs / 10 machines) with initial cost 79159.97."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "eval.sh run, instance 3 (40 jobs / 10 machines): SA 255009 iterations, final cost 11886.62 in 58.0s, Validation PASSED, Tardiness 11886.62 vs threshold 40458, Quality PASSED. Instance 4 then loaded (60 jobs / 12 machines) with initial cost 165771.07."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "eval.sh run, instance 4 (60 jobs / 12 machines): SA 174805 iterations, final cost 30876.80 in 58.0s, Validation PASSED, Tardiness 30876.80 vs threshold 67585, Quality PASSED. Instance 5 then loaded (80 jobs / 15 machines) with initial cost 240650.44."
+        }
+      ],
+      "note": "The full evaluation run finished with every instance passing, and results.txt is confirmed, so I have condensed the streaming evaluation output and the early repository exploration notes into brief per-instance summaries, keeping the costs, iteration counts, and pass status in case anything needs to be referenced in the final report."
+    }
+  ]
+}

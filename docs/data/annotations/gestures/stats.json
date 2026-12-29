@@ -1,0 +1,364 @@
+{
+  "decisions": [
+    {
+      "turn": 26,
+      "context": 19144,
+      "before_blocks": 27,
+      "after_blocks": 25,
+      "text_saved": 7230,
+      "changes": [
+        {
+          "address": 2,
+          "before": 1897,
+          "after": 164
+        },
+        {
+          "address": 3,
+          "before": 78,
+          "after": 0
+        },
+        {
+          "address": 4,
+          "before": 812,
+          "after": 134
+        },
+        {
+          "address": 5,
+          "before": 274,
+          "after": 0
+        },
+        {
+          "address": 7,
+          "before": 1115,
+          "after": 119
+        },
+        {
+          "address": 8,
+          "before": 537,
+          "after": 112
+        },
+        {
+          "address": 9,
+          "before": 531,
+          "after": 88
+        },
+        {
+          "address": 10,
+          "before": 441,
+          "after": 79
+        },
+        {
+          "address": 11,
+          "before": 505,
+          "after": 129
+        },
+        {
+          "address": 14,
+          "before": 710,
+          "after": 129
+        },
+        {
+          "address": 17,
+          "before": 696,
+          "after": 152
+        },
+        {
+          "address": 19,
+          "before": 783,
+          "after": 77
+        },
+        {
+          "address": 24,
+          "before": 77,
+          "after": 43
+        }
+      ]
+    },
+    {
+      "turn": 28,
+      "context": 13376,
+      "before_blocks": 27,
+      "after_blocks": 27,
+      "text_saved": 1460,
+      "changes": [
+        {
+          "address": 23,
+          "before": 1602,
+          "after": 142
+        }
+      ]
+    },
+    {
+      "turn": 35,
+      "context": 15792,
+      "before_blocks": 34,
+      "after_blocks": 30,
+      "text_saved": 5758,
+      "changes": [
+        {
+          "address": 36,
+          "before": 0,
+          "after": 324
+        },
+        {
+          "address": 12,
+          "before": 478,
+          "after": 92
+        },
+        {
+          "address": 13,
+          "before": 360,
+          "after": 122
+        },
+        {
+          "address": 15,
+          "before": 662,
+          "after": 106
+        },
+        {
+          "address": 16,
+          "before": 342,
+          "after": 83
+        },
+        {
+          "address": 18,
+          "before": 447,
+          "after": 164
+        },
+        {
+          "address": 22,
+          "before": 1495,
+          "after": 110
+        },
+        {
+          "address": 25,
+          "before": 417,
+          "after": 175
+        },
+        {
+          "address": 28,
+          "before": 334,
+          "after": 0
+        },
+        {
+          "address": 29,
+          "before": 362,
+          "after": 109
+        },
+        {
+          "address": 30,
+          "before": 136,
+          "after": 0
+        },
+        {
+          "address": 31,
+          "before": 979,
+          "after": 57
+        },
+        {
+          "address": 32,
+          "before": 582,
+          "after": 0
+        },
+        {
+          "address": 33,
+          "before": 224,
+          "after": 0
+        },
+        {
+          "address": 34,
+          "before": 282,
+          "after": 0
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        26
+      ],
+      "tokens": 20568,
+      "supervised": 3961
+    },
+    {
+      "turns": [
+        27,
+        28
+      ],
+      "tokens": 13626,
+      "supervised": 355
+    },
+    {
+      "turns": [
+        29,
+        35
+      ],
+      "tokens": 17317,
+      "supervised": 2516
+    },
+    {
+      "turns": [
+        36,
+        38
+      ],
+      "tokens": 10907,
+      "supervised": 146
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      1897,
+      1897
+    ],
+    [
+      1975,
+      1975
+    ],
+    [
+      2787,
+      2787
+    ],
+    [
+      3061,
+      3061
+    ],
+    [
+      3418,
+      3418
+    ],
+    [
+      4533,
+      4533
+    ],
+    [
+      5070,
+      5070
+    ],
+    [
+      5601,
+      5601
+    ],
+    [
+      6042,
+      6042
+    ],
+    [
+      6547,
+      6547
+    ],
+    [
+      7025,
+      7025
+    ],
+    [
+      7385,
+      7385
+    ],
+    [
+      8095,
+      8095
+    ],
+    [
+      8757,
+      8757
+    ],
+    [
+      9099,
+      9099
+    ],
+    [
+      9795,
+      9795
+    ],
+    [
+      10242,
+      10242
+    ],
+    [
+      11025,
+      11025
+    ],
+    [
+      11162,
+      11162
+    ],
+    [
+      11916,
+      11916
+    ],
+    [
+      13411,
+      13411
+    ],
+    [
+      15013,
+      15013
+    ],
+    [
+      15090,
+      15090
+    ],
+    [
+      15507,
+      15507
+    ],
+    [
+      15931,
+      8701
+    ],
+    [
+      9702,
+      9702
+    ],
+    [
+      10036,
+      8576
+    ],
+    [
+      8938,
+      8938
+    ],
+    [
+      9074,
+      9074
+    ],
+    [
+      10053,
+      10053
+    ],
+    [
+      10635,
+      10635
+    ],
+    [
+      10859,
+      10859
+    ],
+    [
+      11141,
+      11141
+    ],
+    [
+      11282,
+      5524
+    ],
+    [
+      5844,
+      5844
+    ],
+    [
+      6110,
+      6110
+    ],
+    [
+      6171,
+      6171
+    ]
+  ]
+}

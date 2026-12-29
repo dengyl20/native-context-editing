@@ -28,3 +28,9 @@ tools/
 # LaTeX / build leftovers in docs
 docs/*.aux
 docs/*.log
+
+# Local annotation output and downloaded checkpoints
+/build/
+/weights/
+*.safetensors
+*.nce-partial

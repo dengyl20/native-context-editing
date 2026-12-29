@@ -1,0 +1,106 @@
+{
+  "id": "fault-localization",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "cba2e04c68189c286afdfeb2a65a0cd45e61efbbd9b79e0ebc8a4257337a8912",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 2,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 2 (turn 2) already transcribed this block's structural conclusions (50 runs of pass/fail dicts, 45 tests, coverage lists, 9 known faults) into its analysis; the raw directory listing and probe outputs are not needed verbatim thereafter."
+    },
+    {
+      "block": 3,
+      "after_turn": 3,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 3 (turn 3) restated this block's key facts (run 49 has 45 tests, 431 total coverable statements) in its analysis, and the 431-statement count is re-confirmed by later engine runs; the probe details are digested."
+    },
+    {
+      "block": 4,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 (turn 6) rewrote /app/engine.py in full (echoed in block 7), superseding this block's echo of the first version of the script; the old script text is no longer needed."
+    },
+    {
+      "block": 5,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 (Turn 7) re-ran the rewritten engine and its output (block 8) reproduces the identical flaky-test and effectiveness-report results, superseding this first run's output."
+    },
+    {
+      "block": 6,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The 99.3% cumulative-coverage issue this block revealed was fixed in the turn-5 rewrite and confirmed resolved by the turn-6 re-run (block 8, cumulative coverage reaching 100.0%), so the old-version inspection details are superseded."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The complete engine.py solution is written verbatim in this very turn (heredoc closes with SCRIPT_END and the shell prompt returns), and no later turn edits the file — turns 8 and 10 merely execute the on-disk script and turns 9–13 only cite its conclusions (flaky count, EXAM scores, 431 statements), so the verbatim code was last needed at the moment of its production in turn 7; the final turns describe the logic only at summary level."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 (turn 8) digested this block's results confirming the fix (flaky tests annotated, cumulative coverage 100%), and the identical run output and file checks are reproduced in the final verification at block 12."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 4,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 9,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial data exploration of /app/project_data: coverage_matrix.json is a dict keyed by 45 test_ids (test_001..) mapping to lists of covered statement ids like 'cache:25', 'db_adapter:48', 'parser:10'; test_history.json is a list of 50 runs, each a dict test_id -> 'pass'/'fail'; known_faults.json is ['parser:34','parser:35','validator:22','transformer:45','transformer:46','cache:38','middleware:27','middleware:28','middleware:29'] (9 faults)."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Follow-up checks: run 49 contains 45 test entries (mix of pass/fail, e.g. test_004='fail', test_005='fail'); union of all test coverage = 431 unique statements; created /app/output directory."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Initial version of /app/engine.py written via heredoc (loads the three project_data files, implements flaky detection, SBFL ranking, prioritization, writes /app/output artifacts). It compiled cleanly with py_compile. This copy was later fully replaced by a rewritten engine.py (current script on disk)."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Output inventory in /app/output: consensus_ranking.json (81616 bytes), effectiveness_report.json, fault_localization.json (167340 bytes), flaky_tests.txt (lists test_007, test_013, test_029, test_041), prioritized_tests.json. effectiveness_report.json verified to contain all required keys: tarantula_exam, ochiai_exam, dstar_exam, consensus_exam, total_statements, total_faults, flaky_tests_detected."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "engine.py was rewritten in full (current version saved at /app/engine.py) after confirming the coverage matrix union is 431 statements and the earlier run's total; the rewrite adjusts prioritization so cumulative coverage now reaches 100.0%. Structure: loads /app/project_data JSONs, detects flaky tests, computes Tarantula/Ochiai/DStar rankings, consensus, prioritized test list, and writes all five /app/output artifacts plus effectiveness_report.json. Full source is on disk and can be re-read if changes are needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Final engine run succeeded. Flaky tests: test_007, test_013, test_029, test_041; non-flaky: 22 failing, 19 passing. EXAM scores: Tarantula 20.42%, Ochiai 4.87%, DStar 3.02%, Consensus 7.19%; 431 statements, 9 faults, 4 flaky. Prioritization: rank 1 = test_003; final entries rank 43 test_028, rank 44 test_021, rank 45 test_045 (additional_coverage 0, cumulative 100.0%, non-flaky). All 4 flaky tests present: test_029 rank 7 (add 16, cum 89.33%), test_013 rank 16 (add 1, cum 100%), test_041 rank 18 (add 82, cum 100%), test_007 rank 28 (add 4, cum 100%)."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The investigation and implementation phases are complete, so I have condensed the exploration output, the intermediate script-writing logs, and the earlier run results into compact notes preserving the data facts and final metrics, while leaving the still-relevant verification results untouched."
+    }
+  ]
+}

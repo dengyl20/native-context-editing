@@ -85,11 +85,13 @@ class ReleasePoint:
     stage: str                      # forward | second_pass
     postponed_by: List[str] = field(default_factory=list)  # literal | file_edit | blueprint
     reappeared: List[str] = field(default_factory=list)    # literals that moved the release
+    initial_kind: Optional[str] = None
 
     def to_json(self) -> dict:
         return {"block": self.block, "k": self.k, "lambda": self.lam, "r_hat": self.r_hat,
                 "kind": self.kind, "trigger": self.trigger, "stage": self.stage,
-                "postponed_by": self.postponed_by, "reappeared": self.reappeared}
+                "postponed_by": self.postponed_by, "reappeared": self.reappeared,
+                "initial_kind": self.initial_kind or self.kind}
 
 
 class Context:
@@ -149,6 +151,15 @@ class OfflineTeacher:
         """Second pass, strict: a release with a cited event, or None to keep the block."""
         return None
 
+    def review_batch(self, ctx: Context, candidates: List[int]) -> Dict[int, Release]:
+        """Model teachers can review all candidates in one conversation."""
+        approved = {}
+        for i in candidates:
+            rel = self.review(ctx, i)
+            if rel is not None:
+                approved[i] = rel
+        return approved
+
 
 # ------------------------------------------------------------------ checks
 
@@ -181,7 +192,7 @@ def literal_check(ctx: Context, rel: Release, stage: str,
     if hold and rel.block in hold and hold[rel.block] > r_hat:
         r_hat = hold[rel.block]
         postponed.append("blueprint")
-    return ReleasePoint(rel.block, k, lam, r_hat, kind, rel.trigger, stage, postponed, reappeared)
+    return ReleasePoint(rel.block, k, lam, r_hat, kind, rel.trigger, stage, postponed, reappeared, rel.kind)
 
 
 def distinctive_lines(text: str) -> List[str]:
@@ -245,9 +256,13 @@ def release_analysis(ctx: Context, teacher: OfflineTeacher) -> ReleaseAnalysis:
             candidates.setdefault(i, "continuation")
 
     log = []
+    if hasattr(teacher, "review_batch"):
+        reviews = teacher.review_batch(ctx, sorted(candidates))
+    else:
+        reviews = {i: teacher.review(ctx, i) for i in sorted(candidates)}
     for i in sorted(candidates):
         entry = {"block": i, "source": candidates[i]}
-        rel = teacher.review(ctx, i)
+        rel = reviews.get(i)
         if rel is None:
             entry["verdict"] = "kept"
         elif rel.superseded_by is not None and verify_supersession(ctx, i, rel.superseded_by):

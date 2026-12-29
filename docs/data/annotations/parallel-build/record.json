@@ -1,0 +1,271 @@
+{
+  "id": "parallel-build",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "21e2fc4a80e1584cd2c5476cf14c8e0edd09eed87d1de2cc5614b67206a770bc",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 rewrote /app/parbuild.sh from scratch with a FIFO-based implementation (superseding the v1 polling-loop script), so v1's verbatim text is no longer needed; only 'v1 was written and passed basic tests' remains"
+    },
+    {
+      "block": 3,
+      "after_turn": 3,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 3's analysis already digested Test 1's conclusion (basic execution, state files, logs all correct), and later turns re-ran the test fresh rather than referencing this output"
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4's analysis already digested Test 2's conclusion (dependency ordering parse->compile->link correct); the verbatim log lines were never referenced again"
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's analysis already digested Test 3's conclusion (cycle detected, exit 2, cycle targets a/b/c); details never needed again"
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's analysis already digested Tests 4-6 conclusions (undefined target exit 1, failure propagation FAILED/SKIPPED, phony targets work); later turns re-ran these tests fresh"
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's analysis digested the 5.3s timing as 'too slow' and pivoted to a full rewrite; the new timing evidence in the block at turn 9 supersedes these numbers"
+    },
+    {
+      "block": 8,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13 rewrote the entire v2 script (printf fix, cmds-file-as-script) confirmed written at turn 14, superseding this block's v2 verbatim text; its test re-run conclusions were already digested at turn 8"
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's analysis already digested Tests 7-9 conclusions (-j 2 now ~2.3s, -j 4 ~2.0s, multi-line commands work); timings never referenced again"
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 10's analysis already digested Tests 10-13 and -j 1 conclusions (comments, missing buildfile, SIGTERM 143, multiple deps, sequential ordering all pass)"
+    },
+    {
+      "block": 11,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "SIGINT/stderr/dash/special-char conclusions were digested at turn 10-11, and the escape-handling evidence was superseded at turn 13 when the cmds-file inspection (block at turn 13) definitively confirmed the echo backslash bug"
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Deep-chain/diamond/names test conclusions were digested at turn 12, and the escape-test evidence was superseded at turn 13 by the cat -A cmds-file inspection that confirmed the bug"
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13's rewrite replaced echo with printf '%s\\n' and runs the cmds file directly, fixing the confirmed backslash corruption; the cat -A evidence was fully consumed by that fix"
+    },
+    {
+      "block": 14,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The escape-fix verification was digested at turn 14, and the v3 script listing was superseded at turns 18-19 when set -f was added and all later reviews (turns 22-27) read the on-disk file via fresh cat/sed commands instead"
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's analysis already digested the regression results (all tests 1-9 pass with the printf fix, empty deps work); no later turn referenced these outputs"
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's analysis already digested the head/glob/grep results (no set -e or set -f present, glob test passes), which only served to plan the set -f addition"
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17's review of the script tail was completed and the model moved on to inspect the parsing section; later reviews of the same lines used fresh reads (block at turn 24)"
+    },
+    {
+      "block": 18,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 18's analysis already digested the head/parsing-section view (set -- trimming confirmed) and proceeded to add set -f; never referenced again"
+    },
+    {
+      "block": 19,
+      "after_turn": 19,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 19's analysis already digested the set -f insertion and full regression results (all tests pass, direct execution works); never referenced again"
+    },
+    {
+      "block": 20,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's analysis already digested the edge-case results (empty buildfile, comments-only, self-cycle, all-phony, stderr routing, complex skip graph all correct)"
+    },
+    {
+      "block": 21,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21's analysis already digested the final dash verification and build.log format check and declared the implementation complete; later review turns never referenced these outputs"
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 8,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "First implementation of /app/parbuild.sh was created here via heredoc (then chmod +x): a polling-loop scheduler — per-target .state files and per-target .log files under /app/.parbuild, meta/all_targets listing, a main loop that rescans states and sleeps 0.1s (fallback sleep 1), final pass exits 1 if any target is FAILED or SKIPPED. This version is superseded by the FIFO-based rewrite now in /app/parbuild.sh; its code is no longer needed, only the validated behaviors listed in the consolidated test note."
+        },
+        {
+          "op": "append",
+          "text": "Consolidated validation results for the first (polling-loop) implementation of /app/parbuild.sh — these behaviors must be preserved by the FIFO rewrite:\n- Test 1 (/tmp/test1.build, single target hello, recipe `echo \"Hello World\"`): exit 0; .parbuild/hello.state=SUCCESS; hello.log contains 'Hello World'; build.log logs `hello PENDING -> RUNNING` then `RUNNING -> SUCCESS`.\n- Test 2 (/tmp/test2.build, targets compile:parse, parse:, link:compile): exit 0; parse/compile/link all SUCCESS, executed in dependency order parse -> compile -> link.\n- Test 3 (/tmp/test3.build, cycle a:b, b:c, c:a plus independent d): printed 'CYCLE DETECTED' to output, exit 2, .parbuild/cycle_targets contains a, b, c (d unaffected).\n- Test 4 (target a depends on 'nonexistent'): printed 'UNDEFINED TARGET: nonexistent' to stderr, exit 1.\n- Test 5 (/tmp/test5.build, base recipe `exit 1`, child:base): overall exit 1; base.state=FAILED; child.state=SKIPPED; build.log logs `child PENDING -> SKIPPED`.\n- Test 6 (/tmp/test6.build, phony:real with no recipe for phony): exit 0; both real.state and phony.state=SUCCESS.\n- Test 7 (/tmp/test7.build, four independent targets each `echo start; sleep 1; echo end`, run with -j 2): all four states SUCCESS but real time 5.323s (user 0.099s, sys 0.297s) instead of the expected ~2s — the polling scheduler effectively serializes work; this motivated the pivot to a FIFO-based notification design."
+        },
+        {
+          "op": "drop",
+          "block": 3
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        }
+      ],
+      "note": "The first implementation passed functional validation but was too slow, so I've cleared its full source listing and test transcripts out of my working context, keeping a compact record of the required behaviors and the timing problem that motivated the rewrite. I'm continuing with the FIFO-based implementation."
+    },
+    {
+      "turn": 18,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "The FIFO-based rewrite of /app/parbuild.sh was created here via heredoc (then chmod +x); that code was later refined for escape handling, and the current authoritative version lives in /app/parbuild.sh. Validation visible in this output: Test 4 (target depending on 'nonexistent') printed 'UNDEFINED TARGET: nonexistent' to stderr, exit 1; Test 5 (base recipe `exit 1`, child:base) overall exit 1 with base.state=FAILED and child.state=SKIPPED; Test 6 (phony:real with no phony recipe) exit 0 with phony.state=SUCCESS."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Post-rewrite validation: Test 7 (four independent 1s-sleep targets, -j 2, /tmp/test7.build): real 2.364s, exit 0 — concurrency now works. Test 8 (-j 4, same file): real 2.042s, exit 0. Test 9 multi-line recipe (/tmp/test9.build, three echo lines): exit 0, multi.log contains 'line 1', 'line 2', 'line 3', multi.state=SUCCESS."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Test 10 (/tmp/test10.build with comments, blank lines, b:a): exit 0, a.state and b.state both SUCCESS. Test 11 nonexistent buildfile: \"Error: buildfile '/tmp/nonexistent.build' does not exist or is unreadable\", exit 1. -j 1 sequential test (/tmp/test_j1.build, independent a/b/c): exit 0; build.log shows strict order a then b then c, each PENDING -> RUNNING -> SUCCESS."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "SIGINT test (/tmp/test_sigint.build, recipe `sleep 30`): kill -INT to the backgrounded script gave exit 130 and slow.state=FAILED. A stderr-capture test was set up (/tmp/test_stderr.build, noisy target echoing 'stdout msg' and 'stderr msg' >&2); its detailed result was in truncated output. /bin/sh is a symlink to dash; `/bin/sh /app/parbuild.sh /tmp/test1.build` exit 0, hello.state=SUCCESS. Special chars test (/tmp/test_special.build: `echo \"hello world\" | wc -w`, VAR=\"test value\", echo \"$VAR\"): exit 0, special.log contains '2' and 'test value'."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Escape test (/tmp/test_escape.build: `echo \"hello\\nworld\"` and `echo '$HOME'`): exit 0, escape.log contained 'hello', 'world', '$HOME' — this run exposed the cmds-file backslash-splitting bug that was later fixed. Deep dependency chain test (/tmp/test_deep.build, step1..step5) was run; visible build.log tail shows 'right RUNNING -> SUCCESS' then 'top PENDING -> RUNNING' / 'RUNNING -> SUCCESS'. Target names with hyphen/underscore (/tmp/test_names.build: my-target, my_target, all: my-target my_target): exit 0, my-target.state, my_target.state, all.state all SUCCESS."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Pre-fix diagnostic (superseded): `cat -A /app/.parbuild/meta/escape.cmds` showed the recipe incorrectly split across lines at the backslash ('echo \"hello$' / 'world\"$'), confirming the escape-handling bug. The current script fixes this — after the fix the cmds file keeps 'echo \"hello\\nworld\"' on one line and escape.log still shows 'hello', 'world', '$HOME'."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Full re-test of the current fixed FIFO script: Test 1 exit 0; Test 2 exit 0; Test 3 'CYCLE DETECTED' exit 2; Test 4 'UNDEFINED TARGET: nonexistent' exit 1; Test 5 exit 1 (base/child states as before). A timing run showed user 0.025s sys 0.127s, exit 0 (concurrency timing, ~2s real). Test 9 multi-line: exit 0, multi.log has all three lines. Empty-deps test (/tmp/test_emptydeps.build, targets a and b with no deps): exit 0, both states SUCCESS — the `set --` trick is safe with empty deps."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Checked head of /app/parbuild.sh (#!/bin/sh, BUILDDIR=\"/app/.parbuild\", MAX_JOBS=4, BUILDFILE=\"\", argument parsing). Simple test /tmp/test_glob.build (foo, bar:foo) passed exit 0. OPEN ITEM: if a dep list contains a glob character like '*' and a matching file exists in cwd, `set -- $deps_part` would glob-expand; `grep 'set -e\\|set -f' /app/parbuild.sh` found neither — adding `set -f` before the `set --` was considered but NOT yet applied."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Terminal view of the tail of /app/parbuild.sh (~lines 298-336): the FIFO read loop removes the finished pid:target from RUNNING_PIDS, waits the pid, decrements RUNNING_COUNT / increments DONE_COUNT, sets SUCCESS or FAILED state, and calls launch_ready; the else branch sleeps 0.1s (fallback `sleep 1`); FD 3 is closed after the loop; the final pass exits 1 if any target's .state is FAILED or SKIPPED. The full script is on disk at /app/parbuild.sh — re-view with sed/cat if needed."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The implementation and its test runs are done and the current script lives on disk, so I've condensed the bulky terminal outputs into short result notes — keeping every pass/fail conclusion, timing figure, and the one open item (possible globbing in `set -- $deps_part`) — and I'm continuing with the task."
+    },
+    {
+      "turn": 22,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "The current FIFO-based /app/parbuild.sh was written via heredoc (then chmod +x); this version included the escape-handling fix. Re-test of /tmp/test_escape.build: exit 0; `cat -A /app/.parbuild/meta/escape.cmds` shows 'echo \"hello\\nworld\"' and 'echo \\$HOME' each intact on one line (backslash no longer splits lines); escape.log contains 'hello', 'world', '$HOME'. The script was later amended with `set -f` (line 3); the authoritative copy is on disk at /app/parbuild.sh."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "Inspection of the buildfile-parse loop in /app/parbuild.sh (~lines 30-55): reads with `while IFS= read -r line || [ -n \"$line\"]`; blank lines and lines starting with # are skipped; recipe lines (4-space indent) have the prefix stripped and are appended to the target's .cmds file; other lines are split at the first ':' into target_name/deps_part, deps trimmed via `set -- $deps_part; deps_part=\"$*\"`, target recorded in all_targets and .deps/.cmds created; a recipe line before any target errors out. Full script on disk — re-view with sed/cat if needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "After inserting `set -f` at line 3 (verified via head -6), full regression of the current script: T1 exit 0, hello.log 'Hello World'; T2 exit 0, link.state SUCCESS; T3 CYCLE DETECTED exit 2; T4 UNDEFINED TARGET exit 1; T5 exit 1, child.state SKIPPED; T6 exit 0, phony.state SUCCESS; T7 (-j 2, four 1s targets) real 2.122s exit 0; T9 multi-line exit 0, multi.log has line 1/2/3. Direct execution `./parbuild.sh /tmp/test1.build` also exit 0 with hello.state SUCCESS."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "Edge-case tests of the current script: empty buildfile (/tmp/test_empty.build) exit 0; comments/blank-lines-only buildfile (/tmp/test_comments.build) exit 0; a self-referencing cycle test (/tmp/test_selfcycle.build, target a: a) was also run (its result was in truncated output). Complex failure-propagation test (/tmp/test_complex.build: ok1, ok2, fail1 exits 1, dep_of_fail:fail1, dep_of_ok:ok1 ok2, final:dep_of_fail dep_of_ok): overall exit 1 with states ok1=SUCCESS, ok2=SUCCESS, fail1=FAILED, dep_of_fail=SKIPPED, dep_of_ok=SUCCESS, final=SKIPPED."
+        },
+        {
+          "op": "rewrite",
+          "block": 21,
+          "text": "Final verification: /app/parbuild.sh is 337 lines; running it explicitly under dash on /tmp/test_complex.build gives exit 1 with the same states (ok1/ok2/dep_of_ok SUCCESS, fail1 FAILED, dep_of_fail/final SKIPPED). build.log format confirmed: one line per transition, e.g. '2026-03-31T13:00:08Z ok1 PENDING -> RUNNING' and '... fail1 RUNNING -> FAILED', including PENDING -> SKIPPED entries for skipped dependents."
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    }
+  ]
+}

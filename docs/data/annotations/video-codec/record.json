@@ -1,0 +1,123 @@
+{
+  "id": "video-codec",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "0c3a6b6f8cf3eae7e230e781965ecadb40fa097f96ca09aef714295061101dfa",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This spec/verify dump is the implementation blueprint that was written against in Turn 6 (analysis of BMP/RLE/format details) and Turn 7-8 (bseqenc.c/bseqdec.c/bseqinfo.c and Makefile produced); by the end of turn 8 the complete codec exists, and turns 9-12 only fix compiler warnings, build, and run verify.py, never re-checking the spec's original offsets/field names; the final answer (Turn 12) cites only conclusions (2.50x ratio, 12/12 checks) already carried in the summary, so a gist suffices after turn 8."
+    },
+    {
+      "block": 3,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 3,
+        "kind": "drop"
+      },
+      "guard": "literal",
+      "reused": [
+        "frame_0001",
+        "frame_0002"
+      ],
+      "visible_reuse": [],
+      "cause": "Turn 3 switched to python3 for header inspection and block 4 (turn 4) successfully reproduced all the header data including the frame_0000 size, so the repeated 'xxd: command not found' outputs and failed commands are a pure dead end with no adopted conclusion."
+    },
+    {
+      "block": 4,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 5's complete scan of all 60 frames (appearing at turn 5), which lists every frame with a non-standard header or positive height, reproducing all of this 9-frame sample's findings (V4 108-byte headers with dataoff 122, bottom-up h=240 frames, 24bpp uncompressed); Turn 5 never needed the sample's per-file numbers."
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 transcribed the variant conclusions (BITMAPV4 headers, bottom-to-top vs top-to-bottom rows, data offsets) into its analysis and block 6 supplied the complete read_bmp_pixels function, after which the generic BMP parser was implemented; no later turn referenced the per-frame variant list or the truncated snippet."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 (turn 6) implemented bmp.c's read_bmp/write_bmp incorporating this function's BGR→RGB conversion, top-down row-order, and padding semantics, digesting the reference; all later turns only built, ran, and verified the binaries without consulting it."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 wrote the three main programs (block 8) against the API defined here, and the source files themselves live on disk in /app/src; no later turn needed the heredoc echo of codec.h/bmp.c/rle.c verbatim."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 diagnosed the 'missing separator' error from this block, rewrote the Makefile with real tabs, and block 9 shows the build then succeeding, so the broken Makefile text and make error are no longer needed; the main-program sources remain on disk in /app/src."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 3
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "BMP header inspection of sample frames (done via Python struct since xxd is not installed). All sampled frames: sig=b'BM', w=320, h=±240, bpp=24, comp=0. Typical frames: BITMAPINFOHEADER hdrsize=40, dataoff=54, h=-240 (top-down), fsize field 230454 = actual size (frame_0000 confirmed 230454 bytes via stat). Exception observed: one frame with dataoff=122, hdrsize=108 (V4 header), h=-240, fsize field 230454 but printed actualsize=230522 — so V4 frames carry extra header bytes and the size/pixel-offset fields must be read per-frame, not assumed."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Survey of all 60 test frames checking hdr_size != 40 or h > 0 (i.e. any deviation from plain top-down BITMAPINFOHEADER). Confirmed the test set deliberately mixes variants: bottom-up BITMAPINFOHEADER frames (hdrsize=40, h=240, dataoff=54 — e.g. frame_0001, frame_0003, frame_0006) and V4-header frames (hdrsize=108, h=-240, dataoff=122 — e.g. frame_0002, frame_0007), alongside ordinary top-down BITMAPINFOHEADER frames. Conclusion: the reader must handle top-down and bottom-up row order and both header sizes (data offset taken from offset 10), which the C read_bmp now does. The tail of this output also showed verify.py's read_bmp_pixels source, superseded by the dedicated summary of that function."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "verify.py's read_bmp_pixels(filepath) semantics (extracted source): returns (width, abs_height, pixels) where pixels is flat RGB bytes, top-to-bottom, left-to-right. It reads sig at 0 (must be b'BM'), pixel_offset at 10, header_size at 14, width at 18 (signed), height at 22 (signed), bpp at 28 (returns None if != 24). top_down = height < 0; row_size = (width*3+3)&~3; for each output row the source row is abs_height-1-row when bottom-up; each pixel is read from file as BGR and stored as RGB. It does not validate header_size beyond reading it, so decoded BMPs written as top-down BITMAPINFOHEADER with negative height are read back correctly. verify.py also has compare_frames(dir1, dir2, count) comparing BMP frames pixel by pixel, returning (match_count, mismatch_list)."
+        }
+      ],
+      "note": "The exploration phase (BMP header survey and verify.py semantics) is complete and the codec implementation has started, so I've condensed those inspection outputs into their key findings — the frame header variants and how verify.py reads pixels — and removed the failed xxd attempts. Continuing with implementation."
+    },
+    {
+      "turn": 9,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Read /app/bseq_spec.md and /app/verify.py in full (both files remain on disk and can be re-read anytime). BSEQ spec essentials: lossless container for raw RGB frame sequences; all multi-byte integers little-endian; layout = 32-byte file header, N variable-size frames, then an index table of N * 8 bytes supporting random access; frames may be keyframes or delta frames, payload compressed with RLE. verify.py runs 12 checks covering CLI existence/usage, bseqinfo header output (width x height, keyframe interval, compressed/raw sizes, ratio with 2 decimals), round-trip decode to BMPs (pixel-identical), compression ratio > 1.5x, and encode/decode each under 30 seconds for all 60 frames. Exit 0 only if all pass. BMP decoding semantics of verify.py are already captured in an earlier summary."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Created /app/src/codec.h, bmp.c, and rle.c via heredocs; full source now lives on disk and can be re-read with cat/sed. codec.h defines Frame {uint32_t width, height; uint8_t *pixels /* RGB, top-to-bottom, left-to-right */} plus prototypes: read_bmp(path, frame) handling BITMAPINFOHEADER & V4, top-down & bottom-up; write_bmp; RLE encode/decode. rle.c decode logic: control byte with high bit set = run of (ctrl & 0x7F) + 1 copies of the next byte; otherwise literal copy of (ctrl & 0x7F) + 1 bytes; all bounds checked and decode requires producing exactly dst_len bytes. No further edits made to these files in this step."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Created /app/src/bseqenc.c, bseqdec.c, bseqinfo.c and the first Makefile via heredocs; full source is on disk. bseqenc usage: bseqenc <input_dir> <output.bseq> [--keyframe-interval N], default keyframe_interval = 10; it collects *.bmp entries from input_dir, sorts by name with qsort/strcmp. Makefile targets /app/build/{bseqenc,bseqdec,bseqinfo} from bseqenc.c/bseqdec.c/bseqinfo.c + bmp.c rle.c, CFLAGS = -O2 -Wall -Wextra -std=c11. First build attempt in /app/src failed with 'Makefile:10: *** missing separator. Stop.' because the heredoc had stripped the recipe tabs; the Makefile was subsequently rewritten and the build rerun (results recorded later in context)."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The codec source files have been written to disk and the build has completed, so I've condensed the bulky file-creation transcripts and the spec dump into short summaries pointing at the on-disk files, keeping the key format facts and the build warning that still needs attention. Continuing with the task."
+    },
+    {
+      "turn": 12,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

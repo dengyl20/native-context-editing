@@ -1,0 +1,333 @@
+{
+  "id": "lsm-store",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "a47b47c8cef02d698df9014f8eb1a8a2aa0f2c36d8b44390dd38487293648ccd",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The find listing and lsmtool.py source served only to plan the file survey; turns 4–20 read every relevant module individually, lsmtool.py was never modified or consulted again, and the tool's usage was already given in the task description."
+    },
+    {
+      "block": 3,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This truncated bulk cat was superseded by the individual file reads across turns 4–20; its visible fragments (wal.py tail, __init__.py docstring) were never used in any later reasoning or fix."
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 concluded 'types.py looks clean' and moved on; the file was never modified, re-read, or needed verbatim afterward — only the transcribed conclusion that it is clean mattered."
+    },
+    {
+      "block": 5,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The dump() excerpt was consumed by turn 23's string-replacement fix and its correct application was verified by turn 25's greps and turn 32's backup diff (block 32), so the buggy original excerpt is superseded."
+    },
+    {
+      "block": 6,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The scan() excerpt (e.key < end bug) was consumed by turn 23's fix, verified by turn 25's grep of engine.py line 113, and superseded by the final diff in block 32."
+    },
+    {
+      "block": 7,
+      "after_turn": 27,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The engine.py head was last needed at turn 27 to construct the old_code string for the Level-0 search-order fix; after that fix was applied and tested (block 28) and diffed (block 32), the original excerpt was no longer needed."
+    },
+    {
+      "block": 8,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The query.py excerpt was consumed by turn 23's fix (verified by turn 25's grep) and superseded in full by block 27's post-fix full read of query.py."
+    },
+    {
+      "block": 9,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This compact_level excerpt was re-displayed in blocks 13 and 16 and superseded by the definitive line-range reads of compaction.py (blocks 17–20); compact_level itself was never modified."
+    },
+    {
+      "block": 10,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Partial view of compaction.py lines ~102–140 superseded in full by block 18's clean read of lines 80–160 at turn 18."
+    },
+    {
+      "block": 11,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Truncated fence-pointer/emit view superseded in full by block 18's read of lines 80–160; no unique content was ever used."
+    },
+    {
+      "block": 13,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Duplicate screen view of compact_level lines 280–318, identical to block 9's content and superseded by the completed definitive reading pass; the function was never edited."
+    },
+    {
+      "block": 14,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Partial view of lines ~63–100 superseded in full by block 17 (lines 50–79) and block 18 (lines 80–160)."
+    },
+    {
+      "block": 15,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Repeat of the same lines ~63–100 region from another failed reading attempt, superseded in full by blocks 17–18."
+    },
+    {
+      "block": 16,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "View of lines 242–280 (fence pointers, _emit_sstable, compact_level head) covering code that was never modified or referenced after the definitive reads; only 'I read this region' retains value."
+    },
+    {
+      "block": 17,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The function index and lines 50–79 served only to plan the definitive reads, which completed at turn 20; no fix touched this region and it was not consulted afterward."
+    },
+    {
+      "block": 18,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The buggy _arbitrate_entry sort key from this block was consumed by turn 23's fix and verified by turn 25's grep (line 132) and turn 32's diff, so the original excerpt is superseded."
+    },
+    {
+      "block": 19,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The buggy _filter_tombstones body shown here was consumed by turn 23's fix, verified by turn 25's grep (lines 201–202) and turn 32's diff."
+    },
+    {
+      "block": 20,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "_collect_deeper_keys and _tombstone_is_droppable source was consumed by turn 23's rewrite of _filter_tombstones; after verification (turns 25 and 31) the verbatim source was no longer needed."
+    },
+    {
+      "block": 21,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 21 concluded memtable.py looks fine and moved on to bloom.py; the file was never modified or re-consulted, only the transcribed conclusion mattered."
+    },
+    {
+      "block": 22,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The bloom.py tail (merge/from_keys/count) contained no bug and was never referenced after the bug hunt shifted to the head (block 23) and the fix at turn 23."
+    },
+    {
+      "block": 23,
+      "after_turn": 23,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The add/might_contain seed mismatch shown here was consumed by turn 23's fix, verified by turn 25's grep (line 66) and turn 32's diff."
+    },
+    {
+      "block": 24,
+      "after_turn": 24,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The fix-application output is essentially command echoes plus 'Fixed X' acknowledgements, superseded by turn 24's grep verification (block 25) and the final diffs (block 32)."
+    },
+    {
+      "block": 25,
+      "after_turn": 25,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The verification greps' conclusions were fully transcribed into Turn 25's analysis and re-confirmed by the backup diffs in block 32; the raw grep output was not needed afterward."
+    },
+    {
+      "block": 26,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The first test run was consumed by Turn 26's diagnosis of the Level-0 ordering bug, then superseded by block 28's corrected rerun of the same test files with correct results."
+    },
+    {
+      "block": 27,
+      "after_turn": 27,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The engine.py get() excerpt and full post-fix query.py view were consumed by turn 27's Level-0 fix and its analysis; the final diff (block 32) supersedes both as evidence of the end state."
+    },
+    {
+      "block": 28,
+      "after_turn": 28,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The corrected rerun's results were transcribed into Turn 28's analysis and are subsumed by the broader final test in block 30; the raw output was not needed afterward."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 24,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "File inventory: /app/repo/lsm/ contains __init__.py, bloom.py, cache.py, compaction.py, config.py, engine.py, iterators.py, manifest.py, memtable.py, query.py, snapshots.py, statistics.py, types.py, wal.py, plus /app/repo/lsmtool.py. lsmtool.py loads a state JSON, constructs LSMEngine(state), and processes commands from a text file: GET prints 'k => v', FLUSH calls engine.flush(), COMPACT calls engine.compact(int(parts[1])), DUMP prints json.dumps(engine.dump(), sort_keys=True); usage: lsmtool.py <state.json> <commands.txt>."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "WAL excerpt: the manager tracks self._segments plus self._active; pending_segments() returns unflushed segments from _segments plus the active segment when not flushed (these need replay on crash); discard_flushed() also exists. __init__.py is only a module docstring listing the modules (types, memtable, bloom, config, compaction, query, iterators, manifest, wal, cache, statistics, snapshots, engine)."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "types.py (~160 lines): Entry dataclass with key, value (empty string for tombstones), seq, tombstone, plus to_dict/from_dict; SSTable holds entries with get(), min_key/max_key (first/last entry), size, has_tombstones, key_range_str()."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "engine.py flush/compact/dump (pre-fix view): flush() writes memtable.to_sorted_entries() to SSTable(id=self._next_sst_id), appends to level 0, increments _next_sst_id, clears memtable; compact(level) delegates to compact_level(self._levels, level, self._next_sst_id) and stores the returned id. dump() built all_entries by iterating levels from max_level down to 0 keeping the first-seen entry per key, then overwriting with memtable entries, returning sorted non-tombstone values — this first-seen-deep-wins behavior was subsequently fixed to overwrite entries (keep newer)."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "engine.py read path (pre-fix view): get checks memtable first, then levels 0..max_level via search_tables with first hit authoritative. scan(start, end) collects candidate entries across sources and returns sorted (key, value) pairs excluding tombstones; the range comparison 'e.key >= start and e.key < end' was subsequently fixed to '<=' end."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "query.py (pre-fix view): _resolve_entry returns None for tombstones else entry.value; search_tables searches tables front-to-back returning the first hit (ordered=True relies on caller ordering). The scan candidate collector iterates levels from max_level down to 0, keeping the highest-seq entry per key within 'e.key >= start and e.key < end' — the end bound was subsequently fixed to '<='."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "compaction.py compact_level (lines ~277-318, pre-fix view): returns early if level not in levels; source_tables = everything in level; overlapping/kept = _find_overlapping_tables(source_tables, existing_target); to_merge = source_tables + overlapping; merged = _reconcile_entries(to_merge); filtered = _filter_tombstones(merged, levels, target_level); new_sst = _emit_sstable(filtered, next_sst_id); appends the new table to kept at target_level (or just kept if empty), clears the source level, returns updated next_sst_id."
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "compaction.py reconciliation (lines ~99-150): _build_reconciliation_map maps each key to [(sst.id, entry)] across all tables; _arbitrate_entry sorts candidates by (table_id, seq) descending and returns the top — higher table ID (more recently created table) wins, higher seq breaks ties within a table; _reconcile_entries returns the winning entry per key sorted by key."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "compaction.py lookup/emit: _fence_pointer_lookup binary-searches fence pointers for the last block whose first key <= key, then scans entries[start : min(start+block_size, len(entries))], returning the match or None (breaking early when a key exceeds the target); _emit_sstable returns None for an empty entry list, else SSTable(id=sst_id, entries=entries); compact_level signature is (levels, level, next_sst_id) -> int."
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 15
+        },
+        {
+          "op": "drop",
+          "block": 16
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "compaction.py function map (grep -n 'def '): 28 _key_range_of, 41 _intervals_intersect, 55 _classify_target_tables, 80 _find_overlapping_tables, 99 _build_reconciliation_map, 116 _arbitrate_entry, 136 _reconcile_entries, 157 _collect_deeper_keys, 176 _tombstone_is_droppable, 191 _filter_tombstones, 211 _build_fence_pointers, 227 _fence_pointer_lookup, 267 _emit_sstable, 277 compact_level."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "compaction.py lines 80-160 (pre-fix view): _find_overlapping_tables computes src_range via _key_range_of(source_tables), returns ([], all targets) when None, otherwise partitions via _classify_target_tables; _build_reconciliation_map / _arbitrate_entry / _reconcile_entries as summarized for the reconciliation section (higher table id then higher seq wins; winners sorted by key); the tombstone-lifecycle section starts at line 157 with _collect_deeper_keys."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "compaction.py _filter_tombstones (lines 191-204, pre-fix view): docstring says a tombstone may be dropped only when no older version of its key exists in levels deeper than the compaction target, but the implementation unconditionally filtered every tombstone ('filtered = [e for e in merged if not e.tombstone]') — identified bug; a fix to compaction.py was subsequently applied. _build_fence_pointers (211-224) records (entries[i].key, i) every block_size entries."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "compaction.py lines 157-188: _collect_deeper_keys collects all keys in levels strictly deeper than below_level (higher level numbers, e.g. below_level=1 scans levels 2, 3, ...); _tombstone_is_droppable(entry, deeper_keys) returns False for non-tombstones and otherwise entry.key not in deeper_keys — a tombstone is droppable only when no older version survives deeper."
+        },
+        {
+          "op": "rewrite",
+          "block": 21,
+          "text": "memtable.py excerpt: delete(key, seq) stores Entry(key, value='', seq, tombstone=True); get returns self._data.get(key); is_empty checks len(_data) == 0; to_sorted_entries returns entries sorted by key; clear() empties the dict; to_list serializes sorted entries; from_list rebuilds by assigning _data[e.key] = e per entry, so the last entry per key wins."
+        },
+        {
+          "op": "rewrite",
+          "block": 22,
+          "text": "bloom.py lines 74-112: definitely_absent = not might_contain; count property = number of keys added (not bits set); fill_ratio = set bits / num_bits (0.0 if no bits); merge raises ValueError('Cannot merge filters with different dimensions') on mismatched sizes/hashes, ORs the bit arrays, and sums counts (approximate)."
+        },
+        {
+          "op": "rewrite",
+          "block": 23,
+          "text": "bloom.py lines 1-74: BloomFilter is a fixed-size bit-array filter — false positives possible, no false negatives when built correctly; add(key) sets bits at _add_bit_indices(key) and increments _count; might_contain(key) returns whether all bits at _bit_indices(key) are set."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The investigation dumps and several repeated code views have served their purpose now that fixes are applied, so I have condensed them into compact notes preserving the file map, function/line references, and bug findings, and removed the exact duplicate screen captures. Continuing with verification."
+    },
+    {
+      "turn": 29,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "engine.py get() pre-fix view (lines ~77-94): searches memtable first, then for lvl in 0..max_level takes tables = self._levels.get(lvl, []) with the comment 'Level 0 tables may overlap; all other levels are disjoint.', calls search_tables(key, tables), first hit returned via _resolve_entry. At this point Level-0 tables were still searched in stored (oldest-first) order; the newest-first fix was applied later and verified."
+        },
+        {
+          "op": "rewrite",
+          "block": 24,
+          "text": "Fix-application log (string replacements via python3, run from /app/repo): (1) compaction.py tombstone filtering fixed ('Fixed compaction.py'); (2) query.py scan bound changed 'if e.key >= start and e.key < end:' to 'e.key <= end:'; (3) engine.py scan bound changed the same way, and dump() changed from first-seen-wins ('if e.key not in all_entries: all_entries[e.key] = e') to overwrite ('all_entries[e.key] = e') so newer entries win."
+        },
+        {
+          "op": "rewrite",
+          "block": 25,
+          "text": "Fix-verification greps: bloom.py defines _bit_indices (line 42) and _add_bit_indices (line 49); might_contain (line 72) requires all bits set. compaction.py line 132: candidates.sort(key=lambda c: (c[1].seq, c[0]), reverse=True). query.py _collect_scan_candidates now uses 'e.key >= start and e.key <= end' and keeps the highest-seq entry per key. engine.py dump() now overwrites all_entries[e.key] per entry and returns sorted non-tombstone values."
+        },
+        {
+          "op": "rewrite",
+          "block": 26,
+          "text": "Test fixture /tmp/test_state.json (with /tmp/test_cmds.txt: GET a-e, SCAN a d, DUMP): next_seq=10, next_sst_id=5, empty memtable. Level 0: sst id3 [a=v1 s1, b=v2 s2, c=v3 s3, d=v4 s4], sst id4 [b=v2_new s5, c=tombstone s6]. Level 1: sst id2 [a=v1_old s0, e=v5 s0]. Pre-L0-fix run exposed the bug: returned b=>v2 and c=>v3 (L0 searched oldest-first, hitting table id3 instead of id4)."
+        },
+        {
+          "op": "rewrite",
+          "block": 27,
+          "text": "Pre-fix source view: engine.py get() lines 86-94 looped levels 0..max_level calling search_tables over tables in stored order (no reversal for Level 0). query.py _collect_scan_candidates (lines ~38-51) iterates levels max_level down to 0, includes entries with start <= e.key <= end, keeps the highest-seq entry per key. Both the scan end-bound fix and the later L0 newest-first fix are already reflected in these files' current state."
+        },
+        {
+          "op": "rewrite",
+          "block": 28,
+          "text": "Level-0 GET fix applied to engine.py get(): replaced the plain 'tables = self._levels.get(lvl, [])' block with: tables = self._levels.get(lvl, []); '# Level 0 tables may overlap; search newest first.'; if lvl == 0: tables = list(reversed(tables)); then hit = search_tables(key, tables). Verified by rerunning /tmp/test_state.json: GET a=>v1, b=>v2_new, c=><NOT FOUND>, d=>v4, e=>v5; SCAN a d => a=v1, b=v2_new, d=v4; DUMP => {\"a\":\"v1\",\"b\":\"v2_new\",\"d\":\"v4\",\"e\":\"v5\"}."
+        }
+      ],
+      "note": "The Level-0 lookup bug fix is verified, so I've condensed the earlier source listings, fix-application logs, and test-run output into short notes that keep the exact changes, test fixtures, and verified results. The remaining compaction test material stays as-is for the final validation pass."
+    }
+  ]
+}

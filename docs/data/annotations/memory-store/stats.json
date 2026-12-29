@@ -1,0 +1,142 @@
+{
+  "decisions": [
+    {
+      "turn": 5,
+      "context": 10145,
+      "before_blocks": 6,
+      "after_blocks": 6,
+      "text_saved": 0,
+      "changes": []
+    },
+    {
+      "turn": 12,
+      "context": 18081,
+      "before_blocks": 13,
+      "after_blocks": 10,
+      "text_saved": 7374,
+      "changes": [
+        {
+          "address": 2,
+          "before": 483,
+          "after": 114
+        },
+        {
+          "address": 3,
+          "before": 2759,
+          "after": 117
+        },
+        {
+          "address": 5,
+          "before": 2356,
+          "after": 98
+        },
+        {
+          "address": 6,
+          "before": 131,
+          "after": 0
+        },
+        {
+          "address": 7,
+          "before": 107,
+          "after": 80
+        },
+        {
+          "address": 8,
+          "before": 62,
+          "after": 0
+        },
+        {
+          "address": 13,
+          "before": 0,
+          "after": 233
+        },
+        {
+          "address": 9,
+          "before": 1253,
+          "after": 0
+        },
+        {
+          "address": 10,
+          "before": 865,
+          "after": 0
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "turns": [
+        1,
+        12
+      ],
+      "tokens": 18901,
+      "supervised": 6191
+    },
+    {
+      "turns": [
+        13,
+        14
+      ],
+      "tokens": 11065,
+      "supervised": 70
+    }
+  ],
+  "observations": [
+    [
+      0,
+      0
+    ],
+    [
+      483,
+      483
+    ],
+    [
+      3242,
+      3242
+    ],
+    [
+      4817,
+      4817
+    ],
+    [
+      7173,
+      7173
+    ],
+    [
+      7304,
+      7304
+    ],
+    [
+      7411,
+      7411
+    ],
+    [
+      7473,
+      7473
+    ],
+    [
+      8726,
+      8726
+    ],
+    [
+      9591,
+      9591
+    ],
+    [
+      12213,
+      12213
+    ],
+    [
+      12274,
+      4900
+    ],
+    [
+      5017,
+      5017
+    ],
+    [
+      5078,
+      5078
+    ]
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "mixed-build",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "e40de30e2ff0df8d6984a59c8c727b057ec3b490b84b4e79661f643ff34e4de4",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12 wrote the complete RCA report digesting every original-file defect found in this block (FC=gcc, -ffixed-form, escaped \\n strings, pass-by-value scalars, symbol mangling), and every file has since been fixed on disk; no turn after 11 references the original verbatim contents."
+    },
+    {
+      "block": 3,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12 transcribed this initial build-failure log into the Symptom entries of /app/rca_report.md; the verbatim error text is never referenced after the report was written."
+    },
+    {
+      "block": 4,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The gfortran-availability confirmation was consumed by the Makefile rewrite beginning in turn 6, and the ambiguous grep byte-counts were superseded by block 6's definitive od/nm evidence at turn 6; neither detail is used afterward."
+    },
+    {
+      "block": 5,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8 rewrote main.c in full with corrected escape sequences, locking in this block's diagnosis; the line-by-line byte evidence was not needed after that rewrite."
+    },
+    {
+      "block": 6,
+      "after_turn": 8,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 8's complete main.c rewrite (underscore-mangled names, all scalars passed by reference, fixed newlines) consumed the od/nm evidence in this block; it is not referenced afterward."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 8: turn 7 rewrote the Makefile via printf with cat -A-verified tab characters, replacing the broken heredoc version recorded here; the backup copies were later removed at turn 13."
+    },
+    {
+      "block": 8,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The Makefile fixes were documented in the RCA report at turn 12, and the on-disk Makefile's correctness was confirmed by the clean rebuilds in blocks 10, 12 and 14; its verbatim content is not needed after the report was written."
+    },
+    {
+      "block": 9,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The rewritten main.c's fixes were documented in the RCA report at turn 12 and verified by the successful builds and runs in blocks 10-14; the verbatim file content is not needed after the report was written."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 11's sed removed the unused variables and block 12's clean rebuild confirmed a warning-free build, fully resolving this warning-bearing build log."
+    },
+    {
+      "block": 11,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 11,
+        "kind": "rewrite"
+      },
+      "guard": "literal",
+      "reused": [
+        "0.078158",
+        "0.360183",
+        "0.493854",
+        "0.522386",
+        "0.535806"
+      ],
+      "visible_reuse": [
+        "0.078158",
+        "0.360183",
+        "0.493854",
+        "0.522386",
+        "0.535806"
+      ],
+      "cause": "Superseded by block 12: turn 11's clean rebuild reproduced the identical program output, and turn 12's report transcribed that output into the Build Verification section."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12 transcribed this clean build/run output into the report's Build Verification section, and block 14 (turn 14) reproduced the identical verification output."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 9,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Toolchain/escape diagnostics: gfortran exists at /usr/bin/gfortran (GNU Fortran 11.4.0, Ubuntu 11.4.0-1ubuntu1~22.04.3). `hexdump` is not installed on this system. `grep -c '\\\\\\\\n' main.c` reported 11, and a Python byte-count of b'\\\\\\\\' also found 11 occurrences in the original main.c — evidence the printf/fprintf strings contained doubled backslashes before the fix."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Escape-sequence evidence in original main.c: Python byte scan found 22 literal backslash characters total, spread over 11 lines — every printf/fprintf string used '\\\\\\\\n' (double backslash + n) instead of a proper newline escape: error messages for dimension read, invalid dimension (n>1000), malloc failure, matrix element read, plus output strings 'Matrix dimension: %d', 'Dominant eigenvalue: %.6f', 'Eigenvector components:', '  v[%d] = %.6f', 'Eigenvector statistics:', '  Mean: %.6f', '  Std Dev: %.6f'. This was fixed in the rewritten main.c, which now uses single '\\\\n' escapes."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "ABI/symbol diagnostics: `nm /app/project/main.o` showed undefined symbols `compute_summary_stats` and `power_iteration` (no trailing underscore) — the original main.c called the Fortran routines without the gfortran name-mangled underscore, so linking would fail; the rewritten main.c now calls `power_iteration_(...)` and `compute_summary_stats_(...)`. An `od -c main.c` dump confirmed ordinary LF newlines in the file and showed the header declares `extern void power_iteration(double *matrix, ...)`."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Before editing, backups of all originals were made: main.c.orig, Makefile.orig, matrix_ops.f90.orig, stats_utils.f90.orig. A first Makefile rewrite attempt (cat-heredoc) produced recipes without leading tabs and was discarded; the current Makefile was written instead via printf with real tab characters (^I verified with cat -A): FC = gfortran, FFLAGS = -Wall -ffree-form -O2, link line `$(CC) -o eigensolve $(OBJS) -lm -lgfortran`, rules main.o (gcc), stats_utils.o, matrix_ops.o (depends on stats_utils.o), and clean removing *.o *.mod eigensolve."
+        }
+      ],
+      "note": "The repair phase is complete, so I have compressed the intermediate diagnostic output (compiler availability checks, escape-sequence analysis, symbol inspection, and the failed first Makefile write) into concise conclusions while keeping all facts needed for the final report. Now moving on to build verification."
+    },
+    {
+      "turn": 13,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Original project listing in /app/project/: Makefile, main.c, matrix_ops.f90, stats_utils.f90, test_input.txt. Original Makefile used CC = gcc, FC = gcc, CFLAGS = -Wall -O2, FFLAGS = -Wall -Werror -ffixed-form -O2, OBJS = main.o matrix_ops.o stats_utils.o, link line 'gcc -o eigensolve $(OBJS) -lm'. test_input.txt holds n=4 and the symmetric matrix rows: 10.0 2.0 3.0 1.0 / 2.0 8.0 1.0 4.0 / 3.0 1.0 6.0 2.0 / 1.0 4.0 2.0 9.0. matrix_ops.f90 defines module matrix_ops_mod (uses stats_utils_mod) with subroutines mat_vec_multiply and power_iteration; stats_utils.f90 defines module stats_utils_mod (compute_mean, compute_std) plus standalone subroutine compute_summary_stats(data, n, mean_val, std_val). Originals are backed up as main.c.orig, Makefile.orig, matrix_ops.f90.orig, stats_utils.f90.orig."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "First build attempt ('make clean && make' in /app/project) failed: gcc was invoked on matrix_ops.f90 with -ffixed-form -Werror, producing many 'Non-numeric character in statement label at (1)' errors, 'f951: Error: Unexpected end of file in matrix_ops.f90', 'f951: all warnings being treated as errors', and 'make: *** [Makefile:15: matrix_ops.o] Error 1'. This output was the evidence for the wrong-FC and wrong-source-form issues documented in the report."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Current Makefile was written via printf and verified with cat -A (all recipes have real tabs). Contents: CC = gcc, FC = gfortran, CFLAGS = -Wall -O2, FFLAGS = -Wall -ffree-form -O2, OBJS = main.o matrix_ops.o stats_utils.o; link rule 'eigensolve: $(OBJS)' with '$(CC) -o eigensolve $(OBJS) -lm -lgfortran'; main.o from main.c via gcc; stats_utils.o from stats_utils.f90 via gfortran; matrix_ops.o from matrix_ops.f90 with dependency on stats_utils.o; clean removes *.o *.mod eigensolve; .PHONY: clean."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "main.c was rewritten in full via heredoc. It now uses proper single-backslash \\n escapes in all printf/fprintf strings (previously doubled backslashes), reads n and the n×n matrix into matrix[j*n+i], sets max_iter = 1000 and tol = 1e-10, calls power_iteration_(matrix, &n, &eigenvalue, eigenvector, &max_iter, &tol) and compute_summary_stats_(eigenvector, &n, &mean_val, &std_val) with the gfortran name-mangled underscore, prints 'Matrix dimension: %d', 'Dominant eigenvalue: %.6f', eigenvector components '  v[%d] = %.6f', and eigenvector statistics (Mean, Std Dev), frees matrix and eigenvector, and returns 1 on read/malloc errors."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Rebuild with the corrected Makefile succeeded (gcc -Wall -O2 -c main.c; gfortran -Wall -ffree-form -O2 -c for both .f90 files; link with -lm -lgfortran), but emitted warnings that mean_val and std_val were unused variables declared at matrix_ops.f90:43 — subsequently fixed by removing that declaration line."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "After 'sed -i \"s/    double precision :: mean_val, std_val//\"' on matrix_ops.f90, a clean rebuild ('make clean && make') compiles and links with zero warnings. Actual program output of './eigensolve < test_input.txt': Matrix dimension: 4; Dominant eigenvalue: 15.006226; Eigenvector components v[0]=0.535806, v[1]=0.522386, v[2]=0.360183, v[3]=0.557040; Eigenvector statistics Mean: 0.493854, Std Dev: 0.078158. This is the final verified build/run state."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        }
+      ],
+      "note": "The RCA report has been written, so I have compressed the investigation and build-fix command outputs from earlier phases into concise conclusions — keeping the exact program output, compiler settings, and fixes applied — and I am keeping only what is needed for the final verification."
+    }
+  ]
+}

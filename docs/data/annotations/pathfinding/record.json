@@ -1,0 +1,251 @@
+{
+  "id": "pathfinding",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "2afb81cc124f5ae7cb3b58f8cf8d5e378c10629c7d44b3fc13d2dcb869894886",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 2 (turn 2) already digested verify.sh's check list into its analysis; the public header API, Makefile, and file listing were fully consumed by turn 17's complete rewrite, which compiled and linked successfully at turn 18; no later turn needs these details."
+    },
+    {
+      "block": 3,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17 (turn 17) rewrote utils.cpp, grid.cpp, and pathfinder.cpp entirely based on the original sources read here; the original file contents were consumed into that rewrite and no turn after 16 references them."
+    },
+    {
+      "block": 4,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These grid.cpp sections were superseded in full by turn 17's rewrite of the entire file into the new modular implementation; the original code is never referenced again."
+    },
+    {
+      "block": 5,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The run_tests.sh mechanics were never needed beyond understanding, and the grid.cpp fragments shown here were superseded in full by turn 17's rewrite of grid.cpp; no later turn uses this block's details."
+    },
+    {
+      "block": 6,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial grid.cpp view (terminal-truncated) was superseded in full by turn 17's complete rewrite of grid.cpp; its details are never used after the rewrite."
+    },
+    {
+      "block": 7,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This partial grid.cpp view was superseded in full by turn 17's complete rewrite of grid.cpp; no later turn needs the original code fragments."
+    },
+    {
+      "block": 8,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These numbered grid.cpp excerpts were consumed into turn 17's rewrite of the whole file and are superseded by it; nothing after turn 17 references them."
+    },
+    {
+      "block": 9,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These grid.cpp excerpts were consumed into turn 17's rewrite and superseded by it; no later turn needs them."
+    },
+    {
+      "block": 10,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These grid.cpp excerpts were consumed into turn 17's rewrite and superseded by it; no later turn needs them."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This is a pure error acknowledgement for a malformed command; Turn 11 (turn 11) immediately reissued the corrected commands, which succeeded in block 12 (turn 12), so this message carries zero residual information."
+    },
+    {
+      "block": 12,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These grid.cpp excerpts were consumed into turn 17's rewrite and superseded by it; no later turn references them."
+    },
+    {
+      "block": 13,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These grid.cpp excerpts (astar_weighted, dijkstra_uniform) were consumed into turn 17's rewrite and superseded by it."
+    },
+    {
+      "block": 14,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These grid.cpp excerpts were consumed into turn 17's rewrite and superseded by it."
+    },
+    {
+      "block": 15,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "These grid.cpp/BFS excerpts were consumed into turn 17's rewrite and superseded by it."
+    },
+    {
+      "block": 16,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This dijkstra_weighted source read was the last piece needed for Turn 17's rewrite at turn 17, which superseded the original implementation entirely."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 17 (turn 17) consumed this baseline result ('all 43 tests pass with the current code') as the go-ahead for the full rewrite; no subsequent turn needs the baseline output details, and the refactored code's own passing runs at turns 19-20 replace it."
+    },
+    {
+      "block": 18,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The echoed heredoc tail duplicates turn 17's file writes, and the build-success acknowledgement was superseded by turn 20's verify.sh, which performed a clean rebuild and passed every check."
+    },
+    {
+      "block": 19,
+      "after_turn": 20,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 20's verify.sh re-ran the entire test suite (43/43 pass) as part of the full verification, superseding this standalone make-test output; no turn after 19 needs its details."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 16,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "There's little to clean up right now and the gain would be small, so I'll carry on."
+    },
+    {
+      "turn": 18,
+      "trigger": "hard",
+      "edits": [
+        {
+          "op": "append",
+          "text": "Old-code architecture (consolidated): src/grid.cpp (665 lines) + src/pathfinder.cpp (87) + src/utils.cpp (131) = 883 lines. All search state was global (g_width, g_height, g_grid_type, g_blocked, g_weights, g_g_scores, g_came_from, g_closed, g_explored_count, g_open heap). utils.cpp provided MinHeap (HeapNode{index,priority}; data/size/capacity) with heap_create/heap_destroy/heap_push/heap_pop/heap_empty, plus manhattan/euclidean/octile/hex distance helpers and global_init/global_cleanup; pf_reset saved and restored g_blocked/g_weights across re-init. grid.cpp contained copy-pasted searches: astar_uniform, astar_weighted, astar_hex, dijkstra_uniform, dijkstra_weighted, bfs_uniform, jps_search (recursive jps_jump); the dispatch switch mapped Dijkstra-on-hex to astar_hex, BFS to bfs_uniform, JPS to jps_search. Every search duplicated the same path reconstruction (walk g_came_from from goal, fill pf_result with cost=g_g_scores[goal], nodes_explored=g_explored_count) and the same unreachable result {points=nullptr, length=0, cost=-1}. Weighted searches used 8 directions with diagonal base cost 1.41421356237 (scaled by g_weights) and skipped diagonals when either adjacent orthogonal cell was blocked; hex A* used odd/even-row neighbor offsets with hex_distance; BFS used a 4-direction int queue. These are the problems the rewrite to per-context state and a shared search core eliminates."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Full listing of original src/utils.cpp (131 lines) inspected: MinHeap (HeapNode{index,priority}; data/size/capacity) with heap_create/heap_destroy/heap_push/heap_pop/heap_empty; distance helpers; global state init/cleanup; pf_get_explored_count returned global g_explored_count; pf_reset saved/restored g_blocked and g_weights across global_cleanup/global_init. Superseded by the per-context rewrite."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Inspection of original src/grid.cpp head and dispatch: extern declarations for MinHeap and distance helpers, global mutable state (g_width, g_height, g_grid_type, g_blocked, g_weights, g_g_scores, g_came_from, g_closed, g_explored_count, g_open), and algorithm×grid dispatch to copy-pasted functions — Dijkstra on PF_GRID_HEX calls astar_hex; BFS and JPS each call their single uniform implementations. Superseded by the refactor."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "tests/run_tests.sh mechanics: compiles each test_*.cpp with g++ -std=c++17 -Wall -O2 -I../include; test_abi additionally links -ldl, all others link -L.. -lpathfinder -Wl,-rpath,..; runs each binary, counts [PASS]/[FAIL] lines, prints 'Results: $PASS/$TOTAL passed, $FAIL failed', exits 1 if FAIL>0, else 'ALL TESTS PASSED'."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Old grid.cpp snippet: shared result reconstruction (walk g_came_from from goal into pf_result with cost=g_g_scores[goal], nodes_explored=g_explored_count) and the start of recursive jps_jump forced-neighbor logic. Superseded by the refactor."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Old grid.cpp snippet (near-duplicate view of the same region as adjacent inspections): unreachable-case result {points=nullptr, length=0, cost=-1, nodes_explored=g_explored_count}, the shared g_came_from path reconstruction, and jps_jump forced-neighbor checks. Superseded by the refactor."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Old grid.cpp lines ~253–320: hex A* pops from g_open, skips g_closed nodes, increments g_explored_count, breaks at goal; dijkstra_uniform begins at line 312 with reset_search_state, g_g_scores[start]=0, heap_push(g_open,start,0), and 8-direction offsets dx={0,1,0,-1,1,1,-1,-1}, dy={-1,0,1,0,-1,1,1,-1}."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Old grid.cpp lines ~253–290 detail: hex A* selects neighbor arrays by row parity (odd_dx/even_dx, odd_dy/even_dy), relaxes when ng < g_g_scores[ni], sets g_came_from, pushes priority ng + hex_distance(nx,ny,gx,gy); unreachable result is points=nullptr, length=0, cost=-1."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Old grid.cpp jps_jump snippet: forced-neighbor tests compare blocked status of cells such as (nx-dx,ny+dy), (nx+dx,ny±1), (nx±1,ny+dy) to decide jump points; recursion returns idx(nx,ny) at the goal or on a forced neighbor, -1 when out of bounds or blocked."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Old grid.cpp lines ~220–245: common result reconstruction (count path via g_came_from loop, malloc pf_result/points, fill coordinates in reverse via idx_x/idx_y) and the start of astar_hex: reset_search_state, g_g_scores[start]=0, h=hex_distance(sx,sy,gx,gy), heap_push(g_open,start,h)."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Old grid.cpp lines ~140–165 and weighted-search neighbor detail: result reconstruction via g_came_from/idx_x/idx_y; for diagonal directions d==4..7 the old code computed check1/check2 adjacent orthogonal cells (e.g. d==5: idx(cx+1,cy) and idx(cx,cy+1)) and skipped the diagonal if either was blocked; relaxation used ng = g_g_scores[ci] + costs[d], updating g_g_scores/g_came_from and heap_push(g_open,ni,ng)."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Old grid.cpp lines ~490–520 (BFS): 4-direction expansion marks g_closed and sets g_g_scores[ni]=g_g_scores[ci]+1 when enqueuing; after the loop, unreachable gives {points=nullptr, length=0, cost=-1, nodes_explored=g_explored_count}, otherwise the shared g_came_from reconstruction runs."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Old grid.cpp lines ~455–490: end of the preceding search's reconstruction; bfs_uniform starts with reset_search_state, g_g_scores[start]=0, a malloc'd int queue, g_closed[start]=1, 4-direction offsets dx={0,1,0,-1}, dy={-1,0,1,0}, and increments g_explored_count on dequeue."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Old grid.cpp lines ~380–467: dijkstra_weighted begins with reset_search_state, g_g_scores[start]=0, heap_push(g_open,start,0), 8 directions with diagonal base_costs 1.41421356237 (per-cell g_weights applied), then the shared path reconstruction; bfs_uniform follows. Superseded by the refactor."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Baseline verification run: `make clean && make all && make test` built successfully (only pre-existing warning: tests/test_weighted.cpp:19 variable 'crosses_row5' set but not used) and all tests passed — Results: 43/43 passed, 0 failed; ALL TESTS PASSED."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        }
+      ],
+      "reminder": "hard",
+      "note": "The original-code inspection outputs were taking up most of the context, so I condensed them into compact notes that keep the architecture findings, key line references, and the 43/43 baseline test result, and removed one stray error message. The refactor work itself is untouched and I'm continuing with it."
+    },
+    {
+      "turn": 21,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial survey of /app: sources are src/pathfinder.cpp, src/utils.cpp, src/grid.cpp; tests are tests/test_{bfs,hex,astar,abi,jps,weighted,edge_cases,dijkstra}.cpp plus tests/run_tests.sh; plus verify.sh, Makefile, and the unmodifiable include/pathfinder/pathfinder.h. The header's public ABI (preserved by the refactor): typedef enum pf_algorithm {PF_ALGO_ASTAR=0, PF_ALGO_DIJKSTRA=1, PF_ALGO_BFS=2, PF_ALGO_JPS=3}; functions pf_create(int32_t,int32_t,pf_grid_type), pf_destroy, pf_set_blocked, pf_set_weight, pf_find_path(ctx,algo,sx,sy,gx,gy), pf_free_result, pf_get_explored_count, pf_reset — all extern \"C\"."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "Heredoc write of the refactored sources finished. Tail of the new code: pf_set_blocked/pf_set_weight null-check ctx and bounds-check x/y against ctx->width/ctx->height before writing ctx->blocked / ctx->weights; pf_find_path null-checks ctx and delegates to do_find_path; pf_get_explored_count returns ctx->explored_count; pf_reset zeroes ctx->explored_count and heap_destroy's ctx->open (setting it to nullptr). Then `make clean && make all` rebuilt all three objects (utils, grid, pathfinder) and libpathfinder.so with no warnings."
+        },
+        {
+          "op": "rewrite",
+          "block": 19,
+          "text": "Post-refactor `make test`: every suite passed — Results: 43/43 passed, 0 failed; ALL TESTS PASSED. Only compiler warning was the pre-existing one in tests/test_weighted.cpp:19 (variable 'crosses_row5' set but not used). Individual [PASS] case names omitted."
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    }
+  ]
+}

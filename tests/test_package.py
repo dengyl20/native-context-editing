@@ -36,7 +36,9 @@ class ImportSurface(unittest.TestCase):
         modules = ["nce", "nce.tokens", "nce.grammar", "nce.state", "nce.runtime", "nce.render",
                    "nce.distill", "nce.annotate", "nce.annotate.audit", "nce.annotate.literals",
                    "nce.annotate.online", "nce.annotate.pipeline", "nce.annotate.release",
-                   "nce.annotate.replay", "nce.annotate.rules", "nce.annotate.trajectory"]
+                   "nce.annotate.replay", "nce.annotate.rules", "nce.annotate.trajectory",
+                   "nce.annotate.inputs", "nce.annotate.recorded", "nce.annotate.teachers",
+                   "nce.annotate.__main__", "nce.annotate.viewer", "nce.longcat", "nce.endpoint", "nce.inference"]
         for name in modules:
             with self.subTest(module=name):
                 self.assertIsNotNone(importlib.import_module(name))
@@ -54,11 +56,11 @@ class ImportSurface(unittest.TestCase):
         self.assertEqual(version, nce.__version__)
         self.assertEqual(count, "70")
 
-    def test_no_third_party_import_statements_in_the_package(self):
+    def test_only_stdlib_and_the_lazy_tokenizer_adapter(self):
         allowed = {
             "__future__", "annotations", "dataclasses", "json", "re", "shutil", "typing",
             "collections", "functools", "itertools", "math", "os", "sys", "tempfile",
-            "unittest", "abc",
+            "unittest", "abc", "pathlib", "argparse", "contextlib", "hashlib", "urllib", "http", "base64",
         }
         import ast
         for dirpath, _dirs, files in os.walk(PACKAGE):
@@ -79,7 +81,14 @@ class ImportSurface(unittest.TestCase):
                         continue
                     for imported in names:
                         with self.subTest(file=os.path.relpath(path, ROOT), module=imported):
-                            self.assertIn(imported, allowed, f"{imported} in {path}")
+                            if imported == "tokenizers":
+                                self.assertEqual(os.path.relpath(path, PACKAGE), "longcat.py")
+                                self.assertTrue(any(isinstance(fn, ast.FunctionDef)
+                                                    and fn.name == "tokenizer_from_file"
+                                                    and node in ast.walk(fn)
+                                                    for fn in ast.walk(tree)))
+                            else:
+                                self.assertIn(imported, allowed, f"{imported} in {path}")
     def test_the_package_has_no_module_level_side_effects_beyond_the_tables(self):
         # Importing twice yields the same token table (the module-level assert
         # is a build-time check, not a mutation).

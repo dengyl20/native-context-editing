@@ -1,11 +1,5 @@
 <div align="center">
 
-<!-- One lockup with its own ground, rather than two assets and a theme test.
-     Every switching mechanism (`<picture>` with prefers-color-scheme, GitHub's
-     #gh-dark-mode-only fragments) depends on the renderer implementing it; when
-     one does not, a dark page gets the light-ground artwork and the wordmark
-     vanishes into the background. This file carries a near-black plate, so the
-     white wordmark is legible on any ground and nothing has to be switched. -->
 <img src="assets/longcat-lockup.svg" alt="LongCat" height="44">
 
 # Native Context Editing
@@ -18,11 +12,33 @@
 [![Project page](https://img.shields.io/badge/project%20page-visit-2563EB)](https://dengyl20.github.io/native-context-editing/)
 [![Demo](https://img.shields.io/badge/demo-replay%20a%20recorded%20run-2563EB)](https://dengyl20.github.io/native-context-editing/demo.html)
 [![Film](https://img.shields.io/badge/film-watch%20130%20s%20with%20sound-2563EB)](https://dengyl20.github.io/native-context-editing/#video)
-[![Tests](https://img.shields.io/badge/tests-299%20passing-2E7D5B)](tests/)
+[![Annotations](https://img.shields.io/badge/annotation-100%20coding%20traces-2563EB)](https://dengyl20.github.io/native-context-editing/annotation.html)
+[![Weights](https://img.shields.io/badge/Hugging%20Face-LongCat%20NCE-3A4352)](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-5B6474)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5B6474)](LICENSE)
 
 </div>
+
+## Start with one coding session
+
+A video player drops frames. Five tests fail. The agent fixes the playback logic, replaces a 3,531-token log with a 273-token summary and runs the tests again. [Follow the edits](https://dengyl20.github.io/native-context-editing/annotation.html?trace=dual-buffer&turn=14&view=edits) or reproduce the training data locally.
+
+```bash
+git clone https://github.com/dengyl20/native-context-editing.git
+cd native-context-editing
+python3 -m nce.annotate
+```
+
+The command reconstructs the 20-turn session from its raw actions and teacher labels. It writes four training segments and an offline [reader](ANNOTATION.md) to `build/dual-buffer/`. Python 3.9+ includes everything needed for this example.
+
+| Resource | Open or run |
+| --- | --- |
+| 100 paired coding trajectories | [Interactive reader](https://dengyl20.github.io/native-context-editing/annotation.html) · [Files](docs/data/annotations/) · [ZIP](https://github.com/dengyl20/native-context-editing/releases/download/v0.2.0/coding-traces-100.zip) |
+| Annotate your own sessions | [Input formats and teacher prompts](ANNOTATION.md) · `python3 -m nce.annotate session.jsonl -o run` |
+| LongCat-Flash-Lite-Sparse NCE | [Checkpoint and training recipe](models/longcat/) · [Hugging Face](https://huggingface.co/SayaGugu/LongCat-Flash-Lite-Sparse-NCE) |
+| Run inference | [Replay and live model server](INFERENCE.md) · `python3 -m nce.inference` |
+
+---
 
 <a href="docs/static/img/paper-figure-1.png">
   <img src="docs/static/img/paper-figure-1.png" width="100%"
@@ -128,7 +144,7 @@ Block 4 is addressed as `hi = 4 // 32 = 0`, `lo = 4 % 32 = 4`. Two adjacent addr
 - An edit repeated verbatim within a turn executes once.
 - If at least one edit executed, the next prompt is rendered afresh. If none did, the next prompt extends the previous one and its prefix cache stays valid.
 
-Under a budget `W` the runtime appends a transient reminder at 70% (soft) and 95% (hard) of `W`. The reminder carries no numbers, so the model cannot read off how much room is left, and the same text serves NCE and tool-call editing.
+Under a budget `W` the runtime appends a transient reminder at 70% (soft) and 95% (hard) of `W`. Both NCE and tool-call editing use the same reminder text. The runtime keeps token counts outside the prompt.
 
 ---
 
@@ -149,19 +165,14 @@ The four runs ship as plain JSON in [`docs/data/cases/`](docs/data/cases/), each
 
 ## Install and quick start
 
-Nothing to install. The package, the examples and the tests use only the Python standard library, on Python 3.9 or newer. From the repository root:
+Run the tests and grammar example from the repository root. The optional token-level exporter uses [Hugging Face Tokenizers](ANNOTATION.md#how-the-pipeline-decides).
 
 ```bash
 python3 -m unittest discover -s tests
 python3 examples/01_token_grammar.py
 ```
 
-```
-Ran 299 tests in 0.8s
-OK
-```
-
-**Run one turn.** This is a real session: two tool reads arrive, the model drops the first and rewrites the second into what it learned. Run it from the repository root, where the `nce` package is importable as-is:
+**Run one turn.** Two tool reads arrive. The agent drops the first and rewrites the second into what it learned.
 
 ```python
 from nce import Runtime, encode_address
@@ -218,53 +229,34 @@ while not done:
 
 ## The annotation pipeline
 
-Recorded trajectories contain no edits. The reference pipeline derives them. An offline teacher reads the whole trajectory and assigns each block a release point with a cited cause; an online teacher writes edits at decision points seeing only the present; a final audit removes edits that fail a mechanical check.
+[![From a test run to an edited training prefix](assets/annotation.svg)](ANNOTATION.md)
 
-```python
-from nce.annotate import (annotate, load_trajectory,
-                          RuleBasedOfflineTeacher, RuleBasedOnlineTeacher)
-from nce.distill import distill
+The offline teacher identifies the last use of each observation. The online teacher writes edits against the current state. The runtime executes those edits before the next decision. An audit checks the result, and each editing turn becomes a training boundary.
 
-traj = load_trajectory("examples/data/toy_trajectory.json")
-ann = annotate(traj, RuleBasedOfflineTeacher(), RuleBasedOnlineTeacher())
-print(ann.report()["edit_turns"], ann.report()["decision_points"])
+The [100 released sessions](docs/data/annotations/) cover 2,232 turns across ten areas of software development. Their 1,515 operations produce 258 training segments. Each folder pairs the unannotated trace with its teacher record, annotated actions, rendered segments and token counts.
 
-segments = distill(ann.annotated())     # training segments as (text, loss) pieces
-print([(s.first_turn, s.last_turn, s.edits) for s in segments])
+```bash
+# Rebuild every annotated trajectory and compare the 258 training sequences.
+python3 -m nce.annotate --all-examples --check
+
+# Run the deterministic teachers on a fresh session.
+python3 -m nce.annotate examples/data/toy_trajectory.json -o build/fresh
 ```
 
-Both teachers are interfaces, `OfflineTeacher` and `OnlineTeacher`, so an LLM implementation plugs into the same pipeline; the two bundled rule-based teachers are deterministic baselines that run without a model or a network. `distill` replays the annotated trajectory forward through the turn equation: every turn whose edits execute closes a segment, and the next one opens with the rendering of the state those edits produced, so within a segment every later edit is conditioned on the earlier ones.
+Use the [full guide](ANNOTATION.md) to connect a self-hosted teacher, supply your own tool traces or export token IDs and loss masks.
 
----
+## Repository guide
 
-## What is in the box
-
-```
-native-context-editing/
-├── nce/                 the reference implementation, standard library only
-│   ├── tokens.py        the 70 tokens and the two-token address code
-│   ├── grammar.py       AST, envelope parser, streaming parser, serialization
-│   ├── state.py         blocks, actions, reminders, the address pool
-│   ├── render.py        the text the model reads, and token counting
-│   ├── runtime.py       Execute, the turn step, reminders, the session object
-│   ├── distill.py       segments with evolving contexts, as (text, loss) pieces
-│   └── annotate/        supervision from recorded trajectories
-├── examples/            five runnable scripts, and a 15-turn toy trajectory
-├── spec/                tokens, grammar, semantics, conformance
-├── tests/               299 unittest tests and their JSON fixtures
-├── docs/                project page, interactive replay, recorded runs, film
-│   ├── data/cases/      four recorded runs replayed by the demonstration
-│   └── static/          stylesheets, fonts, images, the film
-├── assets/              the LongCat wordmark
-├── CITATION.cff         citation metadata
-├── publish.sh           builds the public repository and turns on Pages
-├── LICENSE              MIT
-└── requirements.txt     states the standard-library-only requirement
-```
-
-The `nce` package is the whole reference implementation: `tokens.py` fixes the vocabulary,
-`grammar.py` says what a well-formed edit is, `state.py` holds the context, `runtime.py` executes
-a turn, `render.py` produces the next prompt, and `annotate/` builds supervision offline.
+| Path | Contents |
+| --- | --- |
+| [`nce/annotate/`](nce/annotate/) | Input conversion, release analysis, teacher adapters, live replay, audit and CLI |
+| [`nce/longcat.py`](nce/longcat.py) | LongCat template, training segments and token-level masks |
+| [`nce/inference.py`](nce/inference.py) | Recorded model replay, live completions and a loopback HTTP service |
+| [`nce/runtime.py`](nce/runtime.py) | The grammar interpreter, reminder policy and model-neutral session |
+| [`models/longcat/`](models/longcat/) | Hugging Face checkpoint, integrity checks and training hyperparameters |
+| [`examples/`](examples/) | Five small scripts covering the grammar, runtime and distillation |
+| [`docs/`](docs/) | Project page, annotation reader and four recorded inference runs |
+| [`tests/`](tests/) | Conformance fixtures and end-to-end tests |
 
 ## Spec and conformance
 
@@ -292,8 +284,6 @@ python3 -m unittest discover -s tests -v
 
 Preprint: [arXiv:2610.25550](https://arxiv.org/abs/2610.25550). Maintained citation metadata lives in [`CITATION.cff`](CITATION.cff).
 
-## Scope and license
+## License
 
-This release ships the grammar, the runtime, the annotation pipeline and the examples. The paper's training stack and training data are not part of it: nothing here trains a model, calls a model, or touches a network.
-
-MIT. See [LICENSE](LICENSE).
+[NCE](LICENSE) and the [LongCat base model](models/longcat/LICENSE) use the MIT license.

@@ -1,0 +1,104 @@
+{
+  "id": "pipeline-results",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "bfa410c325a11e9e09e93ec74388bfbcbb989ef9ae2ffebf1c4ca132db87612f",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 rewrote all stage files consuming the config parameter mapping (radius/min_duration/max_gap, night window, precision, H3 resolution, decay, weights), and the directory listings here were superseded in full by the actual file reads in blocks 4-6; the config itself persists on disk at config/pipeline.yaml."
+    },
+    {
+      "block": 5,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The original buggy source shown here was fully replaced: turn 7 rewrote all four stage modules and turn 10 rewrote pipeline.py, so the original code contents are superseded by the new on-disk implementations."
+    },
+    {
+      "block": 6,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's rewrites of stay_detection.py and metrics.py implemented the algorithms based on this lib reference and replaced the original metrics.py, consuming and superseding this block's details."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7's rewrite of zone_transitions.py locked in the h3 v3 API usage (geo_to_h3) that this probe confirmed; the environment-check result has been consumed downstream."
+    },
+    {
+      "block": 8,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's successful end-to-end pipeline run validated the rewritten stage code, which persists in the source files on disk; the heredoc echo of the new code no longer needs verbatim detail."
+    },
+    {
+      "block": 9,
+      "after_turn": 10,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This was a pure run-success acknowledgement whose status and stats (2 users, 190 stay points) were identically re-established by the successful re-run in block 11 (turn 11), superseding it entirely."
+    },
+    {
+      "block": 10,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This pre-fix output preview served only to expose the decimal-formatting issue, which turn 10's rewrite of pipeline.py fixed; superseded in full by block 12 (turn 12) showing the correctly formatted final outputs."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 12,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Config /app/project/config/pipeline.yaml (overrides code defaults): data input_file /app/project/data/trajectories.csv.gz, output_dir /app/output; stay_detection radius_km 0.3, min_duration_min 15.0, max_gap_min 45.0; metrics night_start \"22:00\", night_end \"07:00\", coordinate_precision 6; zones h3_resolution 7, decay_lambda 0.05, decay_scale_hours 168.0; cmp weights radius_of_gyration 0.30, entropy 0.25, n_locations 0.20, transition_diversity 0.25. Layout: specs in spec/*.md, entry point src/pipeline.py, stages src/stages/{stay_detection,metrics,zone_transitions,cmp_score}.py, vendored read-only code in lib/."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "lib/ is vendored, READ-ONLY scikit-mobility reference code (do not modify): detection.py contains the reference stay-point algorithm, and other reference metric code (radius of gyration, entropy, total distance, home estimation, max distance from home, mobility range = first-to-last stay point). Important dependency: src/stages/stay_detection.py imports haversine from lib.gislib, so that import must keep working."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Environment check: h3 version 3.7.7 installed and working; API used is h3.geo_to_h3(lat, lng, res) — e.g. geo_to_h3(40.0, -74.0, 7) returns 872a13ba4ffffff."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Implementation write commands (heredocs): created /app/project/src/stages/stay_detection.py (stay detection per spec, importing haversine from lib.gislib) and /app/project/src/stages/cmp_score.py, which extracts per-user radius_of_gyration/entropy/n_locations, computes transition diversity per user from zone_transitions_df, applies _min_max_normalize to each metric, then computes cmp = w_rg*norm_rg + w_ent*norm_ent + w_nloc*norm_nloc + w_trans*norm_trans and rounds scores to 6 decimals. The authoritative current versions of all stage files live on disk under /app/project/src/stages/."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "First-run output inspection (before the final formatting fix in pipeline.py): /app/output/stay_points.csv had 191 lines (190 stay points, users 1 and 5, timestamps like 2008-10-24T01:57:05); zone_transitions.csv had 56 lines (55 transitions) with probabilities such as 1.0 and 0.57301215/0.42698785 splits; cmp_scores.json was {\"1\": 0.125, \"5\": 0.875}. At that point lng formatting lacked the trailing zero (116.31021); the current rerun output uses the corrected 6-decimal formatting (116.310210)."
+        }
+      ],
+      "note": "The implementation phase is complete and the pipeline runs end-to-end, so I have condensed the earlier exploration, reference-code, and first-run output material into short notes that keep the key configuration values and results, while removing the superseded copies. I'm now moving on to final validation of the output files."
+    }
+  ]
+}

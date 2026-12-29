@@ -14,7 +14,7 @@ from .render import (DEFAULT_FORMAT, ChatFormat, TraceWriter, approx_tokens, chi
 from .runtime import (REMINDER_TEXT, EditResult, ReminderPolicy, Runtime, StepResult,
                       apply_output, execute)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     # vocabulary

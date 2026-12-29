@@ -1,0 +1,90 @@
+{
+  "id": "gossip",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "58864b30d212b5464121444c424525cfc9f445db4f1cb597c6153121be658405",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 6 (turn 6), whose loop read and summarized all 12 node state files directly; the directory listing only pointed the way."
+    },
+    {
+      "block": 3,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9 wrote solve.py which parses the entire partition log, and turn 10's successful run digested the full log (72 events, block 7/block 10), superseding the 5-line preview whose only role was to reveal the event format."
+    },
+    {
+      "block": 4,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The verbatim node_01 dump served only to reveal the JSON schema, which was consumed by turn 9's Write of solve.py; turn 10's run re-reads all node files directly, so the raw dump's details are no longer needed (navigational value: schema was inspected here)."
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 6 (turn 6), whose per-node summary includes node_00's self-state line; the single-node probe's details are redundant."
+    },
+    {
+      "block": 6,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "This per-node diagnostic scan was fully superseded at turn 10 when solve.py recomputed Byzantine nodes, conflicts, and all reconciled values from the raw JSON files; the final report at turn 19 cites the Byzantine conclusions (node_02 suspect, node_07 vc=50< hb=200) which are re-derived by solve.py's output, so only the conclusion needs to survive in a summary. Scanned turns 10-19: no tool call reuses this block's per-node lines, and the final table's values come from the turn-9 recomputation, not this scan."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure TodoWrite operation acknowledgement with no information content."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 8,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 11,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 2
+        },
+        {
+          "op": "drop",
+          "block": 3
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Partial raw dump of /app/data/node_states/node_01.json (node_01's membership view), used during exploration: node_01 self-entry alive, incarnation 24, heartbeat_seq 108; node_11 as recorded by node_01: dead, incarnation 7, heartbeat_seq 12; both with full 12-node vector clocks. The raw file remains on disk and the solution script re-reads it, so this dump is superseded by the computed analysis and final outputs."
+        },
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Per-node self-report summary from the state dumps: all nodes self-report 'alive' except node_02 (suspect). Byzantine flags: node_02 byz_state=True; node_07 byz_vc=True (heartbeat 200 but vc_self only 50 — inconsistent); all other nodes byz_state=False, byz_vc=False. vc_self/heartbeat per node: node_00 109/105, node_01 108/108, node_02 105/51, node_03 109/108, node_04 128/128, node_05 131/129, node_06 130/128, node_07 50/200, node_08 128/126, node_09 100/97, node_10 97/96, node_11 107/104."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        }
+      ],
+      "note": "The implementation phase is done — the script ran successfully and produced all outputs — so I've cleared out the raw exploratory dumps and tool acknowledgements from that phase, keeping only the per-node diagnostic summary and the key facts needed for verification."
+    }
+  ]
+}

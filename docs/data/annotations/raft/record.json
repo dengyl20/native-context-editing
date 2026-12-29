@@ -1,0 +1,192 @@
+{
+  "id": "raft",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "7eb3766bf4abb8334015ecec2625d6846d7532618feb1e8c99a0d7d37930a0c8",
+  "budget": 131072,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Locating result superseded: every file in the listing had been read in full by turn 13 (log.py last, via block 13), and the verify.sh pytest command it revealed was reused for turn 13's baseline run; only 'these are the project files, verify runs pytest' needs to remain."
+    },
+    {
+      "block": 4,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The full test-file dump was digested into the enumerated bug list by turns 13-15, and the fixes at turn 15 were written against the source files (not the test file); turns 16-19 only run the on-disk test suite and never quote this dump's assertions, seeds, or line numbers, and the final summary (Turn 18/18) cites only bug conclusions — a gist preserving 'which scenarios the harness covers' suffices."
+    },
+    {
+      "block": 5,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 15's fix scripts applied all node.py repairs (cluster.py was exonerated in analysis and never modified), and the node.py tail shown here is duplicated in block 10; with the fixes verified passing at turn 17, these verbatim partial reads are no longer needed."
+    },
+    {
+      "block": 6,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The timer.py bug shown here (local `timeout` instead of `self._timeout`) was fixed by turn 15's fix_timer.py and confirmed by turn 16's grep; the network.py tail portion is duplicated in blocks 9 and 12."
+    },
+    {
+      "block": 7,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 9: turn 9's numbered read of network.py lines 19-56 displayed exactly this content."
+    },
+    {
+      "block": 8,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 13: turn 13's complete numbered read of log.py includes this tail portion."
+    },
+    {
+      "block": 9,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 12: turn 12's re-read of network.py displayed the identical lines 19-56."
+    },
+    {
+      "block": 10,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The original buggy node.py tail shown here (voted_for handling, vote log up-to-date check, commit advancement) was rewritten by turn 15's fix scripts and the patched code confirmed in blocks 16/17; the original verbatim text is no longer needed."
+    },
+    {
+      "block": 11,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Messages.py was exonerated in the turn 13-14 analysis (the LogEntry index concern was resolved at turn 15 by block 15 showing index=0 is passed explicitly) and was never modified; its dataclass definitions are no longer needed."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 13's comprehensive bug analysis attributed no defects to network.py and no edits were ever made to it; the full numbered listing no longer needs its details."
+    },
+    {
+      "block": 13,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The resolve_conflict truncation bug ([:idx+1]) shown here was fixed by turn 15's fix_log.py and confirmed by turn 16's grep showing [:idx]; the original full log.py text is no longer needed."
+    },
+    {
+      "block": 14,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The baseline pytest failure (no leader elected) served only to confirm the timer-bug diagnosis that turn 15 acted on and was superseded when block 17 showed all 7 tests passing; the network.py head snippet was exonerated in the turn 13-14 analysis with no edits made."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This sed snippet resolved the LogEntry index question (submit_command passes index=0 explicitly), which Turn 15 consumed before applying the fixes; nothing after turn 15 references it."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's grep verification and full pytest run (block 17) confirmed the fixes were applied and all tests pass, superseding this screen view of the patched node.py."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 15,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Exploration output: `find /app -type f -name '*.py'` listed the source files: /app/cluster.py, /app/raft/__init__.py, /app/raft/log.py, /app/raft/messages.py, /app/raft/network.py, /app/raft/node.py, /app/raft/timer.py, /app/test_raft.py. `/app/verify.sh` is: `#!/bin/bash; set -e; cd /app; python3 -m pytest test_raft.py -v --tb=short -x` — task success requires this to exit 0."
+        },
+        {
+          "op": "append",
+          "text": "Consolidated view of /app/raft/network.py (from several partial reads during exploration): class SimulatedNetwork holds `_rng` (random.Random(seed)), an `_in_flight` deque, `_current_tick`, and a `_partitions` set of node-id pairs. `send` appends `(self._current_tick + delay, message)` to `_in_flight`; `tick()` increments `_current_tick`. `collect_deliverable()` returns messages whose `deliver_at <= self._current_tick`, checking both `(msg.src, msg.dst)` and `(msg.dst, msg.src)` against `_partitions` so partitioned pairs are not delivered; a `remaining` deque re-queues messages that are not yet deliverable. Partition API: `partition(a, b)` adds `(a, b)`; `heal(a, b)` discards both `(a, b)` and `(b, a)`; `heal_all()` clears `_partitions`; `isolate(node_id, all_nodes)` partitions node_id from every other node; `unisolate(node_id, all_nodes)` heals those same links."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 8
+        }
+      ],
+      "note": "The diagnosis phase is complete, so I have consolidated the intermediate exploration output: the file listing and verify command are now a compact note, the three overlapping network.py views are merged into one summary, a redundant partial log.py view was removed (the full listing is still in context), and the early JSON-format warning is kept only as a one-line reminder. I'm now moving on to applying the fixes."
+    },
+    {
+      "turn": 19,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Full source of /app/test_raft.py (read-only harness, must not be modified): 7 tests / 20 subtests covering leader election across seeds [1, 17, 42, 99, 200] with 5 nodes, leader stability, basic replication, partition healing, cascading crash recovery, commit safety after a term gap, and divergent log convergence (alive nodes' committed logs must be prefixes of the longest, containing pre_0..2 and post_0..2). All of these now pass."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Early read of /app/cluster.py and /app/raft/node.py: RaftCluster(num_nodes, seed) builds RaftNode(nid, peers, seed=seed+nid) instances plus a SimulatedNetwork and drives them via tick(); node.py contained election/vote handling, AppendEntries handling, submit_command (only the leader accepts), and _maybe_advance_commit, which initially advanced commit_index without checking the entry's term. This is a pre-fix view; the current implementation has been corrected and verified."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Pre-fix read of /app/raft/timer.py: ElectionTimer.reset() computed `timeout = self._rng.randint(150, 300)` into a local variable but never assigned it to self._timeout (which stayed fixed at 150, removing election-timeout randomization); HeartbeatTimer fires every 50 ticks. The fix assigns `self._timeout = self._rng.randint(150, 300)`."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Partial pre-fix read of /app/raft/node.py AppendEntries handling: follower checks prev log term, calls log.resolve_conflict, applies leader_commit as min(leader_commit, last_index), replies with match_index; leader reply handler advances next_index/match_index on success and decrements next_index on failure; _maybe_advance_commit originally lacked the current-term check before advancing commit_index. Superseded by the fixed implementation."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "/app/raft/messages.py defines dataclasses: LogEntry(term, command, index); RequestVote(src, dst, term, candidate_id, last_log_index, last_log_term); RequestVoteReply(src, dst, term, vote_granted); AppendEntries(src, dst, term, leader_id, prev_log_index, prev_log_term, entries=[], leader_commit=0); AppendEntriesReply(src, dst, term, success, match_index=0)."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "/app/raft/log.py: RaftLog is initialized with a dummy entry (term=0, command=\"\", index=0); methods last_index(), last_term(), term_at(index), append(entry), resolve_conflict(prev_log_index, entries) which truncates conflicting suffixes and re-indexs appended entries, and committed_entries(up_to) returning entries[1:up_to+1]."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Initial diagnostic run (pytest with -x): 7 items collected; TestRaftLeaderElection::test_leader_stability FAILED with 'unexpectedly None : No leader elected', run stopped after 1 failure. Superseded — the final `bash verify.sh` run passes all 7 tests and 20 subtests."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Intermediate failing run (same test_leader_stability 'No leader elected' failure) plus a partial node.py read showing submit_command: leader appends LogEntry(term=self.current_term, command, index=0), sets match_index[self.id] to last_index, and sends AppendEntries. Superseded by the final passing verification."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Post-fix partial view of /app/raft/node.py: _maybe_advance_commit now requires `self.log.term_at(new_commit) == self.current_term` before advancing commit_index (the commit-safety fix for entries from earlier terms). This fix is included in the code that passed verification."
+        }
+      ],
+      "note": "The task is verified complete — `bash verify.sh` passed all 7 tests and 20 subtests — so I've condensed the earlier source reads, diagnostic runs, and intermediate code snapshots into brief notes, keeping the key facts about the harness and the fixes that were made."
+    }
+  ]
+}

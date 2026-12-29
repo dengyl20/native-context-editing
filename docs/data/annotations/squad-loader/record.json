@@ -1,0 +1,220 @@
+{
+  "id": "squad-loader",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "b4b74929630c12601de82c077307abd7308a9c89910b723392446990129b39a4",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The verify_all.sh contents were superseded in full by block 3's detailed check scripts at turn 3, and every src/ and tests/ file the `find` listing pointed to was read during turns 4–11, so the listing/preview details are no longer needed."
+    },
+    {
+      "block": 3,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "These check-script sources were needed as details only until turn 18, where the full refactored source was written against their exact criteria (e.g. the unified-executor grep for 'export class DagExecutor/SequentialRunner' motivating the const-alias design, the fs-import single-file rule, complexity threshold 10, any-count max 5); from turn 19 on the scripts are merely executed via verify_all.sh and turns 20-21 cite only their pass/fail conclusions, which survive in a summary."
+    },
+    {
+      "block": 4,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 18's heredoc commands rewrote all source files using these (partially truncated) reads of types.ts/index.ts/v3-runtime.ts/validation.ts, and turn 20's verification confirmed all tests pass, so the original file contents no longer need to be kept verbatim."
+    },
+    {
+      "block": 5,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 18's rewrite replaced squad-parser.ts and index.ts entirely, consuming these reads; turn 20's passing verification locks in that the originals are superseded by the new files."
+    },
+    {
+      "block": 6,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The runtime/workflow/integration test expectations shown here were digested into turn 18's rewrite, and turn 20's test run (62/62 passing) confirmed they are satisfied; the verbatim test code is no longer needed."
+    },
+    {
+      "block": 7,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The integration-test export requirements and workflow expectations were baked into turn 18's rewritten index.ts and confirmed by the passing test run at turn 20."
+    },
+    {
+      "block": 8,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The index.ts tail, adapter/parser/validation test expectations shown here were consumed by turn 18's full source rewrite and confirmed satisfied at turn 20."
+    },
+    {
+      "block": 10,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The index.ts head and workflow.test.ts expectations (DagExecutor/SequentialRunner instanceof behavior) were implemented in turn 18's unified-executor rewrite and verified passing at turn 20."
+    },
+    {
+      "block": 11,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 18's rewrite of agent-adapter.ts merged the duplicated dispatchWithRetry/dispatchWithRetryAndFeedback and removed the `any` annotations shown here; turn 20's verification confirms the new file passes all checks."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This block only echoed the verify_all.sh command with no output yet; block 13 at turn 13 delivered the complete verification results, fully superseding this empty pending-output acknowledgment."
+    },
+    {
+      "block": 13,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The complexity failure list was consumed by turn 18's rewrite (all five functions refactored) and superseded by block 20's 'Complexity check PASSED'; only the conclusion that these five functions were over threshold needs to remain."
+    },
+    {
+      "block": 14,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The duplication clone report was addressed by turn 18's rewrite (delegating parseManifestFile, merging the retry functions, unifying executors) and superseded by block 20's 0-clone result."
+    },
+    {
+      "block": 15,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The any-count/fs-imports/unified-executor failure details were fully addressed by turn 18's rewrite (fs-utils.ts centralization, typed signatures, single WorkflowExecutor class) and superseded by block 20's all-pass output."
+    },
+    {
+      "block": 16,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The v3-runtime.ts compactContext/detectDoomLoop source was consumed by turn 18's rewrite of v3-runtime.ts and verified passing at turn 20; the original verbatim source is no longer needed."
+    },
+    {
+      "block": 17,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The top of v3-runtime.ts was consumed by turn 18's rewrite (fs access moved to fs-utils, types cleaned) and confirmed correct by turn 20's passing verification."
+    },
+    {
+      "block": 18,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The middle section of v3-runtime.ts was the last piece needed to complete turn 18's rewrite of the file; turn 20's verification confirms the replacement is correct."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 16,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 19,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "append",
+          "text": "Consolidated note on /app/src/v3-runtime.ts (full source on disk; re-cat if exact text needed): class V3Runtime with private state {checkpoints: Map, artifacts: Map, traces: [], context: {}} and traceDir (default \"/tmp/squad-traces\"). Methods: getState; setContext(key, value: any)/getContext(key): any; saveCheckpoint(name, data: any) — mkdirSync recursive + writeFileSync JSON via fs; loadCheckpoint(name): any | null; saveArtifact(name, content) — fs write `artifact-${name}`; loadArtifact; startTrace(workflow) creating ExecutionTrace {workflow, steps: [], startTime, endTime: 0}; addStep(trace, step); endTrace(trace) — fs write `trace-${trace.workflow}-${trace.startTime}.jsonl` (steps joined as JSONL); detectDoomLoop(trace, threshold) — false if steps < threshold, else true if last `threshold` outputs are all identical OR errorCount === threshold; compactContext(strategy: \"none\"|\"key-fields\"|\"truncate\"|\"summarize\", maxLen = 1000) at line 106 — \"none\" returns immediately; truncate → val.substring(0, maxLen) + \"...[truncated]\"; key-fields → JSON.parse and keep only first 5 keys (const reduced: any), fallback to truncate on parse error; summarize → \"[Summary: ${val.length} chars, starts with: ${val.substring(0, 100)}...]\" when longer than maxLen. Imports node:fs directly (one of the 4 files that must be reduced to 1). compactContext() complexity is 14 (max 10) and must be refactored."
+        },
+        {
+          "op": "drop",
+          "block": 16
+        },
+        {
+          "op": "drop",
+          "block": 17
+        },
+        {
+          "op": "drop",
+          "block": 18
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app contains tools/check-duplication.sh, tools/check-fs-imports.sh, tools/check-complexity.ts, tools/check-any-count.sh, tools/check-unified-executor.sh, verify_all.sh, instruction.md, tests/fixtures/ (dag-workflow.yaml, squad-v1.yaml, squad-v2.yaml, squad-v3.yaml, invalid-manifest.yaml, sequential-workflow.yaml, sample-output.json) and tests/ (workflow.test.ts, adapter.test.ts, parser.test.ts, integration.test.ts, runtime.test.ts, validation.test.ts, plus more truncated). Source lives under /app/src. verify_all.sh (set -e, cd /app) runs, in order: npx vitest run; npx tsx tools/check-complexity.ts; bash tools/check-duplication.sh; bash tools/check-any-count.sh; bash tools/check-fs-imports.sh; bash tools/check-unified-executor.sh; then prints ALL CHECKS PASSED."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Quality-check tool semantics: check-duplication.sh runs `jscpd src/ --min-lines 5 --min-tokens 50 --reporters console --format \"typescript\" --exitCode 1` and fails on any clone. check-fs-imports.sh greps src/*.ts for direct `fs`/`node:fs` imports (import or require) and fails when more than 1 file imports fs directly. check-any-count.sh counts `any` annotations in src/ and fails above max 5 (it strips block comments before counting). check-unified-executor.sh counts exported `class DagExecutor` and `class SequentialRunner` declarations in src/ and fails if BOTH counts are > 0 — one class implementation must be eliminated while keeping both export names working."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Read /app/src/types.ts and /app/src/validation.ts (full sources on disk; re-cat for exact text). types.ts defines: SquadVersion = \"v1\" | \"v2\" | \"v3\"; AgentDef {name, role, model?, instructions, tools?}; SchemaField {type, required?, description?}; SquadManifestV1 {version: \"v1\", name, agents, workflow?}; HarnessConfig {doom_loop_threshold, ralph_loop_enabled, context_compaction: \"none\"|\"key-fields\"|\"truncate\"|\"summarize\", max_retries}; SquadManifestV2 and later types (SquadManifestV3, SquadManifest, RuntimeState, ExecutionTrace, ExecutionStep, ValidationResult) were in the truncated portion. validation.ts exports extractJson, validateAgainstSchema, validateAndWriteTrace (appends trace entries via fs.appendFileSync as JSONL with timestamp/valid/errors/dataKeys), and validateOutput(agentOutput, schema, tracePath?) — returns {valid: false, errors: [\"Could not extract JSON from output\"]} when no JSON can be extracted; imports fs directly (one of the 4 files that must be reduced to 1)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Read /app/src/squad-parser.ts (full source on disk; re-cat for exact text). Imports js-yaml and node:fs, and types from ./types.ts. Exports include: detectVersion(raw) — infers version from harness shape (harness object with doom_loop_threshold / ralph_loop_enabled / context_compaction → \"v3\"); parseAgents; parseHarness; parseManifestFile; listSquads(directory) — reads .yaml/.yml files, skips invalid ones, returns Array<{name, version, path}>; activateSquad(manifest) — returns {activated: true, agents: manifest.agents.map(a => a.name)}; getSquadStatus(manifest). Imports fs directly (to be consolidated into 1 file). This file has known complexity and duplication failures to fix (details in the quality-check summaries)."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "tests/runtime.test.ts expectations (excerpt): detectDoomLoop(trace, 3) returns false when recent steps (timestamp 1000 + i, duration 10, success true) do not satisfy the loop condition. compactContext on V3Runtime(\"/tmp/test-traces\"): \"truncate\" (maxLen 100 on 2000-char value) → stored string length < 200 and contains \"[truncated]\"; \"key-fields\" → JSON.parse(getContext(\"data\")) has at most 5 keys; \"summarize\" → value contains \"[Summary:\"; \"none\" → context value unchanged."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "tests/integration.test.ts expectations (excerpt): listSquads results include names \"basic-squad\" and \"dag-squad\"; a mixed test parses fixtures/dag-workflow.yaml and fixtures/sequential-workflow.yaml, uses MockAgentInvoker and separate V3Runtime instances (\"/tmp/test-mixed1\", \"/tmp/test-mixed2\"). An exports test requires all of these to be defined: SquadVersion, parseManifestString, detectVersion, parseAgents, extractJson, validateAgainstSchema, validateOutput, V3Runtime, DagExecutor, SequentialRunner, createExecutor, MockAgentInvoker, dispatchWithRetry, dispatchWithRetryAndFeedback, listSquads, activateSquad, getSquadStatus."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "tests/validation.test.ts expectations (excerpt): validateAgainstSchema({name: \"test\"}, {type: \"object\", properties: {name: {type: \"string\"}}, required: [\"name\"]}) → valid with 0 errors; validateAgainstSchema({}, same schema) → invalid. validateOutput('{\"findings\": [\"a\"]}', schema requiring findings array) → valid; validateOutput(\"not json\", {type: \"object\"}) → invalid with error \"Could not extract JSON from output\"; validateOutput('{\"y\": 1}', schema requiring x: number) → invalid (schema mismatch)."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "tests/workflow.test.ts expectations (excerpt): new DagExecutor(manifest from fixtures/dag-workflow.yaml, MockAgentInvoker, V3Runtime).execute(\"data\") → result.success true and result.trace.steps.length ≥ 4. DagExecutor with a manifest lacking a DAG returns failure. createExecutor with a DAG manifest must be instanceof DagExecutor; createExecutor with fixtures/sequential-workflow.yaml must be instanceof SequentialRunner — so both export names must keep instanceof-distinguishable behavior even after unifying the implementations."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "Read /app/src/agent-adapter.ts (full source on disk; re-cat for exact text). Exports: AgentInvoker interface {invoke(agent, input, context): Promise<string>}; MockAgentInvoker (Map of responses, setResponse(agentName, response), async invoke); dispatchWithRetry and dispatchWithRetryAndFeedback — retry loops that optionally validate output via extractJson + validateAgainstSchema, track lastErrors including \"Could not extract JSON from agent output\", catch with `catch (err: any)` using err.message, and return {agent: agent.name, input, output: lastOutput, timestamp: startTime, duration: Date.now() - startTime, success}. The two dispatch functions are near-duplicates (large clone) and must be deduplicated."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "verify_all.sh run result: ALL 62 tests pass across 6 files (runtime 13, workflow 7, parser 18, validation 12, adapter 8, integration 4). Complexity check FAILED (max = 10): src/index.ts:56 execute() = 17; src/squad-parser.ts:5 detectVersion() = 17, :38 parseAgents() = 12, :63 parseHarness() = 15; src/v3-runtime.ts:106 compactContext() = 14. These five functions need refactoring to complexity ≤ 10."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Duplication check FAILED (jscpd, min-lines 5 / min-tokens 50). 5 clones found: src/squad-parser.ts [132:3-164:18] vs [90:3-122:20] (32 lines, 233 tokens); src/squad-parser.ts [166:3-205:2] vs [123:3-120:2] (39 lines, 342 tokens); src/index.ts [143:2-158:6] vs [30:2-45:8] (15 lines, 137 tokens); src/index.ts [166:5-177:4] vs [66:5-77:6] (11 lines, 94 tokens); src/agent-adapter.ts [86:29-144:2] vs [26:18-84:2] (58 lines, 490 tokens). Totals: 155 duplicated lines (15.9%), 1296 duplicated tokens (13.52%) out of 975 lines / 9589 tokens across 6 files."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Remaining quality failures after the test run: (1) check-any-count.sh FAILED — 30 'any' annotations in src/ (max 5), including agent-adapter.ts:32, :70, :92, :130; v3-runtime.ts:22, :26, :30, :45, :121; validation.ts:111, with the rest spread across v3-runtime.ts, validation.ts, and index.ts. (2) check-fs-imports.sh FAILED — 4 files import fs directly: src/v3-runtime.ts, src/squad-parser.ts, src/index.ts, src/validation.ts; only 1 file may import fs directly. (3) check-unified-executor.sh FAILED — DagExecutor class declarations: 1, SequentialRunner class declarations: 1; both exist as separate classes, so one class implementation must be removed while keeping both names and instanceof behavior."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The investigation phase is done, so I've consolidated the source-file dumps and check outputs into concise notes — keeping the failing checks with line numbers, the duplication clone locations, and the test expectations — and removed the redundant raw output. The refactor continues from these conclusions."
+    },
+    {
+      "turn": 21,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

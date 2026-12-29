@@ -1,12 +1,4 @@
-/* ==========================================================================
-   NCE — shared design tokens
-   Source of truth: doc/NativeLongHorizon/release_1016/STYLE.md
-   Consumed by: the project website (docs/) and, as the colour reference,
-   the promo video (nce-pv/).
-
-   Every value here mirrors STYLE.md exactly. Nothing in this file depends on
-   a build step, a CDN or a network call.
-   ========================================================================== */
+/* Shared colors, type and spacing for the NCE project and its readers. */
 
 /* --------------------------------------------------------------------------
    1. Tokens under a light surface (the default)

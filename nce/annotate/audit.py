@@ -4,7 +4,7 @@ The audit replays the trajectory with the teacher's edits and rejects an
 edit when
 
   (i)   a number, path, identifier, or quoted string in a summary or note
-        does not occur in its source block, or in the trajectory for a note;
+        does not occur in its source block, or in the live context for a note;
   (ii)  a literal the edit removes reappears in a later action without
         having appeared in a summary or in visible output first; or
   (iii) the editing turn frees less than 3% of the context (all edits of
@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 from ..render import DEFAULT_FORMAT, ChatFormat, Counter, approx_tokens
-from .literals import PATH_RE, extract_literals
+from .literals import PATH_RE
 from .online import DecisionPoint
 from .release import Context
 from .replay import Op, Replayer, compose_output
@@ -76,7 +76,7 @@ class AuditResult:
     discard_reason: str = ""
 
     def annotated(self, traj: Trajectory, budget: Optional[int]) -> Trajectory:
-        turns = [Turn(out, [Observation(o.tool, o.text, o.role) for o in tr.observations],
+        turns = [Turn(out, [Observation(o.tool, o.text, o.role, o.call_index) for o in tr.observations],
                       self.reminders.get(t))
                  for t, (out, tr) in enumerate(zip(self.outputs, traj.turns), start=1)]
         meta = dict(traj.meta)
@@ -86,10 +86,30 @@ class AuditResult:
 
 def final_audit(ctx: Context, points: List[DecisionPoint], fmt: ChatFormat = DEFAULT_FORMAT,
                 counter: Counter = approx_tokens) -> AuditResult:
+    # Removing a later summary can expose an earlier premature drop. Iterate
+    # until every literal used as evidence survives the audit itself.
+    rejected = {}
+    written = _written_texts(points)
+    while True:
+        result = _audit_pass(ctx, points, fmt, counter, written, rejected)
+        for e in result.entries:
+            if e.verdict == "rejected":
+                rejected[(e.turn, id(e.op))] = e.reason
+        surviving = {}
+        for dp in points:
+            texts = []
+            if dp.turn in result.edit_turns or dp.outcome == "declined":
+                texts.append(dp.note)
+            texts.extend(o.text for o in dp.ops if o.text and (dp.turn, id(o)) not in rejected)
+            surviving[dp.turn] = texts
+        if surviving == written:
+            return result
+        written = surviving
+
+
+def _audit_pass(ctx, points, fmt, counter, written, rejected):
     by_turn = {dp.turn: dp for dp in points}
     reminders = {dp.turn: dp.trigger for dp in points if dp.trigger in ("soft", "hard")}
-    all_text = "\n".join([b.text for b in ctx.blocks] + ctx.actions)
-    written = _written_texts(points)
     rp = Replayer(ctx, fmt, counter)
     res = AuditResult([], reminders)
     for t in range(1, ctx.T + 1):
@@ -101,7 +121,7 @@ def final_audit(ctx: Context, points: List[DecisionPoint], fmt: ChatFormat = DEF
         if dp is not None:
             note = dp.note if dp.outcome in ("edited", "declined") else ""
             for op in dp.ops:
-                reason = _check_op(ctx, rp, op, t, dp.note, all_text, written)
+                reason = rejected.get((t, id(op))) or _check_op(ctx, rp, op, t, written)
                 res.entries.append(AuditEntry(t, op, "rejected" if reason else "kept", reason))
                 if not reason:
                     ops.append(op)
@@ -150,9 +170,17 @@ def _source_text(ctx: Context, rp: Replayer, ref: str) -> str:
     return text
 
 
-def _check_op(ctx: Context, rp: Replayer, op: Op, t: int, note: str, all_text: str,
+def _check_op(ctx: Context, rp: Replayer, op: Op, t: int,
               written: Dict[int, List[str]]) -> str:
-    source = all_text if op.op == "append" else _source_text(ctx, rp, op.ref)
+    if op.op == "append":
+        source = "\n".join([b.text for b in rp.state.live_blocks()]
+                           + [action.text for action in rp.state.actions()])
+    else:
+        if op.ref not in rp.addr_of or rp.addr_of[op.ref] not in rp.state.blocks:
+            return "source block is no longer live"
+        if rp.state.blocks[rp.addr_of[op.ref]].locked:
+            return "locked source"
+        source = _source_text(ctx, rp, op.ref)
     if op.text is not None:
         for item in checked_items(op.text):
             if item not in source:

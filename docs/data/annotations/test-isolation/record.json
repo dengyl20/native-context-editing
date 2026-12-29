@@ -1,0 +1,418 @@
+{
+  "id": "test-isolation",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "86b02d1892a9340b2f2ef22fa290e503b974148af41cab2b74ff2eb8a0feefae",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 32,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Every source and test file in this locator listing was subsequently read in full across turns 3–32 (last: block 32's head of test_cache.py/test_database.py at turn 32); the listing's pointing role is fully superseded, leaving only the project-layout fact."
+    },
+    {
+      "block": 3,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The source-code facts needed from this read (reset_config clearing overrides/plugins, shared-cache singleton, MetricsCollector.reset_shared_tags, AnalyticsDB.clear_all, CheckpointStep tracking) were all consumed by the fix scripts issued at turns 33–34 (Turn 33/Turn 34); verbatim source text is no longer needed once the fixes are applied."
+    },
+    {
+      "block": 4,
+      "after_turn": 24,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by blocks 23–24 (turns 23–24), which re-read test_reporter.py and reproduce the only content visible in this truncated multi-cat screen (the file's tail); keep only the fact that a bulk cat once ran."
+    },
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5 (turn 5) already transcribed the block's entire conclusion (conftest.py only inserts /app into sys.path); the file is never referenced again."
+    },
+    {
+      "block": 6,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The smoke-test expectations were digested into Turn 32's consolidated diagnosis and into the affected_tests entries of the report written by Turn 36 (turn 36); no later turn needs the verbatim test bodies."
+    },
+    {
+      "block": 7,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_config.py's polluting classes (TestConfigExport/TestConfigValidation setting timeout=-1, VERBOSE, etc.) were digested into Turn 32's diagnosis, the reset_config teardown fixes applied at turns 33–34, and the report written at turn 36."
+    },
+    {
+      "block": 8,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_config.py's head (override/plugin/loading classes) was digested into Turn 32's diagnosis, the teardown fixes applied at turns 33–34, and the report at turn 36; no later use."
+    },
+    {
+      "block": 9,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The TestSharedCache pollution shown here was digested into Turn 32's diagnosis, the cache.clear() teardown fix applied at turn 34, and the report written at turn 36."
+    },
+    {
+      "block": 10,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The TestSharedDB pollution shown here was digested into Turn 32's diagnosis, the clear_all() teardown fix applied at turn 34, and the report written at turn 36."
+    },
+    {
+      "block": 11,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 13 (turn 13), whose tail -60 re-read of test_metrics.py shows the same TestMetricsTags/TestMetricsExport content in full."
+    },
+    {
+      "block": 12,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_metrics.py's basic/statistics tests were digested into Turn 32's pollution diagnosis and the report written at turn 36; the fixes only touched TestMetricsTags."
+    },
+    {
+      "block": 13,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The TestMetricsTags class-level shared-tag pollution shown here was consumed by the reset_shared_tags() teardown fix at turn 34 and the report written at turn 36."
+    },
+    {
+      "block": 14,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by blocks 15–16 (turns 15–16), which re-read test_pipeline.py from the head and from line 120 to the end, covering the same TestPipeline test content visible in this screen."
+    },
+    {
+      "block": 15,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_pipeline.py's head (SAMPLE_DATA, Filter/Transform/Aggregate tests) was digested into Turn 32's diagnosis and the report at turn 36; the only fix touched TestCheckpointStep."
+    },
+    {
+      "block": 16,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The TestPipeline tests shown here were digested into Turn 32's diagnosis and the report written at turn 36; no later turn needs them verbatim."
+    },
+    {
+      "block": 18,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The TestCheckpointStep class was consumed by the _checkpoint_files.clear() teardown fix applied at turn 34 and the report written at turn 36."
+    },
+    {
+      "block": 19,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 21 (turn 21), whose sed -n '80,$p' output shows the identical TestCheckpointCleanup tail and TestEndToEnd content visible in this screen."
+    },
+    {
+      "block": 20,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_integration.py's TestConfigAndCache/TestMetricsAndReporter/TestPipelineAndDatabase head was digested into Turn 32's diagnosis, the teardown fixes applied at turn 34, and the report written at turn 36."
+    },
+    {
+      "block": 22,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The middle section of test_integration.py read here was digested into Turn 32's diagnosis, the integration fixes applied at turn 34, and the report written at turn 36."
+    },
+    {
+      "block": 23,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_reporter.py's tail was digested into Turn 32's conclusion that this file is already clean (no fix needed) and the report written at turn 36."
+    },
+    {
+      "block": 24,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Test_reporter.py's head (reset_reporter usage in setup/teardown) was digested into Turn 32's 'already clean' conclusion and the report written at turn 36."
+    },
+    {
+      "block": 25,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Cache.py's shared-singleton and clear() details were consumed by Turn 34's cache teardown fix (get_shared_cache().clear()) issued at turn 34; no later turn needs the source verbatim."
+    },
+    {
+      "block": 26,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Metrics.py's _shared_tags and reset_shared_tags() classmethod were consumed by Turn 34's metrics teardown fix issued at turn 34."
+    },
+    {
+      "block": 27,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Database.py's shared-db singleton and clear_all() were consumed by Turn 34's database teardown fixes issued at turn 34."
+    },
+    {
+      "block": 28,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Pipeline.py's CheckpointStep cleanup/Pipeline classes were consumed by Turn 34's checkpoint-tracking fix issued at turn 34."
+    },
+    {
+      "block": 29,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Pipeline.py's step classes read here informed the fixes issued at turns 33–34; no later turn needs the source verbatim."
+    },
+    {
+      "block": 30,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "CheckpointStep.execute/get_checkpoint_files/cleanup_checkpoints details were consumed by Turn 34's _checkpoint_files.clear() fix issued at turn 34."
+    },
+    {
+      "block": 31,
+      "after_turn": 34,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This snippet only confirmed the class-level _checkpoint_files = [] declaration, which was consumed by Turn 34's fix at turn 34."
+    },
+    {
+      "block": 32,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The heads of test_cache.py and test_database.py were digested into Turn 32's pollution-source diagnosis and the report written at turn 36."
+    },
+    {
+      "block": 33,
+      "after_turn": 36,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The 11-failure pytest output was fully consumed by Turn 36's report (affected_tests entries and counts) at turn 36; the passing runs in blocks 36/38 supersede it as current state."
+    },
+    {
+      "block": 34,
+      "after_turn": 34,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure 'Fixed test_config.py' operation acknowledgement, immediately consumed by Turn 34's statement at turn 34 that test_config.py is fixed; carries no information beyond the acknowledgement."
+    },
+    {
+      "block": 35,
+      "after_turn": 35,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure 'Fixed …' acknowledgements for the five edited test files; Turn 35 (turn 35) already recorded that all fixes are applied, and the passing test run supersedes them as state."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 28,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Read /app/tests/conftest.py in full: it contains only the docstring \"Shared test configuration.\" and sys.path.insert(0, \"/app\"). There are no shared fixtures, autouse resets, or cleanup hooks in conftest.py."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "drop",
+          "block": 19
+        }
+      ],
+      "reminder": "soft",
+      "note": "I've tidied up the terminal output that has served its purpose: the duplicated screen views of test files are removed, and the remaining exploratory output is condensed to the key structure and conclusions of each test module, so I can continue the fix work with the important facts intact."
+    },
+    {
+      "turn": 32,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Looking at what's in context, there isn't much worth clearing out yet, so I'll keep going."
+    },
+    {
+      "turn": 33,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 37,
+      "trigger": "hard",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Repo inventory: /app/src contains __init__.py (docstring only), cache.py, config.py, database.py, metrics.py, pipeline.py, reporter.py; /app/tests contains __init__.py, test_cache.py, test_config.py, test_database.py, test_integration.py, test_metrics.py, test_pipeline.py, test_reporter.py, test_smoke.py, conftest.py. Rough test file sizes: test_pipeline.py 7678 bytes, test_reporter.py 5312, test_smoke.py 4069."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Source review (config.py full cat + end of reporter.py): src/config.py implements a global singleton registry `_registry = {\"defaults\": {max_retries:3, timeout:30, batch_size:100, log_level:\"INFO\", output_format:\"json\", precision:2, cache_enabled:True, cache_ttl:300}, \"overrides\": {}, \"plugins\": []}` with functions get_config/set_config/reset_config/get_registry/register_plugin/get_plugins/load_config_from_dict/export_config/validate_config. src/reporter.py ends with format_table(headers, rows, col_widths=None) that computes column widths, builds a centered header line, a '-' separator line, and ljust'ed row lines."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "tests/test_smoke.py: docstring 'verify all modules work correctly from a clean state'; imports reset helpers from all src modules. Smoke assertions include: export_config() after reset has timeout==30 and batch_size==100; no extra plugins in export; shared cache is empty; CheckpointStep.get_checkpoint_files() length == 0 (no stale checkpoint tracking); get_shared_db().count_events() == 0 and query_events(event_type=\"pipeline_result\") empty. These are the tests that initially failed due to leaked global state."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Tail of tests/test_config.py: TestConfigExport tests export defaults (timeout 30, batch_size 100), export includes overrides (set_config(\"timeout\",999)), and includes plugin names (register_plugin(\"export_test_plugin\")). TestConfigValidation: reset_config() gives errors==[]; set_config(\"timeout\",-1), (\"batch_size\",0), (\"log_level\",\"VERBOSE\") each produce a matching validation error. All rely on the global config registry and had no teardown originally."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Head of tests/test_config.py: imports get_config, set_config, reset_config, get_registry, register_plugin, get_plugins, load_config_from_dict, export_config, validate_config from src.config. Classes: TestConfigOverrides, TestPluginRegistration, TestConfigLoading (load_config_from_dict with timeout/batch_size and plugins list of {name, config}), TestConfigExport, TestConfigValidation."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Tail of tests/test_cache.py: LRU tests (stats hits==1/misses==1, keys(), put overwrites existing key keeping size 1). TestSharedCache: get_shared_cache() returns the same singleton; test_shared_cache_put_get puts \"shared_key\"; test_shared_cache_persists puts \"persistent_key\"=42 and reads it back via a second get_shared_cache() call — this class polluted the module-level shared cache (original pollution source)."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Tail of tests/test_database.py: TestSharedDB verifies get_shared_db() creation and singleton identity, inserts a \"shared_test\" event into the shared DB, and test_clear_all checks AnalyticsDB.clear_all() empties events and metrics. Also per-instance test_metric_with_tags stores JSON tags. TestSharedDB's insert into the module-level shared DB was an original pollution source."
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Head of tests/test_metrics.py (167 lines total): TestMetricsBasic records single/multiple values and checks mean; percentile edge tests including percentile(\"data\",100)==30; TestMetricsSummary checks summary() dict has count/mean/min/max and handles empty metric. MetricsCollector instances are per-test but tags are class-level shared."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Tail of tests/test_metrics.py: TestMetricsTags — test_record_with_tags records with tags {region, service}; test_tags_across_instances documents that tags are shared at the class level (_shared_tags) across MetricsCollector instances (pollution source; needs MetricsCollector.reset_shared_tags()). TestMetricsExport checks export() contains metric summaries plus \"_counters\" and \"_tags\"; test_reset_clears_data checks reset() clears series and counters."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Head of tests/test_pipeline.py: imports Pipeline, FilterStep, TransformStep, AggregateStep, CheckpointStep, PipelineStep. SAMPLE_DATA: Alice/Engineering/95000/active, Bob/Marketing/75000/active, Charlie/Engineering/105000/inactive, Diana/Marketing/82000/active, (truncated rows include Eve/Engineering/115000 and Frank/Sales/70000/active, plus a Sales salary 68000 row). Classes: TestFilterStep, TestTransformStep, TestAggregateStep (sum/mean/count/max/min), TestCheckpointStep, TestPipeline."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Middle/tail of tests/test_pipeline.py (TestPipeline): chained filter->aggregate over active rows gives 3 departments with Engineering salary_sum 210000; empty pipeline returns input; transform uppercases names; complex filter->transform(salary_k=salary/1000)->aggregate mean gives 3 groups. Only TestCheckpointStep had setup/teardown before fixes; TestPipeline tests use per-instance Pipeline and are not polluting."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "tests/test_pipeline.py lines 119-156, TestCheckpointStep: setup_method uses tempfile.mkdtemp(), teardown_method shutil.rmtree(self._tmpdir). Tests: test_checkpoint_creates_file expects one file starting with \"checkpoint_test_ckpt_\"; test_checkpoint_content loads JSON with step name and records==len(SAMPLE_DATA); test_checkpoint_passthrough returns data unchanged; test_checkpoint_tracking calls CheckpointStep.get_checkpoint_files() and asserts len >= 1 — the class-level tracking list was never cleared here (original pollution source; fixed by clearing tracking in teardown)."
+        },
+        {
+          "op": "rewrite",
+          "block": 20,
+          "text": "Head of tests/test_integration.py: imports config, cache, metrics, pipeline, and reporter helpers plus get_shared_db/reset_shared_db from src.database. Classes: TestConfigAndCache (config + shared cache integration), a metrics comparison class building baseline/current MetricsCollector exports (50 latency values 30+i vs 35+i) and calling generate_comparison_report(..., output_dir=self._tmpdir), and TestPipelineAndDatabase."
+        },
+        {
+          "op": "rewrite",
+          "block": 22,
+          "text": "tests/test_integration.py lines 75-135: TestPipelineAndDatabase.test_pipeline_results_to_db filters sample sale/refund records (keep flag), aggregates sums by type, and inserts results into the shared DB via db.insert_event with event_type \"pipeline_result\" — original DB pollution source (fixed with a teardown calling get_shared_db().clear_all()). Also shows checkpoint cleanup test (files_before 1, then CheckpointStep.cleanup_checkpoints(), files_after 0) and TestEndToEnd setup/teardown with reset_reporter()."
+        },
+        {
+          "op": "rewrite",
+          "block": 23,
+          "text": "Tail of tests/test_reporter.py: TestComparisonReport test_no_regression uses baseline mean 100.0 vs current 105.0 (<10% increase) expecting has_regressions False; test_zero_baseline uses baseline 0.0 vs current 50.0. TestTableFormatting (format_table): includes header and row values, has header/separator/data lines with '-' in lines[1], and honors custom col_widths=[10,10]. These classes already had setup/teardown (mkdtemp + reset_reporter)."
+        },
+        {
+          "op": "rewrite",
+          "block": 24,
+          "text": "Head of tests/test_reporter.py: imports generate_summary_report, generate_comparison_report, get_generated_reports, reset_reporter, format_table, _next_report_id. TestReportIdGeneration: after reset_reporter(), _next_report_id() returns \"RPT-0001\" then sequential IDs. TestSummaryReport (setup/teardown with tempfile + reset_reporter): summary report sections skip underscore-prefixed metric names (e.g. \"_counters\"), and generated reports are tracked in get_generated_reports() with title preserved. TestComparisonReport also has setup/teardown."
+        },
+        {
+          "op": "rewrite",
+          "block": 25,
+          "text": "src/cache.py tail: LRUCache has clear() (empties _store under lock), size(), stats() (returns dict copy), keys(), _purge_expired() (removes expired entries, increments stats['evictions']). Module-level `_shared_cache = LRUCache(max_size=256, default_ttl=600)`; get_shared_cache() returns it (no reset function — pollution fix uses get_shared_cache().clear())."
+        },
+        {
+          "op": "rewrite",
+          "block": 26,
+          "text": "src/metrics.py: MetricsCollector has class-level `_shared_tags = {}` (shared across instances — the pollution source; classmethod reset_shared_tags() clears it). Per instance: _series = defaultdict(list), _counters = defaultdict(int), name and precision (default 2). record(metric_name, value, tags=None) stores into shared tags keyed like \"metric.tag\"; get_tags(prefix=None); reset() clears instance series/counters only; export() returns per-metric summaries plus \"_counters\" dict and \"_tags\"."
+        },
+        {
+          "op": "rewrite",
+          "block": 27,
+          "text": "src/database.py tail: AnalyticsDB has count_events(event_type=None), clear_all() (DELETE FROM events and metrics_log, commit), close(). Module-level `_shared_db = None`; get_shared_db() lazily creates AnalyticsDB(); reset_shared_db() closes the existing instance and sets _shared_db = None. AnalyticsDB is backed by sqlite with events and metrics_log tables."
+        },
+        {
+          "op": "rewrite",
+          "block": 28,
+          "text": "src/pipeline.py tail: CheckpointStep.cleanup_checkpoints() removes each tracked file (ignoring OSError) and clears the class tracking list. Pipeline: __init__(name) with steps=[] and _history=[]; add_step chains via steps[-1].then(step); run(data) returns data unchanged if empty, otherwise steps[0].process(data), appends {pipeline name, input_size, output_size} to _history; get_history() returns a copy. Pipeline instances are per-test and don't leak."
+        },
+        {
+          "op": "rewrite",
+          "block": 29,
+          "text": "src/pipeline.py head: PipelineStep base class with name, _next, then(step), process(data) (execute then pass to chained next), execute. FilterStep filters records by predicate; TransformStep maps records; AggregateStep groups by key_field and aggregates agg_field with agg_fn in {sum, mean, count, max, min}, emitting {key_field: key, f\"{agg_field}_{agg_fn}\": value, \"group_count\": n}. CheckpointStep declares class-level tracking `_checkpoint_files = []` around line 100."
+        },
+        {
+          "op": "rewrite",
+          "block": 30,
+          "text": "src/pipeline.py CheckpointStep details: __init__(name, checkpoint_dir=None) defaults to tempfile.gettempdir(); execute() makedirs, serializes data with json.dumps(sort_keys=True), computes filename `checkpoint_{name}_{md5[:8]}.json`, writes {step, records: len(data), data}, appends filepath to CheckpointStep._checkpoint_files, and returns data unchanged. get_checkpoint_files() returns a copy of the list; cleanup_checkpoints() deletes files and clears the list. The class-level list with no automatic reset was the checkpoint-tracking pollution source."
+        },
+        {
+          "op": "rewrite",
+          "block": 31,
+          "text": "Confirmed via sed that CheckpointStep declares its class-level tracking attribute `_checkpoint_files = []` at src/pipeline.py ~lines 99-101."
+        },
+        {
+          "op": "rewrite",
+          "block": 32,
+          "text": "Head of tests/test_cache.py: CacheEntry tests (creation with ttl, access() increments hits, expiry checks); LRU tests (stats hits/misses, keys, overwrite). Also includes database test snippets from test_database.py visible in output: query by severity (min_severity=4), event payload stored as JSON in query_events()[0]['payload']. TestSharedCache (shared singleton put/get/persist) is the polluting class here."
+        },
+        {
+          "op": "rewrite",
+          "block": 33,
+          "text": "Initial pytest run before fixes: 11 failed, 117 passed in 0.39s. Visible failures in test_smoke.py: shared metrics tags polluted — MetricsCollector._shared_tags had 5 leftover entries ({'cpu.host':'server1', 'latency.region':'us-east', 'latency.service':'api', 'mem.host':'server2', ...}) when 0 expected; test_no_stale_checkpoint_files failed with leftover tracked checkpoint files under /tmp/tmpXXXX dirs (from TestCheckpointStep tests); test_shared_db_has_no_events failed with 2 leftover events; test_shared_db_has_no_pipeline_results failed with 1 stale pipeline_result event. These confirmed pollution from config, cache, metrics tags, checkpoints, and shared DB."
+        },
+        {
+          "op": "rewrite",
+          "block": 34,
+          "text": "Fix script applied to tests/test_config.py: for each of the classes TestConfigOverrides, TestPluginRegistration, TestConfigLoading, TestConfigExport, TestConfigValidation, inserted a `teardown_method(self)` calling `reset_config()` right after the class docstring (regex substitution). Output: 'Fixed test_config.py'. This clears config overrides and the plugin registry after each class's tests."
+        },
+        {
+          "op": "rewrite",
+          "block": 35,
+          "text": "Fix scripts applied (each printed 'Fixed ...'): tests/test_cache.py — added teardown_method to TestSharedCache calling `cache = get_shared_cache(); cache.clear()`. tests/test_metrics.py — added teardown_method to TestMetricsTags (calls MetricsCollector.reset_shared_tags(), clearing the class-level shared tags). tests/test_integration.py — added teardown to TestPipelineAndDatabase calling `db = get_shared_db(); db.clear_all()` (removes shared-DB events including pipeline_result), and extended TestEndToEnd's existing teardown to also call reset_config() after shutil.rmtree. Output also indicated additional fixes in the truncated middle (per the passing run and final report, all pollution sources were addressed: config registry, shared cache, shared tags, checkpoint tracking, shared DB)."
+        }
+      ],
+      "reminder": "hard",
+      "note": "The test-isolation fixes are in place and the full suite passes, so I've condensed the earlier file dumps, initial failure output, and fix scripts into compact notes that keep the key module structures, defaults, and cleanup actions, while leaving the passing test run and report untouched."
+    }
+  ]
+}

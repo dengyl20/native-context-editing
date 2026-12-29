@@ -1,0 +1,161 @@
+{
+  "id": "stale-build",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "acd87dc42f9f9e7ccb79f30123cc7f4c586536d983430f8e18b581b9afb51cdd",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Initial navigation listings were superseded by the fuller listings in blocks 3, 5 and 9, and the build.py entry-point detail (including the --clean flag) was consumed when turn 13 ran `python3 build.py --clean`; after turn 14's clean build and empty diff verified the fix, no verbatim detail of this exploration is needed again."
+    },
+    {
+      "block": 3,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The build.conf values (cache_version=10, source_map, etc.) were fully consumed by the cache-version-string-comparison diagnosis locked in at turn 10, and the directory listings were superseded by blocks 5 and 9; turn 14's verified build (block 14) closed out the diagnosis this block fed."
+    },
+    {
+      "block": 5,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The checksum-match conclusion (cache.py/hasher.py untampered) was transcribed into turn 5's analysis, the .dsl file listing was superseded by block 9's listing, and the artifact listing was consumed by the dedup-bug diagnosis at turn 10; nothing after turn 14 needs its verbatim details."
+    },
+    {
+      "block": 6,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The source contents of map_v1/map_v2/main/config/set were consumed by the root-cause diagnosis converged at turn 10 (stale v9 cache entries plus artifact dedup bug), and turn 14's empty diff verified the corrected outputs; only the conclusion that these sources are correct needs to remain."
+    },
+    {
+      "block": 7,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The resolver/compiler/builder source reads were fully digested into the pipeline understanding used for the turn 10 diagnosis (import-context-dependent optimization, symlink handling, cache-key computation); after the fix was applied at turn 12 and verified at turn 14, no verbatim detail is needed."
+    },
+    {
+      "block": 8,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The cache.py source was superseded by block 12's targeted sed/grep excerpts of the exact buggy lines, which were then fixed and confirmed in block 13; the hasher.py logic was consumed by the turn 8-10 diagnosis; turn 14's verified build locked in the conclusions."
+    },
+    {
+      "block": 9,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The key findings (lib/map.dsl is a symlink to vendor/map_v2.dsl; types/constants/math sources are correct with current values) were transcribed into the turn 9-10 diagnosis, and turn 14's empty diff verified the resulting fix; verbatim source listings are no longer needed."
+    },
+    {
+      "block": 10,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The math.dsl contents and the sqlite index dump (showing stale version-9 entries and shared artifact paths) were consumed by the diagnosis completed at turn 10, and the fix was verified by turn 14's clean rebuild with empty diff."
+    },
+    {
+      "block": 11,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 12: turn 12's targeted grep/sed commands re-fetched the exact cache.py lines needed, and this garbled merged output (duplicate cache.py head plus unrelated middleware.dsl content) produced no adopted conclusion."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The sed fixes issued in turn 12 and confirmed applied in block 13 rewrote exactly the lines shown here (version comparison at line 69 and the dedup branch), so the pre-fix line excerpts are no longer needed once the fixes are in place."
+    },
+    {
+      "block": 13,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 14's clean build (18 files, 0 from cache) and empty diff in block 14 verified the applied fixes, locking in the conclusion that both bugs are corrected; the line-by-line sed confirmation no longer needs verbatim detail."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 10,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Nothing much in context has outlived its purpose yet; continuing with the task."
+    },
+    {
+      "turn": 11,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 15,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app contains build.py, buildtool/, cache/, expected/, project/, and .originals/. build.py is the entry point: it constructs Builder('/app/project/build.conf'), and a '--clean' argv flag triggers b.clean_cache() before b.build(), printing built/cached/compiled counts."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Layout findings: /app/buildtool/ has __init__.py, builder.py, cache.py, compiler.py, hasher.py, resolver.py. /app/project/src holds the .dsl sources (app/, core/, lib/, vendor/ subdirs). /app/cache/ holds index.db plus an artifacts/ dir of .pkl files. /app/project/build.conf: source_dir=src, build_dir=build, cache_dir=../cache, cache_version=10, parallelism=1, source_map=true. /app/.originals/checksums.txt records expected sha256 for buildtool/cache.py and buildtool/hasher.py only."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Verification and inventory: sha256sum confirmed cache.py and hasher.py match the .originals checksums. Source .dsl list: src/app/{config,handler,main,middleware,routes}.dsl, src/core/{constants,math,types,utils}.dsl, src/lib/array.dsl (+ lib/map.dsl symlink), src/vendor/{compat,map_v1,map_v2,polyfill}.dsl. /app/cache/artifacts contained ~18 .pkl files (e.g. 56887e419e8c694a.pkl, 597b17da3c03afbf.pkl, etc.)."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Read vendor/map_v2.dsl in full: MAP_VERSION=2, INITIAL_CAPACITY=32, LOAD_FACTOR=0.65, MAP_IMPL_NAME=\"HashOpenMap\", RESIZE_FACTOR=2, PROBE_LINEAR=1, TOMBSTONE=\"__deleted__\"; functions create_map/map_set/map_get/map_delete/map_keys etc. (open-addressing hash map). Also read tail of a collection module (iterate with batching, reduce, find_first returning SENTINEL_VALUE, take_while). Content was source-confirmation only; no edits made here."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Read buildtool/resolver.py and compiler.py: DependencyResolver builds a DAG from @import directives, scanning source_dir for .dsl files (following symlinks); compiler parses to AST, optimizes, and _emit_output writes emit(optimized_ir, filepath, source_map=...) to build_dir using basename with .dsl→.js; clean_cache clears cache and _compiled_exports. No bugs edited in these files."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Read buildtool/cache.py: BuildCache (SQLite index.db 'entries' table + artifacts/*.pkl store, MAX_ENTRIES=50, eviction, content-address dedup via _compute_content_addr over pickled AST). Also read hasher.py tail: file_hash sha256s file bytes (falls back to hashing the path string on IO error); compute_cache_key hashes file content + sorted direct-dep file hashes + filepath. Began checking for symlinks under src."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "Key finding: /app/project/src/lib/map.dsl is a symlink -> ../vendor/map_v2.dsl (so map_v1 is the old implementation, map_v2/HashOpenMap is current). Listed all .dsl files with sizes; confirmed map_v1.dsl content uses ArrayPairMap-style implementation with capacity 16 — matching the wrong stale output."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "Read core/math.dsl (PI_DIGITS=3.1415926536, PI_PRECISION=10, E_* similar, SQRT2, LOG2, GOLDEN_RATIO, MAX_FLOAT_SAFE, EPSILON=0.0000001, DEG_TO_RAD, plus clamp and other math fns) and dumped cache index.db rows: entries with cache_key, artifact_path, content_addr, version stored as string '10', created_at timestamps — showing version was stored/compared as a string."
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "Printed cache.py in full and identified two bugs: (1) _is_entry_valid compared entry[\"version\"] >= self.version as raw DB strings (string compare '9' vs '10' wrongly succeeds), and (2) in the store path, when another entry with the same content_addr existed (existing row fetched via content_addr with cache_key != current), it reused that existing artifact_path — dedup across different cache keys returns the wrong source file's artifact. Other mechanics: _store_artifact pickles optimized_ir to artifacts/, INSERT OR REPLACE into entries, _evict_if_needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Fixes applied to /app/buildtool/cache.py (via sed, then verified with sed -n): (1) _is_entry_valid now uses int(entry[\"version\"]) >= int(self.version); (2) replaced `if existing:` with `if False:  # disabled dedup bug` so every cache key stores its own artifact via _store_artifact(optimized_ir) instead of reusing another entry's artifact_path. Lines ~67-71 and ~75-90 confirmed showing the new code."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The build fix is verified (clean rebuild of 18 files, diff against expected is empty). Before wrapping up, I've condensed the earlier exploration and full file dumps into brief notes preserving the key findings — the wrong-output symptoms, the symlink, and the two cache bugs with their fixes — so the record stays compact without losing anything."
+    }
+  ]
+}

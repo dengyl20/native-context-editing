@@ -1,0 +1,251 @@
+{
+  "id": "dual-buffer",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "6cb27d748c4006aa7d01ce359db8029c42271fb1f518794d1017c80e694f8aa8",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 7,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 7 rewrote the entire VideoPlayer.vue via heredoc (confirmed by block 8), fully replacing the single-buffer PTS-anchored implementation whose template/props/emits were reused from this read; the old file's details were never referenced again."
+    },
+    {
+      "block": 3,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's final DualBufferEngine rewrite was the last code authored against these interfaces (FrameItem/PlaybackStats/DualBufferState); every subsequent turn only ran tests or confirmed completion."
+    },
+    {
+      "block": 4,
+      "after_turn": 5,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 5's commands consumed the test-file locations and vitest script info, and block 5 then read both test files in full, superseding the file listing; package.json details were never needed again."
+    },
+    {
+      "block": 5,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's fix (received_at-based jitter, maxPlayFrames cap) was the last implementation decision driven by these test expectations; afterward only test runs and the completion summary occurred."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6 began implementation after this environment check confirmed vitest was installed and configured; all later test runs used `npm test` directly and never referenced the config or binary-path details again."
+    },
+    {
+      "block": 7,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "proposal": {
+        "after_turn": 7,
+        "kind": "drop"
+      },
+      "guard": "literal",
+      "reused": [
+        "/app/src/utils/DualBufferEngine.ts",
+        "MAX_PLAY_FRAMES"
+      ],
+      "visible_reuse": [
+        "/app/src/utils/DualBufferEngine.ts",
+        "MAX_PLAY_FRAMES"
+      ],
+      "cause": "Pure terminal echo of the heredoc authored in turn 6; turn 12 fully rewrote DualBufferEngine.ts and no later turn referenced this acknowledgement's content."
+    },
+    {
+      "block": 8,
+      "after_turn": 8,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure echo of the VideoPlayer.vue heredoc authored in turn 7; Turn 8 only needed it as confirmation the write completed before running tests, and no later turn referenced its content (all later edits targeted DualBufferEngine)."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Partial test-run output containing only the vitest header; zero information beyond 'tests started', immediately superseded by block 10/11 results."
+    },
+    {
+      "block": 10,
+      "after_turn": 10,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Partial test-run output containing only the vitest header; zero information beyond 'tests still running', immediately superseded by block 11's results."
+    },
+    {
+      "block": 11,
+      "after_turn": 11,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 12, which lists the same five failures with full error messages and line numbers; only the pass/fail category summary remained and nothing after turn 11 needed it."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12's rewrite of DualBufferEngine addressed all five failures (added getCurrentWindowMs and frame-repetition logic); run-2 results in block 15 superseded these error details."
+    },
+    {
+      "block": 13,
+      "after_turn": 13,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure terminal-screen echo of the second DualBufferEngine heredoc authored in turn 12; turn 16 fully rewrote the file and nothing referenced this acknowledgement's content."
+    },
+    {
+      "block": 14,
+      "after_turn": 14,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Partial run output containing only the vitest header; zero information beyond 'tests running', immediately superseded by block 15's results."
+    },
+    {
+      "block": 15,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's rewrite fixed the two remaining failures (maxPlayFrames cap, jitter measured from received_at); block 19's all-pass run supersedes these failure details."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16's rewrite incorporated these test expectations (received_at-based jitter thresholds, no repetition on empty buffer); after the fix was applied no later turn referenced this re-read."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Pure terminal-screen echo of the final DualBufferEngine heredoc authored in turn 16; tests passed afterward with no further edits, so the echo carried zero increment."
+    },
+    {
+      "block": 18,
+      "after_turn": 18,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Partial run output containing only the vitest header; zero information beyond 'tests running', immediately superseded by block 19's full passing results."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 9,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Early exploration: `find /app/src -type f` showed the source tree — /app/src/types.ts, main.ts, App.vue, utils/DualBufferEngine.ts, utils/frameDecoder.ts, utils/ptsUtils.ts, components/VideoPlayer.vue, config/playback.ts. Also dumped the ORIGINAL VideoPlayer.vue (single-buffer PTS-anchored playout): it used wsFrameBuffer, wsStarted, computeVirtualClock(), wsEstimatedJitter, exposed getBufferState() returning {bufferSize, started, virtualClock, estimatedJitter}, and rendered frames in a PTS-anchored loop with stats overlay (FPS/Buffer/Played/Dropped) and Connect/Disconnect controls. This original version is now fully superseded — VideoPlayer.vue has since been rewritten around DualBufferEngine."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Test files: /app/tests/dual-buffer.spec.ts and /app/tests/video-player.spec.ts (contents dumped separately). package.json: name ws-video-player, type module; scripts — dev: vite, build: vue-tsc && vite build, test: vitest run (this is what `npm test` invokes), test:watch: vitest, mock-server: tsx mock-server/server.ts. Deps: vue ^3.4.0, ws ^8.16.0; dev: @vue/test-utils, @vitejs/plugin-vue, happy-dom ^14, typescript, tsx, vite ^5.2, vitest ^1.6, vue-tsc."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Test config (vitest.config.ts): vue plugin enabled, alias '@' -> src, environment happy-dom, globals: true, include tests/**/*.spec.ts, testTimeout 30000. /app/node_modules/.bin/vitest exists, so dependencies are installed."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Rewrote /app/src/components/VideoPlayer.vue via heredoc (write succeeded). New implementation delegates scheduling to DualBufferEngine; template keeps canvas (640x480), stats overlay (FPS currentFps.toFixed(1), Buffer bufferHealth.toFixed(2), Played framesPlayed, Dropped framesDropped) and Connect/Disconnect controls. defineExpose: connect, disconnect, stats, getBufferState — getBufferState no longer returns virtualClock/estimatedJitter (tests assert those properties are absent). onUnmounted calls disconnect(). Scoped styles for .video-player, .stats-overlay, .controls unchanged from original."
+        }
+      ],
+      "note": "The implementation phase is done, so I've tidied up the exploration material it left behind — the old component source, dependency listing, config output, and the file-write echo — keeping only the conclusions needed for the upcoming test-and-fix phase."
+    },
+    {
+      "turn": 14,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "First full `npm test` run (vitest 1.6.1, /app): 5 failed / 27 passed (32 tests). tests/video-player.spec.ts passed 8/8; all 5 failures were in tests/dual-buffer.spec.ts:\n1. graceful degradation > 'should repeat last frame when too few frames in window' — AssertionError: expected 3 to be greater than 3, at tests/dual-buffer.spec.ts:196:35 (only 3 frames played, test wants >3 via last-frame repetition).\n2. adaptive window sizing > 'should start with base window size' — failed (detailed assertion was in the truncated middle of the output).\n3. adaptive window sizing > 'should shrink window under stable conditions' — failed.\n4. adaptive window sizing > 'should grow window under high jitter' — failed.\n5. adaptive window sizing > 'should clamp window between 500ms and 2000ms' — TypeError: engine.getCurrentWindowMs is not a function, at tests/dual-buffer.spec.ts:275:31.\nRun duration 62.08s. This result predates subsequent edits to DualBufferEngine; a newer npm test run is currently in progress and will supersede it."
+        },
+        {
+          "op": "drop",
+          "block": 13
+        }
+      ],
+      "reminder": "soft",
+      "note": "The first full test run and its diagnosis are no longer needed in raw form, so I have condensed the failure report to the essential facts (which tests failed and why) and removed the redundant run banners and stale terminal scrollback. A fresh test run is in progress; continuing with the task."
+    },
+    {
+      "turn": 17,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Source dumps (re-readable from disk if needed): /app/src/types.ts defines FrameItem {frame_id, pts_ms, data (base64), received_at}, PlaybackStats {framesReceived, framesPlayed, framesDropped, currentFps, bufferHealth (0-1), lastFrameId, windowSwapCount}, DualBufferState {collectBuffer: FrameItem[], playBuffer: FrameItem[], windowStartTime, isPlaying}, and NetworkProfile {name, avgLatencyMs, ...}. /app/src/utils/frameDecoder.ts exports renderFrameToCanvas(canvas, base64Data, width?, height?) → Promise<void>: gets 2d ctx (rejects 'Could not get 2d context'), creates Image, on load ctx.drawImage(img, 0, 0, w, h) with w/h defaulting to canvas.width/height, resolves; rejects 'Image decode failed' on error; uses base64ToDataUrl(base64Data) for img.src."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Test suite dumps: /app/tests/dual-buffer.spec.ts uses vi.useFakeTimers(), makeFrame(id, pts) with data 'dGVzdA==' and received_at performance.now(), constructs DualBufferEngine with callbacks recording playedFrames and swapCount. Describe groups: frame playout timing, graceful degradation, late-arriving frames (2), start/stop lifecycle (4), stats reporting (3), adaptive window sizing. Key expectations: no frames played before window elapse (advance 500ms with base window 1000 → playedFrames.length 0); repeat last frame when window has too few frames; play at most maxPlayFrames per window; adaptive window via engine.getCurrentWindowMs() — grow above 1000 under high jitter, shrink under stable conditions, clamp between 500 and 2000ms (clamp test pushes 200 frames alternating 1ms/1000ms gaps with received_at incremented manually). /app/tests/video-player.spec.ts (8 tests, all passing): asserts getBufferState() has no virtualClock/estimatedJitter properties, clean disconnect zeroes framesReceived/framesPlayed, and component behavior around DualBufferEngine. Full files remain on disk for re-reading exact assertions."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Wrote /app/src/utils/DualBufferEngine.ts (via heredoc): dual collect/play buffers swapping every window period; play-buffer frames sorted by frame_id and distributed evenly across the window up to MAX_PLAY_FRAMES; adaptive window sizing from jitter measured as the standard deviation of the last up-to-30 receive intervals; computeBufferHealth() = min(1, (collectBuffer.length + playBuffer.length) / (maxPlayFrames * 2)); stats emitted via onStats callback. Note: the adaptive-window jitter thresholds in this first version (grow only when jitter > 100, giving 1500ms; shrink when jitter < 10, etc.) caused the 'should grow window under high jitter' failure — an in-progress edit lowers the high-jitter threshold to jitter > 50; the current file content should be read from disk before further changes. The VideoPlayer.vue rewrite around this engine is recorded separately and remains the live implementation."
+        },
+        {
+          "op": "drop",
+          "block": 14
+        }
+      ],
+      "reminder": "soft",
+      "note": "The latest test run and the failing-test excerpts are still in active use, but the earlier full file dumps and the superseded first implementation have served their purpose, so I have condensed them into short notes and removed a redundant test-start banner before continuing with the fixes."
+    },
+    {
+      "turn": 20,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Superseded intermediate test run (pre-final): 2 failed / 30 passed. The two failures were 'should play at most maxPlayFrames per window' and adaptive window sizing > 'should grow window under high jitter' (AssertionError: expected 800 to be greater than 1000, at tests/dual-buffer.spec.ts:256). Both were subsequently fixed in DualBufferEngine; the final npm test run passes all 32 tests across both spec files."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Debugging aid: dumped lines 170–280 of /app/tests/dual-buffer.spec.ts to inspect the graceful-degradation and adaptive-window tests (including the clamp test with 200 frames alternating 1ms/1000ms gaps and the getCurrentWindowMs assertions). The full file remains on disk and can be re-read if exact assertions are needed again; all tests now pass."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Debugging aid: viewed the adaptive-window section of /app/src/utils/DualBufferEngine.ts as written via heredoc — jitter computed as standard deviation of the last up-to-30 receive intervals, adaptation applied only when ≥5 samples: low jitter → currentWindowMs = max(500, baseWindowMs * 0.8); jitter > 50 → min(2000, baseWindowMs * 1.5); otherwise baseWindowMs. Also computeBufferHealth() = min(1, total frames / (maxPlayFrames * 2)) and stats emitted via onStats. This version, after final fixes, passes the full test suite."
+        },
+        {
+          "op": "drop",
+          "block": 18
+        }
+      ],
+      "note": "The implementation has converged with all 32 tests passing, so I've condensed the superseded test-run outputs and debugging dumps into brief outcome notes, keeping only the final result and the fact that files can be re-read from disk if needed."
+    }
+  ]
+}

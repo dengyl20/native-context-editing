@@ -1,0 +1,204 @@
+{
+  "id": "pipeline-recovery",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "44f83a7e0a5a4ad3cf1f067ed08857415f60888f40729bd6e54a5a62a165b8f6",
+  "budget": 65536,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The final script created via block 17 (Turn 16's rewrite, run successfully at turn 17) enumerates /app/pipeline directly from disk and its verified outputs lock in the full file inventory, so the verbatim find listing — last consulted during the turn-13/15 debugging — is no longer needed after turn 17."
+    },
+    {
+      "block": 3,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The final script re-reads state.json/stage_config.json/stage_graph.json itself, and the crash stage, stage list, parallel/barrier rules, and dependency graph are all locked into the verified output files (blocks 17–19), so the verbatim config dumps are no longer needed after turn 17."
+    },
+    {
+      "block": 4,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The module dependencies and source_changed flags were transcribed into Turn 4/Turn 6's analyses and recomputed into the final script and its verified dependency_graph output (block 19), so the verbatim module JSON dump is no longer needed after turn 17."
+    },
+    {
+      "block": 5,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The checkpoint corruption/checksum-mismatch/missing facts were digested into Turn 6's analysis and recomputed by the final script's corrected run (block 17: corrupted=2, checksum_mismatch=1, missing=2), so the verbatim checkpoint dump is no longer needed after turn 17."
+    },
+    {
+      "block": 6,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The artifact sizes/hashes and build log were digested into Turn 6's analysis and recomputed into the final artifact inventory and build_log_analysis verified in blocks 17–19, so the verbatim listing is no longer needed after turn 17."
+    },
+    {
+      "block": 7,
+      "after_turn": 7,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 7 (turn 7) diagnosed this 'No such file or directory' error and abandoned the broken heredoc approach; the bare failure acknowledgement (plus a trivial mkdir success) has no further use."
+    },
+    {
+      "block": 8,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Block 9 confirmed that no file was created, so this empty command output carries zero information increment."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 9 (turn 9) digested this no-hit result ('cannot access /app/recover_pipeline.py') and switched to the python3 -c approach; nothing after turn 9 needs it."
+    },
+    {
+      "block": 10,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The partial script written here was overwritten and superseded in full by block 12's complete 380-line script (turn 12); only the fact that the python3 -c file-writing approach works retains navigational value."
+    },
+    {
+      "block": 11,
+      "after_turn": 12,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Bare 'part1 done / part2 done' acknowledgements of an incremental writing approach that Turn 11 abandoned and that block 12's writer.py superseded entirely by writing the complete script."
+    },
+    {
+      "block": 12,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The v1 script was superseded in full by block 17's rewritten v2 script, which fixed the missing-checkpoint counting and barrier-wave bugs and ran successfully at turn 17."
+    },
+    {
+      "block": 13,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The v1 run output (with the missing=0 bug) was superseded by block 17's corrected run output (missing=2); only the bug-history trace retains navigational value."
+    },
+    {
+      "block": 14,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The v1 stage_status dump was superseded by block 17's corrected run and the final pipeline_report.json contents verified in block 19."
+    },
+    {
+      "block": 15,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The v1 statistics/recovery-plan/inventory summaries were superseded by block 17's corrected run and the final verified outputs shown in blocks 18–19."
+    },
+    {
+      "block": 16,
+      "after_turn": 17,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The v1 wave plan (with the package wave incorrectly parallel=True) was superseded by block 17's corrected run and block 18's verified wave listing showing parallel=False."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 7,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 17,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Looking at what's in context, there isn't much worth clearing out yet, so I'll keep going."
+    },
+    {
+      "turn": 18,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial inventory (`find /app/pipeline/ -type f | sort`): 8 module definitions at modules/{mod_core,mod_crypto,mod_db,mod_io,mod_net,mod_parser,mod_plugin,mod_ui}.json; stages/stage_config.json and stages/stage_graph.json; state.json and setup_artifacts.py at the pipeline root. Artifacts are per-module artifacts/<module>/<stage>.out files (not every module has every stage). Checkpoints are checkpoints/<module>.<stage>.ckpt files; the visible tail of the listing includes mod_plugin.{preprocess,compile,assemble}.ckpt and mod_ui.{compile,preprocess}.ckpt, among others (listing was truncated). Full listing is reproducible from disk."
+        },
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "state.json: pipeline_version 3.1.0, last_successful_build 2025-06-14T18:00:00, last_attempted_build 2025-06-15T10:00:00, build_status \"crashed\", crash_stage \"link\", crash_module \"mod_net\", crash_reason \"SIGKILL (OOM)\", modules = [mod_core, mod_net, mod_crypto, mod_io, mod_parser, mod_ui, mod_db, mod_plugin] (module_count 8), stages = [preprocess, compile, assemble, link, test, package], workers 4. stage_graph.json: linear chain preprocess→compile→assemble→link→test→package; only link has depends_on_module_deps=true; package has barrier=true. stage_config.json was also read (its body was truncated in the output but is re-read from disk by the script)."
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Module JSONs under /app/pipeline/modules/: each contains name, version, source_sha256, dependencies, stages_required (all six stages for the visible ones), and source_changed_since_last_build. Visible examples: mod_core v1.2.0, dependencies [], unchanged; mod_ui v2.0.1, dependencies [mod_parser, mod_io], source_changed_since_last_build=true. The remaining modules' entries were truncated in the dump but are read directly from disk by the recovery script, so the verbatim text is not needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Dump of all checkpoints/*.ckpt: every checkpoint JSON has fields module, stage, status, timestamp, artifact_path, artifact_sha256, input_sha256, duration_sec, dependencies_met. Visible examples are status \"completed\" with dependencies_met true (e.g. mod_core.assemble at 2025-06-15T10:00:15, mod_ui.preprocess at 2025-06-15T10:01:15). The full per-checkpoint data remains on disk under /app/pipeline/checkpoints/ and is re-read by the script; the verbatim dump is no longer needed."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Artifact listing (`find /app/pipeline/artifacts/ -type f -exec ls -la`) plus the pipeline build log. Per-module .out artifacts are roughly 1.0–1.4 KB, dated Mar 21 18:29 (e.g. mod_core/compile.out 1063 B, mod_db/preprocess.out 1189 B, mod_ui/preprocess.out 1196 B, mod_db/compile.out 1278 B); there are also orphaned files such as artifacts/orphaned/mod_legacy_assemble.out (1275 B). Build log (workers 1001–1004, 2025-06-15): assemble mod_core and mod_net completed, link mod_crypto waited on dependencies, then at 10:20:27 signal-9 OOM killed assemble mod_io and link mod_core/mod_net/mod_crypto; log ends with \"PIPELINE CRASH: OOM killer terminated workers at 2025-06-15T10:20:27\"."
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "rewrite",
+          "block": 12,
+          "text": "First full script-writing step: /tmp/writer.py embedded a Python script (via base64/heredoc) and wrote /app/recover_pipeline.py, 380 lines. This v1 script ran but contained two bugs — it under-counted missing checkpoints and did not respect the package stage's barrier flag — and was subsequently overwritten by the corrected v2 script written via /tmp/writer2.py, which is the current /app/recover_pipeline.py. The v1 script text itself is obsolete."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "v1 (buggy) run of /app/recover_pipeline.py reported: modules needing rebuild [mod_crypto, mod_db, mod_io, mod_net, mod_plugin, mod_ui]; checkpoint analysis {total 22, valid 19, corrupted 2, checksum_mismatch 1, missing 0}; artifact summary {VALID 14, STALE 4, CORRUPTED 4, MISSING 2, ORPHANED 3}; total rebuild steps 37; 6 waves. The checkpoint total and missing count were wrong (missing checkpoints were not being counted) and are superseded by the corrected v2 results: total 24, valid 19, corrupted 2, checksum_mismatch 1, missing 2."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "v1 (pre-fix) inspection of /app/output/pipeline_report.json: checkpoint_analysis {total 22, valid 19, corrupted 2, checksum_mismatch 1, missing 0} — the incorrect counts. stage_status per module: mod_core preprocess/compile/assemble all valid; mod_net assemble corrupted (preprocess/compile valid); mod_parser preprocess/compile/assemble valid; mod_ui all three stale; mod_db compile corrupted (preprocess/assemble valid); mod_plugin preprocess corrupted (compile/assemble valid); link/test/package pending for all shown modules. Superseded by the v2 rerun, which fixed only the checkpoint counts."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "v1 (pre-fix) inspection of the three outputs: statistics {artifacts_valid 14, artifacts_stale 4, artifacts_corrupted 4, artifacts_missing 2, artifacts_orphaned 3, total_rebuild_steps 37, estimated_parallel_waves 6}; recovery_plan total_steps 37, 6 waves — v1 showed wave 6 as parallel=True because the package barrier flag was not yet respected; cleanup.remove_corrupted = [artifacts/mod_crypto/assemble.out, artifacts/mod_db/compile.out, artifacts/mod_net/assemble.out, artifacts/mod_plugin/preprocess.out]; cleanup.remove_orphaned = the 3 artifacts/orphaned/mod_legacy_*.out files; artifact_inventory total 27 with the same summary counts. All of this is superseded by the v2 results, where wave 6 is parallel=False and the rest matches."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "v1 (pre-fix) wave listing from /app/output/recovery_plan.json. Wave 1 (7 steps): mod_core.link (not_started), mod_net.assemble (checksum_mismatch), mod_crypto.assemble (corrupted_artifact), mod_io.preprocess (stale_source), mod_ui.preprocess (stale_source), mod_db.compile (corrupted_checkpoint), mod_plugin.preprocess (corrupted_checkpoint). Middle waves cover the remaining compile/assemble/link/test steps with reasons stale_source / dependency_changed / not_started. Wave 6 (8 steps): package for mod_core, mod_net, mod_crypto (not_started), mod_io (stale_source), mod_parser, mod_ui, mod_db (dependency_changed), mod_plugin (not_started). The v2 plan keeps the same step assignments; the only correction is that wave 6 is now parallel=False due to the package barrier. Full plan remains in /app/output/recovery_plan.json on disk."
+        }
+      ],
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    }
+  ]
+}

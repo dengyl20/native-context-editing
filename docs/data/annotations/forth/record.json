@@ -1,0 +1,141 @@
+{
+  "id": "forth",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "9139b6d37d184b3c1effda886279b017d46fc56937e7513dc06c240ca6346220",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 3,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4 (Turn 4) abandoned this 3671-byte draft entirely and rewrote /app/forth.c from scratch (echoed in block 5), superseding the verbatim source; only the fact that a first oversized draft failed to compile remains relevant."
+    },
+    {
+      "block": 4,
+      "after_turn": 4,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 4's Turn 4 diagnosed both compile errors ('*B++' lvalue, undeclared 'i') and the missing binary, then replaced the file wholesale; the error details and the repeated 'No such file or directory' failures are fully consumed."
+    },
+    {
+      "block": 5,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's Turn 6 diagnosed the broken P0 save/restore in this 2345-byte version and rewrote forth.c completely (echoed in block 7); this draft's verbatim source is superseded in full by block 7."
+    },
+    {
+      "block": 6,
+      "after_turn": 6,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 6's Turn 6 extracted the diagnosis (word calls broken, loops repeating) from these failing outputs and rewrote the interpreter; block 8 later reproduced the identical failures for the next version, so these verbatim outputs are no longer needed."
+    },
+    {
+      "block": 7,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12's Turn 12 root-caused the gt() buffer-to-stdin fallthrough bug and rewrote forth.c (block 12→13); this 2389-byte draft's verbatim source, which served as the debugging baseline and basis for /tmp/dbg.c, is superseded in full by block 13."
+    },
+    {
+      "block": 8,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12's Turn 12 identified the underlying token-merge bug and rewrote forth.c, which block 14 (turn 14) confirms passes all 8 tests; these failing outputs of the buggy version are consumed and no later turn needs them."
+    },
+    {
+      "block": 9,
+      "after_turn": 10,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 10 (turn 10), whose finer-grained probes isolated the failure to multi-token word bodies; these initial probe results only retain 'I once narrowed the bug to word-call execution'."
+    },
+    {
+      "block": 10,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12's Turn 12 used these probe findings (word-body execution merges tokens with stdin) to locate the gt() fallthrough root cause and rewrote forth.c; the diagnostic details are consumed by the fix."
+    },
+    {
+      "block": 11,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 12's instrumented trace (turn 12), which pinpointed the token=[*.] merge directly; turn 12's Turn 12 then root-caused and rewrote the interpreter, so these inconclusive probes are no longer needed."
+    },
+    {
+      "block": 12,
+      "after_turn": 12,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 12's Turn 12 used this debug trace (token=[*.], UNKNOWN) to identify the gt() buffer fallthrough bug and rewrote forth.c; the fix is verified by block 14 at turn 14, so the trace's details are fully consumed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 13,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "First draft of /app/forth.c (3671 bytes, heredoc ENDOFFILE): failed to compile with gcc -O2 -w — two errors: gt(): 'lvalue required as increment operand' at the `*B?*B++:getchar()` expression, and 'i' undeclared in run()'s DO loop (`for(i=start;i<limit;i++)`). No binary was produced; this version is fully superseded."
+        },
+        {
+          "op": "drop",
+          "block": 4
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Second version of /app/forth.c (2345 bytes, using #define P/Q stack macros): compiled cleanly with `gcc -O2 -o forth /app/forth.c -w`. Superseded — its gt() had a token-merge bug at the end of a run-string; the current working version is the 2407-byte one."
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Test results with the pre-fix binary: test_arithmetic → '30 10 14 2' (OK); test_stack → '1 3 2 20 5 6 7 8 7' (OK); test_words → NO output; test_conditionals → NO output; test_loops → the '720 / 5050 / 10' triple printed 11 times, then '2 3 4' (wrong — should appear once each); test_emit → 'Hello' then '*****' (OK); test_fizzbuzz → correct 1–20 sequence with F/B/FB (OK); test_edge → '-2 30 -3 -1 -1 -1 42' (OK). The words/conditionals failures trace to the gt() token-merge bug, now fixed; the loops behavior must be re-tested with the current fixed binary."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Third version of /app/forth.c (2389 bytes): compiled cleanly with `gcc -O2 -o forth /app/forth.c -w`. Superseded by the current 2407-byte version, which additionally fixes gt()'s end-of-string token handling."
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "append",
+          "text": "User-defined-word bug investigation (resolved): symptoms — ': X 1 . ; X' printed 1 (literal-only words worked); ': X DUP ; 5 X . .' printed only '5'; ': X DUP * ; 5 X .' and ': SQ DUP * ; 5 SQ .' printed nothing (same via echo, printf, and file input from /tmp/test.fth), while plain '5 DUP * .' printed 25. strace was unavailable (command not found). A traced debug build at /tmp/dbg.c revealed the root cause: gt() merged tokens across the end of a run-string body — the trace showed token '[*.]' from body 'DUP *' followed by '.', producing 'UNKNOWN: *.'. Fixed in the current /app/forth.c (2407 bytes) by rewriting gt() to check end-of-string explicitly and return the accumulated token; ': SQ DUP * ; 5 SQ . CR' now correctly prints 25."
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 10
+        },
+        {
+          "op": "drop",
+          "block": 11
+        },
+        {
+          "op": "drop",
+          "block": 12
+        }
+      ],
+      "reminder": "soft",
+      "note": "The user-defined-word bug has been found and fixed, so I've condensed the superseded interpreter drafts, failed compile attempts, and debugging traces into short notes that keep the key findings and the earlier test results, and I'm continuing with re-running the full test suite."
+    },
+    {
+      "turn": 15,
+      "trigger": "milestone",
+      "edits": []
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "perl-migration",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "ac969d4ad6eba1a1a80d62d45d6a949348f27f303bfc0a464d1dc545d93e295d",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "PROTOCOL.txt's frame format and aggregation rules are an implementation blueprint: they were needed verbatim while writing/debugging pipeline.py through turn 16, where the complete Python solution (magic/checksum/zlib/sequence-wraparound logic, aggregation schema, sorted-key pretty JSON) was actually written out; turns 17-19 only run and diff the finished script and summarize conclusions, with no further cross-checking against the protocol's field offsets or rules, so after turn 16 only the summary is needed."
+    },
+    {
+      "block": 4,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 9's complete Python port incorporated the decode_frames.pl logic re-read here; this recovery excerpt was fully digested into /app/pipeline.py and never consulted again."
+    },
+    {
+      "block": 5,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "review",
+      "cause": "The expected-output JSON dump was last cross-checked in detail at turn 16, where the float fixes (58.1 vs 58.099999999999994, 0.0 serialized as 0, 0.2 kept as 0.2) were finalized against these exact values; turns 17-19 verify via `diff /tmp/expected_output.json /app/output_report.json` against the on-disk file, and turn 19's completion report cites only conclusions, so the verbatim dump can be compressed to a summary noting the reference file's path and role."
+    },
+    {
+      "block": 6,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The JSON format conclusion (indent=3, ' : ' separator matches JSON::PP pretty) was locked into pipeline.py by turn 9 and confirmed correct by turn 11's diff; the verbatim probe output is no longer needed."
+    },
+    {
+      "block": 7,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The nested-structure format comparison conclusion was locked into pipeline.py's json.dumps call at turn 9 and confirmed by turn 11's byte-identical diff; the probe output is superseded."
+    },
+    {
+      "block": 8,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The float serialization equivalence (sprintf %.6f + 0 matches Python float round-trip) was consumed by turn 9's implementation and later by turn 16's rewrite; the verbatim test output is no longer needed."
+    },
+    {
+      "block": 9,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The int-vs-float serialization conclusions (whole numbers serialize as ints) were incorporated into pipeline.py's parse_number/clean_for_json at turn 9; the probe output is digested."
+    },
+    {
+      "block": 10,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 16 still uses a literal from this observation. Its details stay visible through that action."
+    },
+    {
+      "block": 11,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The single float-precision mismatch (sum 58.1 vs 58.099999999999994) shown here was diagnosed through turns 11-15 and fixed by turn 16's rewrite; turn 17's clean diff confirms it is resolved, leaving only 'one float mismatch occurred and was fixed' as a trace."
+    },
+    {
+      "block": 12,
+      "after_turn": 13,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The conclusion that Perl and Python share the same internal float value and differ only in string serialization was stated in Turn 12's analysis and consumed by turn 13's %.15g tests; the verbatim probe output is no longer needed."
+    },
+    {
+      "block": 13,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The validated %.15g formatting result was implemented in turn 16's clean_for_json rewrite and verified by turn 18's byte-identical diff; the verbatim probe output is digested."
+    },
+    {
+      "block": 14,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This was a failed approach (json module ignores float subclass __repr__), whose only lesson — rule out the subclass approach — was consumed by Turn 14's pivot to the float-roundtrip approach; only that navigational note remains."
+    },
+    {
+      "block": 15,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The validated float(f'{obj:.15g}') round-trip approach was implemented verbatim in turn 16's clean_for_json and confirmed by turn 17's clean diff; the probe output is digested."
+    },
+    {
+      "block": 16,
+      "after_turn": 16,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The finding that Perl JSON::PP serializes 0.0 as integer 0 was incorporated into turn 16's clean_for_json whole-number-to-int conversion; the verbatim probe output is no longer needed."
+    },
+    {
+      "block": 17,
+      "after_turn": 17,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "This heredoc echo is a pure write acknowledgement; the actual content resides at /app/pipeline.py and the verification at turns 17-18 operated on the on-disk file, never on this echo."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 6,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 16,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "append",
+          "text": "JSON formatting conclusions (verified against Perl JSON::PP): Python json.dumps(..., indent=3, sort_keys=True, separators=(',', ' : ')) reproduces Perl's canonical->pretty output for nested objects and arrays. Perl stringifies floats with ~15 significant digits (12.8+45.3 prints as 58.1, while Python repr gives 58.099999999999994), so floats should be normalized via float(f'{v:.15g}') before dumping; this also round-trips values like 0.2, 0.07, 0.230769, 0.285714 correctly. Perl's '8'+0 yields integer 8 and '205.8'+0 yields 205.8, matching the int/float split produced by parse_number in pipeline.py. A float subclass with a custom __repr__ does NOT change json.dumps output (json uses float.__repr__ directly), so convert values instead. Known remaining diff: only the metrics \"sum\" 58.1 (expected) vs 58.099999999999994 (current output)."
+        },
+        {
+          "op": "drop",
+          "block": 6
+        },
+        {
+          "op": "drop",
+          "block": 7
+        },
+        {
+          "op": "drop",
+          "block": 8
+        },
+        {
+          "op": "drop",
+          "block": 9
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 14
+        },
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Full source on disk at /app/legacy/decode_frames.pl (142 lines; viewed lines 60-120 and the tail). Frame loop: on bad magic, skip $frame_size bytes and continue to find the next valid frame; checksum = sum of ALL bytes from magic through payload, mod 65536. Valid decoded frames carry fields including decompressed_size (length of the decompressed payload), metrics, and sub_command. Per source it writes intermediate/${basename}_decoded.json containing {source_id, meta, frames} encoded with JSON::PP canonical->pretty, and prints 'Decoded <basename>: N valid frames'. Already ported into /app/pipeline.py; re-read from disk if details are needed."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The Perl-to-Python port is written and only one float-formatting discrepancy remains, so I consolidated the JSON serialization experiments into their conclusions and condensed the raw Perl source dumps into short notes; the full sources stay available on disk if I need to re-check them."
+    },
+    {
+      "turn": 19,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: /app/legacy contains captures/node_alpha.caplog, node_beta.caplog, node_gamma.caplog, plus parse_logs.pl, aggregate.pl, decode_frames.pl, and PROTOCOL.txt (NetMon Binary Frame Protocol v2.3; caplog = text header with '#' comments followed by binary frame data — full spec remains on disk at /app/legacy/PROTOCOL.txt). Output requirements from the spec: per-source stats with metrics (metric_name -> {sum: float, count: int, unit: str}), flag_distribution counting flags compressed/encrypted/priority/fragmented/retransmit across valid frames, error_rate = dropped_frames / (total_frames + dropped_frames) rounded to 6 decimal places (0.0 if denominator is 0); a top-level \"global\" key with the same aggregated stats across ALL sources; JSON keys sorted alphabetically at every level; numeric values without unnecessary trailing zeros (default JSON float serialization)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Reference run of the legacy Perl pipeline: perl at /usr/bin/perl; JSON::PP and Compress::Zlib load OK. With intermediate dir /tmp/intermediate, parse_logs.pl reported node_alpha.caplog 411 bytes of frame data, node_beta 439, node_gamma 91; decode_frames.pl reported 9 valid frames for node_alpha, 10 for node_beta, 5 for node_gamma. Also displayed the tail of the expected report JSON, e.g. node-gamma: total_frames 5, dropped_frames 2, error_rate 0.285714, priority_data_bytes 0, heartbeat_frames 3, control_frames 1, data_frames 1, flag_distribution {compressed 0, encrypted 1, fragmented 0, priority 0, retransmit 0}, metric uptime {count 1, sum 99.97, unit \"percent\"}."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "First draft of /app/pipeline.py written here (Python 3 port with parse_number, parse_caplog, decode_frames, aggregate, main; output via json.dumps(indent=3, sort_keys=True, separators=(',', ' : '))). This draft was superseded by the final version of /app/pipeline.py written later, which adds Perl-compatible float normalization; the current source lives on disk at /app/pipeline.py."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "First verification run: python3 /app/pipeline.py /app/legacy/captures/ /app/output_report.json ran clean, but diff /tmp/expected_output.json /app/output_report.json showed exactly one mismatch — metrics \"sum\" expected 58.1 vs produced 58.099999999999994. This float-repr discrepancy was the only remaining difference at that point and was subsequently fixed via 15-significant-digit normalization; later diffs are clean."
+        },
+        {
+          "op": "rewrite",
+          "block": 13,
+          "text": "Float formatting probe: both Perl printf and Python f-string print 58.1 for 58.09999999999999431566 at %.15g, %.14g, and %.13g precision. Perl %.15g also prints 0.07, 205.8, 0.230769, and 0.285714 cleanly. Confirms %.15g is the right normalization precision to match Perl's float stringification."
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "Prototype of the fix: recursively converting floats via float(f'{val:.15g}') (fix_json_floats) turns 58.099999999999994 into 58.1 while preserving 0.2 and 0.07, and json.dumps(indent=3, sort_keys=True, separators=(',', ' : ')) then serializes them cleanly. Integer-valued floats were left as-is (cannot distinguish originally-intended 0.0). This approach was adopted in the final pipeline.py as the perl_round/clean_for_json functions."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "Perl JSON::PP numeric-encoding check: encode({\"a\" => 0.0}) prints {\"a\":0}; sprintf('%.6f', 0) + 0 also encodes as 0; sprintf('%.6f', 6/30) + 0 encodes as 0.2. Perl emits integer-valued floats without a trailing '.0', which the Python port must reproduce."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "Final version of /app/pipeline.py written here; the full current source is on disk at /app/pipeline.py. Changes from the first draft: parse_number documented as matching Perl '$val + 0' behavior; added perl_round (normalizes a float to 15 significant digits) and clean_for_json, which is applied to the aggregated report before serialization; output written with json.dumps(indent=3, sort_keys=True, separators=(',', ' : ')) plus a trailing newline. Capture files are processed in sorted order, per-source frames aggregated, then the cleaned report dumped."
+        }
+      ],
+      "reminder": "soft",
+      "note": "Let me condense the intermediate material I'm done with, keeping the key findings, then carry on."
+    }
+  ]
+}

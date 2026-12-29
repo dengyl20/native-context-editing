@@ -1,0 +1,535 @@
+{
+  "id": "expression-vm",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "81aac2763a77cf4a8c83ba94ef74999f4e05dcb2dd607c5651c463bafab7f59f",
+  "budget": 49152,
+  "releases": [
+    {
+      "block": 2,
+      "after_turn": 2,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 2 (Turn 2) consumed the successful-build result and moved on to running the test suite; the ls/Makefile details were purely locational (every source file was subsequently read in full) and the build log is superseded by the later clean builds in blocks 42 and 47."
+    },
+    {
+      "block": 3,
+      "after_turn": 43,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "All diagnostic conclusions from this initial 74-failure run were transcribed into the GEN analyses and the turn-36 fix plan; the fixes were applied in turns 38-41 and the turn-42 re-run (blocks 43/44) supersedes this failure list in full."
+    },
+    {
+      "block": 4,
+      "after_turn": 39,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The token.c/eval.c/compiler.c/parser.c/optimizer.c bugs revealed by this source view were fixed in turns 38-39 (confirmed in blocks 39-40) using this text; the verbatim source was no longer needed once those replacements were applied."
+    },
+    {
+      "block": 5,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The compiler.c/optimizer.c/analysis.c/serialize.c bugs revealed here were fixed in turns 39-40 (confirmed in blocks 40-41), and simplify.c was examined and found correct; the verbatim source was no longer needed once the fixes were applied."
+    },
+    {
+      "block": 8,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by the systematic full-file views of rewrite.c (blocks 9-14, turns 9-14) that concluded at turn 14 with the is_commutative bug identification; this early truncated tail view was never referenced again."
+    },
+    {
+      "block": 9,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by the complete rewrite.c examination (blocks 10-14) that concluded at turn 14 with the is_commutative bug identification; this partial view was never referenced again."
+    },
+    {
+      "block": 10,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by the complete rewrite.c examination (blocks 11-14) that concluded at turn 14 with the is_commutative bug identification; this partial view was never referenced again."
+    },
+    {
+      "block": 11,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by the complete rewrite.c examination (blocks 12-14) that concluded at turn 14 with the is_commutative bug identification; this partial tail view was never referenced again."
+    },
+    {
+      "block": 12,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 14 (turn 14) which showed rewrite.c's head where the actual is_commutative bug was found; this tail view was never referenced again."
+    },
+    {
+      "block": 13,
+      "after_turn": 14,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded within turn 14 by block 14's view of rewrite.c's head where the actual is_commutative bug was found; these mid-file fragments (flatten/try_factor) were never referenced again."
+    },
+    {
+      "block": 14,
+      "after_turn": 39,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The is_commutative(OP_SUB) bug shown here was fixed at turn 39 (Turn 39's rewrite.c replacement, confirmed in block 40); the verbatim source was no longer needed after that."
+    },
+    {
+      "block": 15,
+      "after_turn": 15,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded in full by block 16 (turn 16), which showed analysis.c lines 1-130 containing both actual bugs (ast_equal operator check, OP_SUB miscounting); this tail fragment was never referenced again."
+    },
+    {
+      "block": 16,
+      "after_turn": 39,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Both analysis.c bugs shown here (ast_equal missing operator comparison; OP_SUB counted as num_additions) were fixed at turn 39 (Turn 39, confirmed in block 40); verbatim source no longer needed."
+    },
+    {
+      "block": 17,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The ast_stack_depth NODE_SEQ bug shown here was fixed at turn 40 (Turn 40's validate.c replacement, confirmed in block 41); verbatim source no longer needed."
+    },
+    {
+      "block": 18,
+      "after_turn": 18,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded at turn 18 when Turn 18 viewed validate.c from line 1; this tail fragment showed only correct code and was never referenced again (the SEQ stack-depth bug lived in block 17)."
+    },
+    {
+      "block": 19,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by blocks 20-21 (turns 20-21), which completed the peephole.c examination and revealed the actual apply_op bug; this tail fragment was never referenced again."
+    },
+    {
+      "block": 20,
+      "after_turn": 21,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded by block 21 (turn 21), which showed peephole.c's head where the actual apply_op BC_SUB bug was found; this middle fragment was never referenced again."
+    },
+    {
+      "block": 21,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The apply_op BC_SUB bug shown here was fixed at turn 40 (Turn 40's peephole.c replacement, confirmed in block 41); verbatim source no longer needed."
+    },
+    {
+      "block": 22,
+      "after_turn": 22,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded at turn 23 by block 23's fuller transform.c view where the actual normalize_neg bug was found; this tail fragment was never referenced again."
+    },
+    {
+      "block": 23,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The transform.c normalize_neg bug (int_val = val instead of -val) shown here was fixed at turn 40 (Turn 40, confirmed in block 41); verbatim source no longer needed."
+    },
+    {
+      "block": 24,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The interp.c max_abs_value OP_MOD bug shown here was fixed at turn 40 (Turn 40, confirmed in block 41); verbatim source no longer needed."
+    },
+    {
+      "block": 25,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The interp.c OP_SUB complexity-weight bug shown here was fixed at turn 40 (Turn 40, confirmed in block 41); verbatim source no longer needed."
+    },
+    {
+      "block": 26,
+      "after_turn": 26,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Consumed at turn 26 (Turn 26 found interp_node correct); interp.c's actual bugs were in the complexity/overflow sections shown in blocks 25/34, so this head view was never needed again."
+    },
+    {
+      "block": 27,
+      "after_turn": 27,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded at turn 27 when Turn 27 viewed constprop.c from line 1; the SEQ-order bug was identified from blocks 28-29, so this tail fragment was never needed again."
+    },
+    {
+      "block": 28,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The constprop.c NODE_SEQ order bug shown here was fixed at turn 40 (Turn 40, confirmed in block 41); verbatim source no longer needed."
+    },
+    {
+      "block": 29,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "This view confirmed the constprop.c NODE_SEQ order bug, which was fixed at turn 40 (Turn 40, confirmed in block 41); verbatim source no longer needed."
+    },
+    {
+      "block": 30,
+      "after_turn": 30,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded at turns 31-33 by the complete simplify.c views; Turn 33 concluded simplify.c is correct and it was never modified, so this tail fragment was never needed again."
+    },
+    {
+      "block": 31,
+      "after_turn": 31,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded at turns 32-33 by the complete simplify.c views; Turn 33 concluded simplify.c is correct and it was never modified, so this fragment was never needed again."
+    },
+    {
+      "block": 32,
+      "after_turn": 32,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded at turn 33 by block 33's view of simplify.c lines 1-80; Turn 33 concluded simplify.c is correct and it was never modified, so this fragment was never needed again."
+    },
+    {
+      "block": 33,
+      "after_turn": 33,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 33 (turn 33) concluded simplify.c is correct; the file was never modified or referenced again, so this view's verbatim details were no longer needed."
+    },
+    {
+      "block": 34,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The interp_complexity OP_SUB weight analysis based on this view was locked into Turn 34's conclusion and fixed at turn 40 (Turn 40, confirmed in block 41)."
+    },
+    {
+      "block": 35,
+      "after_turn": 35,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Superseded at turn 36 by block 36's optimizer.c head view where the actual apply_binop OP_SUB bug was found; this tail fragment was never referenced again."
+    },
+    {
+      "block": 36,
+      "after_turn": 39,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The optimizer.c apply_binop OP_SUB bug shown here was fixed at turn 39 (Turn 39, confirmed in block 40); verbatim source no longer needed."
+    },
+    {
+      "block": 37,
+      "after_turn": 39,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The analysis.h field layout (num_subtractions exists) was consumed by turn 37's fix plan and used in turn 39's analysis.c fix (confirmed in block 40); no longer needed after that."
+    },
+    {
+      "block": 38,
+      "after_turn": 38,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 38 (Turn 38) abandoned this failed multiline-sed attempt and successfully applied the token.c fix via python (block 39), making this dead-end output unnecessary."
+    },
+    {
+      "block": 39,
+      "after_turn": 39,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 39 consumed the 'token.c fixed' confirmation and proceeded to apply the remaining fixes; the token.c fix was later verified by the turn-41/42 build and tests, so only the confirmation state needs to be retained."
+    },
+    {
+      "block": 40,
+      "after_turn": 40,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Fix-application confirmations for eval.c/compiler.c/parser.c/optimizer.c/rewrite.c/analysis.c; the applied state was consumed by Turn 40's decision to apply the remaining fixes, and the fixes were verified by the turn-41/42 build and test run."
+    },
+    {
+      "block": 41,
+      "after_turn": 41,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Fix-application confirmations for validate.c/peephole.c/transform.c/constprop.c/interp.c/serialize.c; the applied state was consumed by Turn 41's decision to rebuild, and the fixes were verified by the turn-41/42 build and test run."
+    },
+    {
+      "block": 42,
+      "after_turn": 42,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 42 consumed this successful-build confirmation to proceed to the test suite; the final clean build in block 47 (turn 47) supersedes this intermediate build log."
+    },
+    {
+      "block": 43,
+      "after_turn": 43,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 43's grep (block 44) isolated the 5 remaining format failures, superseding this partial test log; block 47's final all-pass run supersedes the rest."
+    },
+    {
+      "block": 44,
+      "after_turn": 44,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Turn 44 used these 5 format failures to locate the format.c bug; the fix at turn 46 and the all-pass verification at turn 47 (block 47) supersede this failure list."
+    },
+    {
+      "block": 46,
+      "after_turn": 46,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The format_node left/right swap shown here was fixed at turn 46 (Turn 46) and verified by the turn-46 clean build and 214/214 all-pass run (block 47); verbatim source no longer needed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 35,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 2,
+          "text": "Initial exploration: repo is at /app/repo with Makefile and C sources/headers for token, parser, eval, compiler, optimizer, simplify, analysis, serialize, format, rewrite, validate, peephole, transform, interp, constprop, and test_expr. `make` completed successfully (gcc -Wall -Werror -O2 -g) linking test_expr from all objects; no compile errors."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "analysis.c ast_hash: FNV-style hash (multiplier 16777619u) over node fields — INT value, VAR name, BINOP op plus both children, UNARY op+100 plus operand, ASSIGN var_name+200 plus value, SEQ both children."
+        },
+        {
+          "op": "rewrite",
+          "block": 9,
+          "text": "rewrite.c try_factor: for an ADD whose left and right are both MULs with equal integer right operands (a*c + b*c), rebuilds the node as (a+b)*c (new ADD of the two left operands, cloned c), freeing the old constant and parent nodes; ast_rewrite dispatches by node type (INT/VAR returned unchanged)."
+        },
+        {
+          "op": "rewrite",
+          "block": 10,
+          "text": "rewrite.c flatten_add / flatten_mul: if the right child of an ADD (or MUL) is another ADD (or MUL), rotate a+(b+c) into (a+b)+c (analogously for MUL), freeing the old right node; only one rotation level per call, non-matching nodes returned unchanged."
+        },
+        {
+          "op": "rewrite",
+          "block": 11,
+          "text": "transform.c ast_expand: on a MUL whose left child is an ADD, distributes (a+b)*c into a*c + b*c (builds a*c with a clone of c, b*c reusing c, frees the old ADD left, and reuses the original node as the new ADD); recurses into unary operand, assign value, and both seq children."
+        },
+        {
+          "op": "drop",
+          "block": 12
+        },
+        {
+          "op": "drop",
+          "block": 13
+        },
+        {
+          "op": "rewrite",
+          "block": 15,
+          "text": "analysis.c collect_vars / ast_count_vars: tracks distinct variables a–z in a 26-bit bitmask — both variables read (NODE_VAR) and assignment targets (NODE_ASSIGN) set their bit — recursing through binop/unary/assign/seq; ast_count_vars then popcounts the mask to return the number of distinct variables."
+        },
+        {
+          "op": "rewrite",
+          "block": 18,
+          "text": "analysis.c predicates: ast_has_assignments returns true if any NODE_ASSIGN appears anywhere (recursing through binop operands, unary operand, and seq children); ast_is_pure_expr is true for INT/VAR and for binop/unary combinations of pure exprs, false for NODE_ASSIGN and NODE_SEQ (a following ast_stack_depth definition is covered elsewhere)."
+        },
+        {
+          "op": "drop",
+          "block": 19
+        },
+        {
+          "op": "drop",
+          "block": 20
+        },
+        {
+          "op": "rewrite",
+          "block": 22,
+          "text": "transform.c transform_count_opportunities: recurses over the AST counting (1) MUL with an integer 2 operand on either side (strength-reduction opportunity), (2) unary double negation (NEG of NEG), and (3) unary NEG applied directly to an INT constant; recurses into assign value and both seq children."
+        },
+        {
+          "op": "rewrite",
+          "block": 26,
+          "text": "interp.c (lines 1–120): InterpCtx holds vars[26], steps, max_stack, cur_stack, num_ops; ctx_push/ctx_pop maintain the stack high-water mark; interp_node evaluates the AST with tracing/counters (null node is an error); interp_ast copies the caller's vars into a fresh ctx and returns InterpResult {value, steps, max_stack, num_operations}; interp_eval parses the expr, zeroes vars, runs interp_ast, and frees the AST."
+        },
+        {
+          "op": "rewrite",
+          "block": 27,
+          "text": "constprop.c constprop_count_opportunities: recurses counting NODE_VAR loads whose variable is known-constant in the PropEnv (counts once per such load); on NODE_ASSIGN, if the assigned value is an INT the variable is marked known with that value, otherwise its known flag is killed; recurses through binop operands, unary operand, and seq children."
+        },
+        {
+          "op": "rewrite",
+          "block": 30,
+          "text": "simplify.c simplify_count_opportunities: recurses (binop children first) counting identity opportunities per op — ADD with either operand 0, SUB with right operand 0, MUL with either operand 0 or 1, DIV with right operand 1 (visible portion; a truncated tail follows) — plus unary double negation; recurses into assign value and both seq children."
+        },
+        {
+          "op": "rewrite",
+          "block": 33,
+          "text": "simplify.c structure: is_int_val(node,val) helper; simplify_binop applies identities freeing replaced nodes — ADD x+0→x (right 0), MUL x*1→x and 1*x→x, DIV x/1→x; MOD case is empty (no identity in this version). simplify_unary eliminates -(-x) by freeing both nodes and returning the inner operand. simplify() works bottom-up: recurses into binop children then calls simplify_binop, unary operand then simplify_unary, assign value, and both seq children; INT/VAR returned unchanged."
+        },
+        {
+          "op": "drop",
+          "block": 31
+        },
+        {
+          "op": "drop",
+          "block": 32
+        }
+      ],
+      "reminder": "soft",
+      "note": "I have finished surveying the codebase, so I condensed the file-viewing output and build log into short per-module notes (keeping the key function behaviors and conclusions), and removed the screen fragments that duplicated other views verbatim. The actual source under investigation is left untouched."
+    },
+    {
+      "turn": 38,
+      "trigger": "milestone",
+      "edits": []
+    },
+    {
+      "turn": 42,
+      "trigger": "soft",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 4,
+          "text": "Full-source dump of token.c and parser.c (pre-fix). token.c: skip_whitespace skips ' ', '\\t', '\\n', '\\r'; make_token zeroes int_val and ident; scan_number had the digit-reversal bug (place-based accumulation — fix applied separately). parser.c tail: parse() initializes a Lexer, sets the global g_lex, and calls parse_statement(); ast_free recursively frees BINOP/UNARY/ASSIGN/SEQ nodes. Sources remain on disk in /app/repo and can be re-read (e.g. for parser precedence details, which were truncated in this capture)."
+        },
+        {
+          "op": "rewrite",
+          "block": 5,
+          "text": "Full-source dump of compiler.c + serialize.c (pre-fix). compiler.c: program_init zeroes code_len; static emit() appends {op,arg} and exits(1) with 'compiler: code overflow' at MAX_CODE; compile() dispatches on node type (the VM BC_SUB/BC_MOD pop-order bug was fixed separately). serialize.c tail: ast_deserialize switches on type chars — 'S' builds a SEQ reading first then second, the assign case reads a var_name byte then the value subtree; ast_roundtrip_check serializes into a 4096-byte buffer, deserializes, compares via ast_equal, and frees the restored tree (the BINOP child-order bug was fixed separately)."
+        },
+        {
+          "op": "rewrite",
+          "block": 14,
+          "text": "Screen capture, filename not visible (code sits alongside a clone_node/deep-clone helper — likely transform.c): is_commutative(op) returns true for OP_ADD || OP_MUL || OP_SUB — SUB is wrongly classified as commutative; canonicalize_binop then swaps a constant left operand to the right for these ops, which would turn 'const - x' into 'x - const' (looks like a remaining bug). normalize_sub_neg converts a - (-b) into a + b. clone_node deep-clones INT/VAR/BINOP/UNARY/ASSIGN/SEQ."
+        },
+        {
+          "op": "rewrite",
+          "block": 16,
+          "text": "head -130 of analysis.c (pre-fix): ast_stats_init memsets the struct; analyze_recursive increments total_nodes, tracks max_depth, and counts node/op kinds into ASTStats; ast_equal was a structural comparison missing the binop op check (fix applied: now compares a->u.binop.op == b->u.binop.op before children); OP_SUB was counted into num_additions (fix applied: now num_subtractions). collect_vars/ast_count_vars behavior is recorded in a separate note."
+        },
+        {
+          "op": "rewrite",
+          "block": 17,
+          "text": "validate.c ast_stack_depth (lines 168–206, pre-fix): INT/VAR → 1; UNARY → depth of operand; ASSIGN → depth of value; SEQ returned '(fd > sd) ? fd : fd + sd' — fixed to max(fd, sd) (fix applied). The BINOP case fell in the truncated region of the capture (it starts by computing ld from the left child)."
+        },
+        {
+          "op": "rewrite",
+          "block": 21,
+          "text": "head -120 of peephole.c (pre-fix): opcode_name maps BC_PUSH..BC_HALT to 'PUSH'..'HALT'; is_arith_op tests the arithmetic opcodes; peephole_cancel_negations removes cancellation pairs and rechecks via i--; peephole_eliminate_dead_stores removes 'PUSH x; POP' and 'LOAD x; POP' pairs via remove_instructions; apply_op's BC_SUB returned b - a — fixed to a - b (fix applied). The public API (peephole_optimize fixpoint loop, counting, disasm) is recorded in a separate note."
+        },
+        {
+          "op": "rewrite",
+          "block": 23,
+          "text": "head -100 of transform.c: deep_clone recursively clones all node types; the middle of the file (strength reduction / negation folding bodies) was truncated in the capture; transform_full runs ast_expand(node) then optimize(node); transform_eval parses, applies transform_full, evaluates with a fresh EvalContext, and frees the AST. transform_count_opportunities behavior is recorded in a separate note."
+        },
+        {
+          "op": "rewrite",
+          "block": 24,
+          "text": "interp.c overflow analysis (lines ~203–241): inside max_abs_value's BINOP case, ADD/SUB return -1 if add_overflows(lv, rv), MUL returns -1 if mul_overflows(lv, rv); DIV returns lv ('Division can't increase magnitude beyond numerator') and MOD returns lv ('Modulo result < divisor') — both bounds look wrong for the failing '(x%3)*y' / '(x%5)*y' overflow tests; ASSIGN returns the value's bound; SEQ returns max(fv, sv) or -1 if either is negative; interp_check_overflow returns 1 iff max_abs_value(node, limit) is < 0 or > INT_MAX. The UNARY case fell in a small truncated region."
+        },
+        {
+          "op": "rewrite",
+          "block": 25,
+          "text": "interp.c overflow helpers: mul_overflows(a,b) computes a*b in long long and returns result > INT_MAX || result < INT_MIN; add_overflows(a,b) is analogous for a+b / a-b (comment: 'check if a*b would overflow int' / 'a+b or a-b'). max_abs_value returns the absolute value for NODE_INT, limit for NODE_VAR, and recursively computes lv/rv for BINOP children (the rest of the function is captured in a separate note)."
+        },
+        {
+          "op": "rewrite",
+          "block": 28,
+          "text": "constprop.c const_propagate tail (screen capture): NODE_SEQ is propagated by transforming node->u.seq.second BEFORE node->u.seq.first — the reverse of left-to-right sequence evaluation order, so assignments in the first expression are not visible when propagating the second (suspicious, likely a remaining bug). constprop_eval parses, runs const_propagate with a fresh PropEnv, evaluates via eval_ast with a fresh EvalContext, and frees the AST."
+        },
+        {
+          "op": "rewrite",
+          "block": 29,
+          "text": "constprop.c head: prop_env_init memsets env->known and env->values; is_const_int(node) checks node && node->type == NODE_INT. const_propagate on NODE_VAR computes idx = var_name - 'a' and bounds-checks it (the replacement body was truncated in the capture); on NODE_ASSIGN it propagates the value first, then if the value is a constant sets env->known[idx] = 1 and env->values[idx], otherwise clears env->known[idx] (kill)."
+        },
+        {
+          "op": "rewrite",
+          "block": 34,
+          "text": "interp.c: interp_complexity (line 124) — BINOP returns lc + rc + weight where OP_ADD = 1, OP_SUB/OP_MUL = 2, OP_DIV/OP_MOD = 3, default 1; UNARY returns operand complexity + 1; ASSIGN returns value complexity + 1; SEQ returns the sum of both children. interp_eval (around line 115) zeroes vars[26], runs interp_ast, and frees the AST."
+        },
+        {
+          "op": "rewrite",
+          "block": 35,
+          "text": "optimizer.c optimize() (screen, lines ~78–116): after recursing into children, a BINOP whose two children are both NODE_INT is folded — apply_binop computes the result, both children are freed, and the node is reused as NODE_INT with that value; UNARY NEG over an INT is folded to -val (child freed); ASSIGN recurses into the value; SEQ recurses into both children."
+        },
+        {
+          "op": "rewrite",
+          "block": 36,
+          "text": "optimizer.c head: ast_node_count returns 1 for INT/VAR, 1 + children for BINOP/UNARY/ASSIGN, but for NODE_SEQ returns first + second with no +1 for the SEQ node itself (possible off-by-one). apply_binop: OP_ADD → left + right; OP_SUB → left + right (BUG — should be left - right; no fix applied to optimizer.c so far); OP_MUL → left * right; DIV and MOD return 0 when right == 0; default 0. optimize() recurses bottom-up then constant-folds (folding details in the separate optimizer note)."
+        },
+        {
+          "op": "rewrite",
+          "block": 37,
+          "text": "analysis.h: ASTStats struct fields — total_nodes, num_literals, num_variables, num_additions, num_subtractions, num_multiplications, num_divisions, num_modulos, num_negations, num_assignments, max_depth. Declares: void ast_analyze(ASTNode*, ASTStats*), void ast_stats_init(ASTStats*), int ast_binop_depth(ASTNode*), int ast_equal(ASTNode*, ASTNode*), int ast_count_vars(ASTNode*). num_subtractions is at line 12."
+        },
+        {
+          "op": "drop",
+          "block": 38
+        },
+        {
+          "op": "rewrite",
+          "block": 39,
+          "text": "token.c scan_number fix: an initial sed -i attempt with embedded \\n patterns cannot match across lines in sed and was a no-op; the working fix was a python str.replace that changed the place-based accumulation ('int place = 1;' ... 'num = num + digit * place;' ... 'place *= 10;') into the standard 'num = num * 10 + digit;' loop; the script printed 'token.c fixed'. Caveat: str.replace prints success even when nothing matched — confirm via the test suite. The screen also re-displayed the analysis.h tail (no new information)."
+        },
+        {
+          "op": "rewrite",
+          "block": 40,
+          "text": "Fix batch 1 (python replaces, each printed '<file> fixed'): eval.c — 'return right % left;' → 'return left % right;' (modulo operands were swapped). compiler.c — VM BC_SUB and BC_MOD pop order corrected (the exact replacement text fell in the truncated middle of this log; previously the operands were popped in the wrong order). analysis.c — ast_equal now checks 'a->u.binop.op == b->u.binop.op' before recursing into children (the op comparison was missing), and OP_SUB now increments num_subtractions (previously num_additions)."
+        },
+        {
+          "op": "rewrite",
+          "block": 41,
+          "text": "Fix batch 2 (python replaces, each printed '<file> fixed'): validate.c — ast_stack_depth NODE_SEQ '(fd > sd) ? fd : fd + sd' → '(fd > sd) ? fd : sd'. peephole.c — apply_op BC_SUB 'return b - a;' → 'return a - b;'. interp.c — a fix was applied, but its replacement text fell in the truncated portion of this log (inspect interp.c to confirm exactly what changed). serialize.c — ast_deserialize BINOP now reads left then right (previously right before left)."
+        }
+      ],
+      "reminder": "soft",
+      "note": "The first round of investigation and fixes is complete and the project rebuilds cleanly, so I've condensed the raw source-code dumps and fix logs into compact notes that preserve every bug found, every fix applied, and each still-suspicious code path. The original test baseline and the successful rebuild stay untouched; the next step is rerunning the test suite."
+    },
+    {
+      "turn": 48,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "rewrite",
+          "block": 3,
+          "text": "Initial pre-fix test baseline: 140/214 passed, 74 failed, spanning eval/compile results (e.g. literal 42 evaluated as 24), analyze stack-depth checks, transform negation folding, and overflow-check precision. All of these were subsequently fixed; the current state is 214/214 passing."
+        },
+        {
+          "op": "rewrite",
+          "block": 42,
+          "text": "Fix batch 2 was applied via python string replaces (interp.c, serialize.c BINOP deserialize order, validate.c, peephole.c) and a full rebuild succeeded: every module compiled with gcc -Wall -Werror -O2 -g and linked into test_expr with no errors."
+        },
+        {
+          "op": "rewrite",
+          "block": 43,
+          "text": "Post-fix test run: 209/214 passed; the only 5 remaining failures were all in the [format] category (operand ordering in formatted output). Everything else — constant propagation, interpreter metadata, stack depth, transform negation folding, and overflow precision — passed."
+        },
+        {
+          "op": "rewrite",
+          "block": 44,
+          "text": "The 5 remaining failures were all format operand-order bugs: ast_format emitted binops as right-op-left, e.g. '2 + 3' => '(3 + 2)', '9 - 3' => '(3 - 9)', '2 + 3 * 4' => '((4 * 3) + 2)'. This was repaired in the following format.c fix round, after which all tests pass."
+        },
+        {
+          "op": "rewrite",
+          "block": 46,
+          "text": "format.c head (pre-fix capture): op_to_str maps OP_ADD/OP_SUB/OP_MUL/OP_DIV/OP_MOD/OP_NEG to '+','-','*','/','%','-'; fmt_append and fmt_int are bounds-respecting buffer builders; format_node handles all node types — ASSIGN prints 'var = value', SEQ joins children with '; ', ast_format null-terminates the buffer. The BINOP case emitted right, op, left (the bug); the applied fix changed it to left, op, right, and the suite now reports 214/214."
+        }
+      ],
+      "note": "The repair phase is done — build clean and all 214 tests pass — so I have condensed the intermediate test runs, pre-fix source dumps, and fix-batch logs into short conclusions, keeping the key facts (baseline, remaining-failure diagnosis, what each fix changed) and am moving on to final closure."
+    }
+  ]
+}

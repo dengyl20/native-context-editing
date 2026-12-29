@@ -1,0 +1,71 @@
+{
+  "id": "cubemap",
+  "teacher": "GLM 5.3",
+  "raw_sha256": "b83ebe6b17308a8acb8a30ac3104bcb7099f9b018b96235bcc334099fdbaedc9",
+  "budget": 32768,
+  "releases": [
+    {
+      "block": 5,
+      "after_turn": 5,
+      "kind": "drop",
+      "stage": "forward",
+      "cause": "Turn 5 (turn 5) already responded to this task-complete confirmation prompt by continuing verification; it is a pure protocol acknowledgement carrying no information any later turn needs."
+    },
+    {
+      "block": 6,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The projector pixel values inspected here came from the buggy first run; turn 8/block 9 regenerated all outputs with the corrected right vector, and block 12 (turn 12) re-verified these same checks against the final outputs, superseding this block's stale values."
+    },
+    {
+      "block": 7,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "Its key conclusion (cross(fw,up) yields a west-pointing right vector, the bug) was digested into Turn 7/Turn 8's reasoning and locked in by solve2.py's successful run in block 9 (turn 9); the intermediate face statistics and direction computation are no longer needed verbatim."
+    },
+    {
+      "block": 8,
+      "after_turn": 9,
+      "kind": "rewrite",
+      "stage": "forward",
+      "cause": "The cross-product check's conclusion was consumed by Turn 8 when writing solve2.py, and block 9 (turn 9) confirmed the corrected right/up vectors in the successful regeneration; the verbatim computation is no longer needed."
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 9,
+      "trigger": "soft",
+      "edits": [],
+      "reminder": "soft",
+      "note": "Nothing much in context has outlived its purpose yet; continuing with the task."
+    },
+    {
+      "turn": 10,
+      "trigger": "milestone",
+      "edits": [
+        {
+          "op": "drop",
+          "block": 5
+        },
+        {
+          "op": "rewrite",
+          "block": 6,
+          "text": "Pixel probe of the first (buggy) outputs, now superseded: equirectangular center eq[512,1024]=[255,255,255] matched cubemap front face center front[256,256]=[255,255,255]; projector_1 center (256,256)=[255,255,255], corner (0,0)=[100,100,25], top edge center (0,256)=[25,100,100]. Falloff expectations noted: center r~0 => f~1.0; edge center r=1 => f=0.5; corner r=sqrt(2) clamped to 1 => f=0.5. The regenerated files were re-verified separately."
+        },
+        {
+          "op": "rewrite",
+          "block": 7,
+          "text": "Cube face statistics: every face (front, back, left, right, top, bottom) has min=0, max=255, with all four corners and the center pixel equal to [255,255,255]. Debug of buggy projector_1 (lon=45): fw=[0.70710678, 0, 0.70710678], wrong right=[-0.70710678, 0, 0.70710678] (points west), up=[0,1,0]; under that wrong basis pixel (0,256) mapped to direction [0.70572571, 0.99804688, 0.70848785]."
+        },
+        {
+          "op": "rewrite",
+          "block": 8,
+          "text": "Right-vector diagnosis: for fw at lon=45 = (0.70710678, 0, 0.70710678) and up = (0,1,0): cross(fw, up) = (-0.70710678, 0, 0.70710678) points west (wrong); cross(up, fw) = (0.70710678, 0, -0.70710678) points east (correct, matches the expected east tangent at lon=45). Fix applied in solve2.py: right = cross(up, fw)."
+        }
+      ],
+      "note": "The corrected implementation has run successfully and all five output files were regenerated, so I have condensed the abandoned first attempt, its debugging output, and the full script listing into short summaries keeping the key findings (the right-vector bug and its fix), and removed a bare confirmation prompt. The verification results and conventions remain intact."
+    }
+  ]
+}
